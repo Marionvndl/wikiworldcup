@@ -5,19 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title }} · {{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
-    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}">
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="{{ '/' | relative_url }}">🏆 {{ site.title }}</a>
-      {% include navigation.html %}
+    <div class="progress"><span id="progress-bar"></span></div>
+    <header class="topbar">
+      <a class="brand" href="#top">🏆 Wikispeedia World Championship</a>
+      <nav class="topnav">
+        <a href="#intro">The championship</a>
+        <a href="#levels">The levels</a>
+        <a href="#strategies">Strategies</a>
+        <a href="#bonus">Simulation</a>
+      </nav>
     </header>
-    <main class="content">
+    <main>
       {{ content }}
     </main>
-    <footer class="site-footer">
+    <footer class="footer">
       Team {{ site.team }} · ADA 2026, EPFL ·
       Data: <a href="https://snap.stanford.edu/data/wikispeedia.html">Wikispeedia (West &amp; Leskovec)</a>
     </footer>
+    <script src="{{ '/assets/js/story.js' | relative_url }}"></script>
   </body>
 </html>

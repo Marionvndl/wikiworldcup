@@ -1,11 +1,17 @@
-# Members of team bADAb00m
-- name: "TODO: Name 1"
+# The coaches (team bADAb00m).
+# photo: file name in assets/images/ (e.g. maria.jpg). Leave empty to show initials.
+- name: "Maria"
+  role: Coach · difficulty levels
+  photo: ""
+- name: "Mateus"
+  role: Coach · path strategy
+  photo: ""
+- name: "Marion"
   role: Coach
-- name: "TODO: Name 2"
-  role: Coach
-- name: "TODO: Name 3"
-  role: Coach
+  photo: ""
 - name: "TODO: Name 4"
   role: Coach
+  photo: ""
 - name: "TODO: Name 5"
   role: Coach
+  photo: ""
