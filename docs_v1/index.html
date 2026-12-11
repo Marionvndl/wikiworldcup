@@ -1,132 +1,324 @@
 ---
 layout: default
-title: The World Cup
+title: Welcome
 ---
-{% assign s = site.data.sample_games %}
+<div id="tt"></div>
 
-<section class="hero">
-  <p class="kicker">For the first time ever</p>
-  <h1>The Wikispeedia World Cup</h1>
-  <p class="lead">Reach a target Wikipedia article from a start article, using only the links on each page. The competition has <strong>five consecutive levels of difficulty</strong>, and a team must complete all five to win the Cup.</p>
+<nav class="hid">
+  <a class="brand" href="#top" aria-label="WWC Wikispeedia, back to the top"><span id="navLogo"></span><span class="wm"><span class="c">W</span>W<span class="c">C</span>.<span class="c">W</span>IKISPEEDI<span class="c">A</span></span></a>
+  <a href="#intro">Intro</a><a href="#rq">Questions</a><a href="#lexicon">Lexicon</a><a href="#difficulty">Difficulty</a><a href="#strategy">Strategy</a><a href="#bonus">Simulation game</a><a href="#conclusion">Conclusion</a>
+</nav>
 
-  <ol class="progression">
-    {% for l in site.data.levels %}
-      <li class="level-{{ l.level }}"><span>{{ l.level }}</span>{{ l.name }}</li>
-    {% endfor %}
-    <li class="cup"><span>🏆</span>World Cup</li>
-  </ol>
-</section>
+<!-- ============ 1+2. STORY ============ -->
+<div id="story">
+ <div id="intro" class="marker"></div>
+ <div id="stage">
+  <div class="panel p0" id="p0">
+   <p class="small" id="welcome">Ladies and gentlemen, welcome to the…</p>
+   <h1 class="wiki" id="title" aria-label="Wikispeedia World Championship"></h1>
+   <p class="sub" id="sub">Five rounds. One trophy. Only Wikipedia links allowed.</p>
+  </div>
+  <canvas id="gc" aria-hidden="true"></canvas>
+  <div class="panel tx" id="p1"><div class="kicker">Introduction</div><h2>The championship is coming…</h2><p>The rules of <b>Wikispeedia</b> fit in one sentence: you get a <i>start</i> Wikipedia article and a <i>target</i> article, and you must reach the target by clicking only on the links inside the pages. No search bar, no typing the URL.</p><p style="margin-top:16px">You <b>win</b> a game when you land on the target. You <b>lose</b> it when you give up, or when you stop playing for too long and the game times out.</p></div>
+ </div>
+</div>
 
-<section>
-  <h2>How are the levels defined?</h2>
-  <p>The difficulty of a game depends on its start and target articles. We use two main criteria, both known before anyone plays.</p>
+<section id="format"><div class="wrap">
+  <p>The championship has <b>five rounds</b>, one per difficulty level, from level 1 (warm-up) to level 5 (expert). To bring the trophy home, a player has to win all five.</p>
+<p><b>The catch:</b> nobody knows which game will be drawn in each round, not the players and not the coaches. And the players are not told how the committee decided which games are “level 1” and which are “level 5”.</p>
+  <div class="fig" style="background:#fff">
+    <svg viewBox="0 0 760 330" role="img" aria-label="Coach in a locker room drawing a game plan">
+      <rect width="760" height="330" fill="#fff"/>
+      <rect x="0" y="0" width="760" height="230" fill="#e6ede8"/>
+      <g fill="#d2ddd5"><rect x="30" y="20" width="70" height="170" rx="4"/><rect x="110" y="20" width="70" height="170" rx="4"/><rect x="580" y="20" width="70" height="170" rx="4"/><rect x="660" y="20" width="70" height="170" rx="4"/></g>
+      <g stroke="#b8c9bd" stroke-width="3"><path d="M45 50h40M45 58h40M125 50h40M125 58h40M595 50h40M595 58h40M675 50h40M675 58h40"/></g>
+      <rect x="0" y="230" width="760" height="100" fill="#c3d3c8"/>
+      <!-- board -->
+      <rect x="215" y="14" width="330" height="190" rx="12" fill="#fff" stroke="#8a6a55" stroke-width="6"/>
+      <text x="236" y="40"  font-size="13" font-weight="bold" fill="#135029">THE GAME PLAN</text>
+      <path id="plan" d="M255 170 C300 140 330 120 360 112 S420 90 440 74" fill="none" stroke="#4a6fa5" stroke-width="3" stroke-dasharray="320" stroke-dashoffset="320">
+        <animate attributeName="stroke-dashoffset" from="320" to="0" dur="3s" repeatCount="indefinite"/></path>
+      <circle cx="255" cy="170" r="11" fill="#efe445" stroke="#555"/><text x="236" y="196" font-size="11" >start</text>
+      <circle cx="360" cy="112" r="7" fill="#fff" stroke="#555"/>
+      <circle cx="440" cy="74" r="14" fill="#e3b23c" stroke="#555"/><text x="426" y="52" font-size="11" >hub!</text>
+      <circle cx="500" cy="150" r="11" fill="#135029" stroke="#555"/><text x="478" y="176" font-size="11" >target</text>
+      <path d="M440 74 L500 150" stroke="#4a6fa5" stroke-width="3" fill="none" stroke-dasharray="4 5"/>
+      <!-- coach -->
+      <g>
+        <rect x="95" y="105" width="38" height="110" rx="8" fill="#4a6fa5"/><rect x="100" y="205" width="12" height="40" fill="#4a6fa5"/><rect x="118" y="205" width="12" height="40" fill="#4a6fa5"/>
+        <path d="M110 110l8 40 8-40z" fill="#135029"/>
+        <path d="M130 120L205 80" stroke="#4a6fa5" stroke-width="10" stroke-linecap="round"><animate attributeName="d" values="M130 120L205 80;M130 120L210 92;M130 120L205 80" dur="2.5s" repeatCount="indefinite"/></path>
+        <circle cx="114" cy="85" r="22" fill="#f1c9a5"/><path d="M92 80c4-22 40-24 44 0-10-8-30-10-44 0z" fill="#3b2a22"/>
+        <circle cx="107" cy="86" r="2.5" fill="#222"/><circle cx="122" cy="86" r="2.5" fill="#222"/><path d="M107 96q8 6 16 0" stroke="#222" fill="none" stroke-width="2"/>
+      </g>
+      <!-- bench + players -->
+      <rect x="170" y="268" width="420" height="14" rx="5" fill="#8a5a3a"/>
+      <g id="players"></g>
+    </svg>
+    <div class="cap">Our coaches, preparing the team. (Hover over a player.)</div>
+  </div>
+  <p>To build the five levels, the organizing committee called on a team of experts: <a href="#coaches">us, team bADAb00m</a>. We sorted the games into levels, and we now coach the players on the strategies that give them the best chance to win.</p>
+</div></section>
 
-  <!-- Criterion 1: shortest path -->
-  <div class="criterion">
-    <h3>1. Shortest path</h3>
-    <p>Wikipedia articles are connected by links, which form a network. The <strong>shortest path</strong> between two articles is the smallest number of clicks needed to go from one to the other, if the player always chose the best link. The longer it is, the more chances the player has to take a wrong turn.</p>
-    <p>The matrix below gives the shortest path between the start articles (rows) and the target articles (columns) of six games that were each played more than 100 times. The highlighted cells are the six games we follow on this page.</p>
+<section id="coaches"><div class="wrap">
+  <h3 style="margin-top:0">The experts, and your coaches</h3>
+  <div class="team" id="team">
+  {% for m in site.data.team %}
+  <div class="coach">
+    {% if m.photo and m.photo != "" %}<div class="ph"><img src="{{ '/assets/images/' | append: m.photo | relative_url }}" alt="{{ m.name }}"></div>
+    {% else %}<div class="ph initial">{{ m.name | slice: 0 }}</div>{% endif %}
+    <b>{{ m.name }}</b><br><span class="note">{{ m.role }}</span>
+  </div>
+  {% endfor %}
+</div>
+</div></section>
 
-    <div class="matrix-wrap">
-      <table class="matrix">
-        <thead>
-          <tr>
-            <th class="corner">start ↓ &nbsp; target →</th>
-            {% for t in s.targets %}<th>{{ t }}</th>{% endfor %}
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in s.matrix %}
-            <tr>
-              <th>{{ row.start }}</th>
-              {% for d in row.d %}
-                {% assign t = s.targets[forloop.index0] %}
-                <td class="d{{ d }}{% if row.played contains t %} played{% endif %}">{{ d }}</td>
-              {% endfor %}
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <p class="caption">Links only go one way, so the distance from A to B can differ from the distance from B to A.</p>
+<section id="data"><div class="wide">
+  <div class="kicker">The data</div>
+  <h2>What the coaches analysed</h2>
+  <p style="max-width:760px">To find those strategies, we studied the games that real people played on Wikispeedia, collected by Robert West and Jure Leskovec.</p>
+  <div class="stats">
+    <div class="stat"><div class="n" data-v="4604" data-p="">0</div><div class="l">Wikipedia articles (a 2007 selection made for schools)</div></div>
+    <div class="stat"><div class="n" data-v="120000" data-p="~">0</div><div class="l">links between those articles</div></div>
+    <div class="stat"><div class="n" data-v="51000" data-p="~">0</div><div class="l">finished games, with every click recorded</div></div>
+    <div class="stat"><div class="n" data-v="25000" data-p="~">0</div><div class="l">unfinished games (given up or timed out)</div></div>
+  </div>
+  <p class="note" style="font-size:15.5px">Each recorded game gives the start, the target, the sequence of pages visited, the back-clicks and the time taken. Every article also belongs to one or more topic categories (Science, Geography, People…).</p>
+</div></section>
+
+<!-- ============ 3. RESEARCH QUESTIONS ============ -->
+<section id="rq"><div class="wrap">
+  <div class="kicker">Research questions</div>
+  <h2>What the coaches asked themselves</h2>
+<p>Before teaching any strategy, we needed to understand what makes a player win or lose.</p>
+  <div class="board" id="board">
+    <h4>Coach's board</h4>
+    <p class="w" style="animation-delay:.2s"><span>1.</span> Which factors influence the chance of winning a game, but are out of the player's control? (that is how the five levels were built)</p>
+    <p class="w" style="animation-delay:1.3s"><span>2.</span> Which factors can the player control, and what advice should we give so they win more often?</p>
+    <p class="w" style="animation-delay:2.4s"><span>3.</span> Does the best strategy change from one round to the next?</p>
   </div>
 
-  <!-- Criterion 2: PageRank -->
-  <div class="criterion">
-    <h3>2. PageRank of the target</h3>
-    <p><strong>PageRank</strong> measures how important an article is in the network. Imagine a player who clicks on random links forever: the PageRank of an article is the share of time this player spends on it. An article is important if many articles link to it, and even more so if those articles are important themselves. A target with a high PageRank can be reached from many directions, so it is easier to find.</p>
+  <h3>What you will learn</h3>
+<ol class="plan">
+<li><b>How the 5 levels were chosen.</b> The parameters the player has no influence over: how famous the target is, and how far it is from the start.</li>
+<li><b>Strategies for the player.</b> The parameters the player does control:<ul><li>adapt your path to the difficulty</li><li>build general knowledge, to know what your target is about</li><li>read the whole page, so you never miss the target link</li></ul></li>
+</ol>
+</div></section>
 
-    <div class="formula">
-      <span>PR(A)</span> <span>=</span>
-      <span class="frac"><span>1 − d</span><span>N</span></span>
-      <span>+</span> <span>d</span> <span>·</span>
-      <span class="sum">Σ<small>B → A</small></span>
-      <span class="frac"><span>PR(B)</span><span>L(B)</span></span>
-    </div>
-    <ul class="formula-legend">
-      <li><strong>PR(A)</strong>: PageRank of article A</li>
-      <li><strong>B → A</strong>: every article B that has a link to A</li>
-      <li><strong>L(B)</strong>: number of links leaving article B, so B shares its importance among all the pages it links to</li>
-      <li><strong>N</strong>: number of articles (4,604 in Wikispeedia)</li>
-      <li><strong>d = 0.85</strong>: probability that the random player follows a link instead of jumping to a random article</li>
-    </ul>
+<!-- ============ 4. LEXICON ============ -->
+<section id="lexicon"><div class="wrap">
+  <div class="kicker">Difficulty &amp; strategy · lexicon</div>
+<h2>The words of the game</h2>
+<p>We found that several characteristics of a Wikispeedia game influence whether it is won. Here they are, so that you speak like a coach.</p>
+  <div class="lex">
+<p class="def"><b>PageRank (= popularity)</b> How important an article is in the network of links. An article that many pages link to (and important pages above all) has a high PageRank. <i>United States</i> is high; <i>Zebra</i> is low.</p>
+<p class="def"><b>Hub</b> A very well connected article, linked from and to a huge number of pages (countries, continents, centuries). A hub is a crossroads: from there you can go almost anywhere.</p>
+<p class="def"><b>Shortest path</b> The smallest number of clicks needed to go from the start to the target, if you always picked the best link. It is the true distance between the two articles.</p>
+<p class="def"><b>Optimal click vs click away</b> An optimal click brings you one step closer to the target (the shortest path shrinks). A click away leaves you as far or even farther.</p>
+<p class="def"><b>On topic vs off topic</b> Every article has a category (Science, Geography, People…). A link is on topic when it shares a category with the target.</p>
+<p class="def"><b>Back-click</b> Using the back button to return to the previous page, usually after realizing you took a wrong turn.</p>
+<p class="def"><b>Win rate</b> The share of attempts at a game that reach the target.</p>
+<p class="def"><b>Timeout</b> An unfinished game in which the player stopped playing for too long. It counts as a loss.</p>
+</div>
+</div></section>
 
-    <p>PageRank of the articles used above:</p>
-    {% assign max_pr = s.pagerank.first.pr %}
-    <div class="pr-chart">
-      {% for a in s.pagerank %}
-        {% assign w = a.pr | times: 100 | divided_by: max_pr %}
-        <div class="pr-row">
-          <span class="pr-name">{{ a.article }}</span>
-          <div class="pr-track"><span class="pr-fill {{ a.role }}" style="width: {{ w }}%"></span></div>
-          <span class="pr-val">{{ a.pr }}</span>
-        </div>
-      {% endfor %}
-    </div>
-    <p class="caption">
-      PageRank × 10<sup>−4</sup>.
-      <span class="key start"></span> start article
-      <span class="key target"></span> target article.
-      For comparison, the median article has a PageRank of {{ s.pagerank_median }} × 10<sup>−4</sup>.
-    </p>
+<!-- ============ 5. PART 1 ============ -->
+<section id="difficulty"><div class="wide">
+  <div class="kicker">Part 1 · what you cannot control</div>
+  <h2>Setting the difficulty levels</h2>
+  <p>Remember: the players do not know how the levels are made. Here is the secret. Some parameters have a strong influence on the win rate, and the player has <b>no control over them</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target.</p>
+
+  <h3>① Distance: the further, the harder</h3>
+  <div class="fig">
+    <p class="title">Win rate by shortest-path length</p>
+    <div id="chDist"></div>
+    <div><button class="chip on" data-m="inc">With timeouts</button><button class="chip" data-m="exc">Without timeouts</button></div>
+    <div class="cap">Distances 2, 3 and 4 only: the distance-7 result had too few attempts (16) to be reliable. Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
   </div>
-</section>
 
-<section>
-  <h2>From criteria to levels: our model</h2>
-  <p>We trained a model (a logistic regression) on more than 42,000 past games. From the information available before play, it predicts the chance that a player wins a game. The two criteria above carry most of the information. The model also uses the PageRank and number of links of the start article, and how close the two topics are.</p>
-  <ol>
-    <li>Each game gets a <strong>predicted chance of winning</strong>.</li>
-    <li>Its <strong>difficulty score</strong> is <code>1 − predicted chance of winning</code>.</li>
-    <li>Games are sorted by score and split into <strong>five groups of the same size</strong>: level 1 holds the 20% easiest games, level 5 the 20% hardest.</li>
-  </ol>
+  <h3>② Slide through target fame</h3>
+  <p>Take the 26,019 distinct games and sort them by how famous their <b>target</b> is, into ten groups of equal size. Drag the slider from <i>obscure</i> to <i>famous</i>.</p>
+  <div class="fig" id="fameFig">
+    <div class="row">
+      <div>
+        <svg viewBox="0 0 360 250" id="iceberg" role="img" aria-label="iceberg of target fame"></svg>
+      </div>
+      <div style="text-align:center"><svg viewBox="0 0 240 150" id="gauge" style="margin:auto;max-width:280px"></svg><div class="note">expected win rate</div></div>
+    </div>
+    <input type="range" id="fame" min="1" max="10" value="2" step="1">
+    <div style="display:flex;justify-content:space-between" class="note"><span>← obscure target</span><span>famous target →</span></div>
+    <div id="fameTxt" class="tip" style="margin-top:10px"></div>
+    <p class="title" style="margin-top:14px">How long is the shortest path, for each decile?</p>
+    <div class="legend"><span><i style="background:#c9dcf0"></i>2 clicks</span><span><i style="background:#8db4de"></i>3 clicks</span><span><i style="background:#4a86c5"></i>4 clicks</span><span><i style="background:#1f4e8c"></i>5+ clicks</span><span><i style="background:none;border:2px solid var(--blue);border-radius:50%"></i>win rate</span></div>
+    <div id="chFame"></div>
+    <div class="cap">Targets are split into 10 groups of the same size (deciles) by PageRank, from the most obscure (1) to the most famous (10). Bars: share of start–target pairs at each shortest-path distance. Line: share of games won. Spearman ρ = −0.67 (95% CI −0.68 to −0.67) between target PageRank and path length.</div>
+</div>
+<p>Both parameters go together: <b>the more famous the target, the closer it is</b>, and the more often players win. Obscure targets are mostly 4 or 5+ clicks away, and only about 1 game in 5 is won. Famous targets are often just 2 clicks away, and about 4 games in 5 are won.</p>
+<div style="display:none">
+  </div>
 
-  <table class="simple-table">
-    <thead><tr><th>Level</th><th>Predicted chance of winning</th></tr></thead>
-    <tbody>
-      {% for l in site.data.levels %}
-        <tr><td><span class="pill level-{{ l.level }}">{{ l.level }}</span> {{ l.name }}</td><td>{{ l.predicted }}</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <h3>③ Five rounds, five steps of the staircase</h3>
+  <p>We gave these parameters (and a few others known before the game starts, like how well connected the start article is) to a model trained on the past games. It predicts the chance of winning each game. We then sorted all the games from easiest to hardest and cut them into five groups of the same size: the five rounds. Click a step to see its median distance and predicted win rate.</p>
+  <div class="fig">
+    <svg viewBox="0 0 760 300" id="stairs" role="img" aria-label="podium stairs of 5 rounds"></svg>
+    <div id="stairTxt" class="tip" style="margin-top:6px"></div>
+    <div class="cap">Median distance and predicted win rate per round (training pairs). The harder the round, the longer the stairs.</div>
+  </div>
 
-  <h3>Example: the most played games</h3>
-  <p>Here is how the model ranks the six games highlighted in the matrix above.</p>
-  <table class="simple-table">
-    <thead>
-      <tr><th>Game</th><th>Shortest path</th><th>Target PageRank (×10<sup>−4</sup>)</th><th>Predicted chance of winning</th><th>Level</th></tr>
-    </thead>
-    <tbody>
-      {% for g in s.games %}
-        <tr>
-          <td><strong>{{ g.start }} → {{ g.target }}</strong></td>
-          <td>{{ g.distance }}</td>
-          <td>{{ g.target_pr }}</td>
-          <td>{{ g.predicted }}%</td>
-          <td><span class="pill level-{{ g.level }}">{{ g.level }}</span></td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  <p class="caption">Both criteria matter. <em>Asteroid → Viking</em> and <em>Pyramid → Bean</em> both need 3 clicks, but Viking is much better connected than Bean: level 1 against level 3. And <em>Batman → Banana</em> needs more clicks than <em>Theatre → Zebra</em>, yet it is easier because Banana is better connected than Zebra.</p>
-</section>
+  
+  </div>
+
+  
+</div></section>
+
+<!-- ============ 6. PART 2 ============ -->
+<section id="strategy"><div class="wide">
+  <div class="kicker">Part 2 · What you can control</div>
+  <h2>Strategies for the player</h2>
+  <p>Now for what the player <i>can</i> control to increase their chances of winning. Two lessons:</p>
+  <p class="lesson"><b>a)</b> adapt your path to the difficulty</p>
+  <p class="lesson"><b>b)</b> read the whole article, so you never miss the link to the target</p>
+
+  <div class="fig" style="padding:8px">
+    <svg viewBox="0 0 900 190" aria-label="coach teaching the team">
+      <rect width="900" height="190" fill="#e6ede8"/><rect y="130" width="900" height="60" fill="#c3d3c8"/>
+      <rect x="260" y="14" width="380" height="104" rx="10" fill="#fff" stroke="#8a6a55" stroke-width="5"/>
+      <text x="278" y="38"  font-size="12" fill="#135029" font-weight="bold">TODAY: ZOOM OUT → ZOOM IN</text>
+      <path d="M290 100 Q340 40 440 55 T600 95" fill="none" stroke="#4a6fa5" stroke-width="3"/>
+      <circle cx="290" cy="100" r="9" fill="#efe445" stroke="#555"/><circle cx="440" cy="55" r="13" fill="#e3b23c" stroke="#555"/><circle cx="600" cy="95" r="9" fill="#135029" stroke="#555"/>
+      <g id="mini"></g>
+    </svg>
+  </div>
+
+  <h3>a) Path vs difficulty</h3>
+<h4 class="step">Step 1: size up your target</h4>
+  <p>First, look at the target article. Is it general knowledge? Then it has a high PageRank. Is it obscure, and you barely know what it refers to? Then it has a low PageRank. That one glance tells you a lot, because the PageRank of the target is strongly linked to how far it is.</p>
+  <div class="card gold">
+    <b class="sans">Guess how far you are, just from the title.</b> Before your first click, the fame of the target is the best clue to how far away it is (Spearman ρ = −0.67 between the target's PageRank and the shortest path; the five levels themselves follow target fame almost perfectly, ρ = −0.96). A country, a continent or a big event is often 2 clicks away. An obscure novel, bird or storm is usually 4 or more. You do not need to see any number: how well you know the target is enough to estimate the distance.
+  </div>
+  <div class="tip"><b class="sans">Coach’s tip.</b> Train on the topics that rank low. If you already know what an obscure target means, you know which direction to take. Examples of low-ranked articles in our data: <i>Aye-aye</i>, <i>Blue Tit</i>, <i>Basset Hound</i>, <i>Pygmy Hippopotamus</i>, <i>Nepenthes rajah</i>, <i>Mamenchisaurus</i>, <i>The Catcher in the Rye</i>, <i>Hurricane John (2006)</i>, <i>Pere Marquette 1225</i> (a steam locomotive). Typically they are rare animals and birds, dinosaurs, a single novel or film, an individual storm or an obscure railway engine. If your target looks like this, expect a long way round, and take a moment to understand what it is before you start.</div>
+
+  <h4 class="step">Step 2: choose your clicks according to the distance</h4>
+<p>Since the PageRank of the target tells you how far it is, you can guess whether you are 2 clicks or 5+ clicks away. And the best click is not the same in both cases.</p>
+  <div class="fig">
+    <div class="legend"><span><i style="background:var(--blue)"></i>clicked page is a hub (PageRank, +1 std)</span><span><i style="background:var(--orange)"></i>clicked page is in the target’s topic</span></div>
+    <div id="chOdds"></div>
+    <div class="cap">Odds ratio of getting closer to the target after a click, by distance before the click. Above 1: this kind of link helps. Whiskers: 95% CI (log scale, clustered by game). Topic is not significant from d = 5 on (p = 0.19 and 0.27), because few clicks land on a same-topic page that far from the target. That is a lack of evidence, not proof it stops mattering.</div>
+  </div>
+  <div class="card maroon">
+    <div class="rules2"><div><b class="sans" style="font-size:19px">Target is close (2–3 clicks)</b><p style="margin:6px 0 0">Prioritize a link <b>on the target's topic</b>. It more than doubles your odds of getting closer.</p></div><div><b class="sans" style="font-size:19px">Target is far (4+ clicks)</b><p style="margin:6px 0 0">Prioritize a <b>hub</b> first, even over a link on the target's topic. Then, as you get closer, switch to the target's topic.</p></div></div>
+    <div class="note" style="color:#555">Player-friendly version: from link titles only, “looks famous” and “title sounds like the target” reproduce the same pattern (title similarity OR = 2.7 at d = 2, falling to 1.2 at d ≥ 5; guessable PageRank rising from 1.07 to about 1.5–1.7).</div>
+  </div>
+
+  <h3>Your turn: which link would you click?</h3>
+  <div class="fig" id="quiz"></div>
+
+  <h4 class="step">Step 3: plan your route according to the level</h4>
+<p>Since the difficulty of a game is closely linked to the length of the shortest path, you can assume that a level 1 target is close: click on the target's topic right away. A level 5 target is far: click on a hub first. So your route should look like this, depending on the level you are playing.</p>
+  <div class="fig">
+    <div id="lvlChips"></div>
+    <div id="chProfile"></div>
+    <div id="profTxt" class="tip"></div>
+    <div class="cap">How well linked are the pages along winning routes? Everyone climbs to a hub first (≈20% of the route). At level 1 the target is itself well linked; at level 5 winners must come down a long way, from general to specific. (Illustrative values read from the notebook figure.)</div>
+  </div>
+
+  <div class="fig">
+    <p class="title">Another pro move: a calm start</p>
+    <p style="margin:6px 0">Players whose <b>first moves never took them away from the target</b> won <b>22 points more often</b> (95% CI 20.4–23.9 pp) than the others. A first click on a shortest path adds <b>about 12 points</b> (59.8% vs 48.8% win rate), and a first click in the target’s topic about <b>8 points</b>. Those effects survive without suspect games and on held-out pairs. The first click matters most on easy games (+14 points in round 1 vs. +6 in round 5).</p>
+    <div id="chFirst"></div>
+    <div class="cap">Associations, not proof of causation: better players probably also play better first clicks.</div>
+  </div>
+</div></section>
+
+<!-- ============ 7. PART 3 ============ -->
+<section id="skim"><div class="wide">
+  <div class="kicker">Strategies for the player · lesson b)</div>
+<h2>Read the whole article</h2>
+  <p>You wouldn't think so, but players often <b>miss the link that would take them to the target</b>. It delays their win, and some of them even give up and lose!</p>
+
+  <div class="fig" id="findFig">
+    <h3 style="margin:0 0 8px;font-size:30px">Find the target link</h3>
+    <p style="margin:0">You are on <b>Plant</b>. Your target, <b class="tgt">Sunlight</b>, is one click away. Click the right link!</p>
+    <div class="fbar"><label><input type="checkbox" id="skimMode"> skim mode: only look at the links</label><b id="clicks">clicks: 0</b></div>
+    <div id="plantBox"></div>
+    <div class="cap">Tip: most players click near the top… where the target usually isn't.</div>
+  </div>
+
+  <div class="fig">
+    <p class="title">Where was the target link, and where did they click instead?</p>
+    <div id="chZones"></div>
+    <div class="legend"><span><i style="background:#4a6fa5"></i>list + introduction</span><span><i style="background:#8cb6e0"></i>1st section</span><span><i style="background:#c9dcef"></i>2nd section</span><span><i style="background:#8d8d8d"></i>the rest</span></div>
+  <div class="cap">Games where the target link was on the page and the player clicked something else (first miss of each game). It happened in 21% of the times a player stood on a page linking directly to the target (6,097 of 28,750), in 12% of all games.</div>
+</div>
+<p>The reason: players look at the beginning of the page and rarely read further. When they missed the target, <b>72%</b> of the time the link was further down than the second section, but <b>55%</b> of their clicks went to the list and introduction at the top. After a miss, about half of the players still reach the target one click later, but <b>23% give up</b>.</p>
+
+  <h3>What happens after a miss?</h3>
+  <div class="fig">
+    <div class="row">
+      <div><p class="title">All games (4,939 first misses)</p><div id="chNext"></div></div>
+      <div><p class="title">…and the harder the round, the more they give up</p><div id="chGiveUp"></div></div>
+    </div>
+    <div class="legend"><span><i style="background:#c9dcf0"></i>1 click later</span><span><i style="background:#8db4de"></i>2</span><span><i style="background:#4a86c5"></i>3</span><span><i style="background:#1f4e8c"></i>4+</span><span><i style="background:#135029"></i>gave up</span></div>
+    <div class="cap">About half still reach the target on the next click, but 23% give up: 15% in round 1 and 56% in round 5. In a hard game links to the target are rare, so missing one often ends the game.</div>
+  </div>
+
+  <h3>Even a long page is quick to scan</h3>
+  <div class="row">
+    <div class="fig" style="margin:0">
+      <p class="title">Pages where the link was missed: ≈18 sections</p>
+      <div id="chSections"></div>
+      <div class="cap">The average article has 9.9 sections. Pages stay at ≈16 sections at every level, so hard games are not hard because pages are longer.</div>
+    </div>
+    <div class="card gold" style="margin:0;text-align:center">
+      <div class="big">≈ 3.3</div>
+      links per section<br><span class="note">(introduction and infobox excluded, the same at every level and for long or short pages)</span>
+      <p style="font-size:16px;margin:10px 0 0"><b>Skim the whole article before clicking.</b> Even a long page (18+ sections, where players miss the target most often) is quick to scan: you are not reading the text, only the links, and there are about 3 links per section.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 8. BONUS ============ -->
+<section id="bonus"><div class="wrap">
+  <div class="kicker">Bonus · Simulation game</div>
+  <h2>Simulate a championship</h2>
+<p>How hard is it to win every round? Each round is played with the predicted win rate of its level (an average player from the dataset). Play one championship, or simulate 1,000 players at once.</p>
+<div class="fig" id="sim2">
+ <div class="fbar" style="flex-wrap:wrap;gap:10px"><div><button class="chip on" data-mode="all">all 5 levels</button><button class="chip" data-mode="ends">levels 1 and 5 only</button></div><div><button class="chip" id="sim2-play">play one championship</button><button class="chip" id="sim2-many">simulate 1,000 players</button></div></div>
+ <div id="sim2-track" class="sim2"></div>
+ <p id="sim2-out" style="margin:14px 0 0;font-size:17px"></p>
+</div>
+<h3>Play a simulated game</h3>
+<p>A tiny, made-up mini-Wikipedia, to try the advice. Pick a round (the target changes), then click your way to the target. Your coach comments on every click.</p>
+<div class="fig" id="sim"></div>
+</div></section>
+
+<!-- ============ 9. CONCLUSION ============ -->
+<section id="conclusion"><div class="wrap" style="text-align:center">
+  <div class="kicker">Conclusion</div>
+  <h2>Bring back the trophy!</h2>
+  <div style="display:flex;gap:48px;align-items:center;flex-wrap:wrap;text-align:left;margin:24px 0 0">
+    <div style="flex:0 0 auto;margin:0 auto"><svg width="190" height="127" viewBox="0 0 150 100" role="img" aria-label="Podium"><rect x="5" y="45" width="42" height="50" fill="#ecebe8" stroke="#1b1a1f"/><text x="26" y="78" text-anchor="middle" font-size="22" font-weight="600" fill="#1b1a1f">3</text><rect x="54" y="8" width="42" height="87" fill="#135029" stroke="#135029"/><text x="75" y="58" text-anchor="middle" font-size="26" font-weight="600" fill="#fff">1</text><rect x="103" y="28" width="42" height="67" fill="#ecebe8" stroke="#1b1a1f"/><text x="124" y="68" text-anchor="middle" font-size="22" font-weight="600" fill="#1b1a1f">2</text></svg></div>
+    <div style="flex:1 1 360px">
+      <p style="margin:0">Here is the whole game plan, in four lines:</p>
+      <ul class="plan4">
+        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look at the target: <b>famous means close, obscure means far</b>.</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Close target: <b>stay on its topic</b>. Far target: <b>go through a hub first</b>, then narrow down.</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build your general knowledge, so that no target is a mystery.</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Skim the whole page</b> before you click: the target link is often further down.</span></li>
+      </ul>
+<p style="font-family:'Chalk',cursive;font-size:32px;line-height:1.2;color:var(--accent);margin:8px 0 0">Apply all of our advice, and you will surely bring back the trophy!</p>
+</div>
+</div>
+<div class="card" style="text-align:left;margin-top:30px">
+    <div style="display:flex;gap:16px;align-items:flex-start">
+      <svg width="86" height="76" viewBox="0 0 86 76" style="flex:none"><rect y="0" width="86" height="76" fill="#f0e0b8" rx="38" opacity=".6"/><rect x="8" y="48" width="70" height="26" fill="#9c6b3a"/><circle cx="43" cy="24" r="9" fill="#f1c9a5"/><rect x="33" y="33" width="20" height="18" fill="#2a2230"/></svg>
+      <div><b class="sans">The jury’s caveats.</b> Everything here is an <b>association from historical games</b>, not proof of cause and effect. We never watched anyone play a five-round tournament. The held-out test set was reused across several analyses, and players and articles can appear on both sides of a split. The five levels are chosen for a readable progression, not because five is “optimal”.</div>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="ft">Wikispeedia World Championship</div>
+  <p>Team {{ site.team }} · ADA 2026, EPFL</p>
+<small>Data: <a href="https://snap.stanford.edu/data/wikispeedia.html" style="color:#d4d2d9">Wikispeedia (West &amp; Leskovec)</a></small>
+</footer>

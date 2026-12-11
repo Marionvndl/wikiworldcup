@@ -1,0 +1,332 @@
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const C={maroon:'#135029',gold:'#e3b23c',blue:'#2a62a8',orange:'#135029',green:'#2f8f6b',grey:'#8a8590'};
+const RAMP=['#c9dcf0','#8db4de','#4a86c5','#1f4e8c'];
+const tt=$('#tt');
+function tip(el,html){el.addEventListener('mousemove',e=>{tt.style.display='block';tt.innerHTML=html;tt.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tt.style.top=e.clientY+14+'px'});el.addEventListener('mouseleave',()=>tt.style.display='none')}
+function svg(w,h,inner){return `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`}
+function bindTips(root){$$(root+' [data-t]').forEach(e=>tip(e,e.dataset.t))}
+function chips(sel,cb){$$(sel+' .chip').forEach(b=>b.onclick=()=>{$$(sel+' .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.m)})}
+const clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
+
+
+
+/* board writing on scroll */
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#board').classList.add('go');o.disconnect()}},{threshold:.3}).observe($('#board'));
+
+/* ---------- players, team ---------- */
+(()=>{const skin=['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'],hair=['#2a2230','#6b3b1e','#1d1d1d','#d9b44a','#8b4a22'],num=[8,23,10,6,15];let h='';
+ num.forEach((n,i)=>{const x=210+i*84;h+=`<g class="pl" data-t="Player #${n}: ready!"><circle cx="${x}" cy="225" r="21" fill="${skin[i]}"/><path d="M${x-21} 222c3-22 39-22 42 0-8-8-34-8-42 0z" fill="${hair[i]}"/><circle cx="${x-7}" cy="228" r="2" fill="#222"/><circle cx="${x+7}" cy="228" r="2" fill="#222"/><path d="M${x-6} 236q6 5 12 0" stroke="#222" fill="none"/><rect x="${x-24}" y="246" width="48" height="40" rx="9" fill="#135029"/><text x="${x}" y="274" text-anchor="middle" font-size="20" fill="#fff"  font-weight="bold">${n}</text><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="${2+i*.3}s" repeatCount="indefinite"/></g>`});
+ $('#players').innerHTML=h;bindTips('#players')})();
+
+/* ---------- generic bar chart ---------- */
+function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,ci}){
+  const L=50,B=h-50,T=20,R=w-10,n=labels.length,gw=(R-L)/n,k=series.length,bw=Math.min(70,gw*.8/k);
+  let s='';
+  for(let v=0;v<=ymax;v+=ymax/5){const y=B-(B-T)*v/ymax;s+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#888" >${v}${unit}</text>`}
+  labels.forEach((lb,i)=>{const cx=L+gw*(i+.5);s+=`<text x="${cx}" y="${B+20}" text-anchor="middle" font-size="13" >${lb}</text>`;
+    series.forEach((ser,j)=>{const v=ser[i],bh=(B-T)*v/ymax,x=cx-bw*k/2+j*bw;
+      s+=`<rect x="${x}" y="${B}" width="${bw-4}" height="0" rx="4" fill="${colors[j]}" data-t="<b>${labels[i]}</b><br>${names?names[j]+': ':''}${v}${unit}"><animate attributeName="height" from="0" to="${bh}" dur=".6s" fill="freeze"/><animate attributeName="y" from="${B}" to="${B-bh}" dur=".6s" fill="freeze"/></rect>${v?`<text x="${x+(bw-4)/2}" y="${B-bh-6}" text-anchor="middle" font-size="12.5" font-weight="bold"  fill="${colors[j]}">${v}${unit}</text>`:''}`})});
+  $(sel).innerHTML=svg(w,h,s)+(names&&k>1?`<div class="legend">${names.map((n,j)=>`<span><i style="background:${colors[j]}"></i>${n}</span>`).join('')}</div>`:'');bindTips(sel)}
+
+/* ---------- Part 1: distance ---------- */
+const distData={inc:[72,55,35],exc:[80,66,46]};
+const drawDist=m=>barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks'],series:[distData[m]],colors:['#2a62a8'],h:260});
+drawDist('inc');chips('#chDist',drawDist);
+$('#chDist').parentNode.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$$('#chDist ~ div .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawDist(b.dataset.m)});
+
+/* ---------- Part 1: fame slider ---------- */
+const shares=[[0,16,53,31],[2,33,60,5],[2,48,48,2],[7,61,31,1],[11,70,19,0],[16,72,12,0],[22,71,7,0],[30,67,3,0],[42,56,2,0],[66,33,0,0]];
+const win=[21,33,43,53,50,59,61,70,71,79];
+const ex=[['Mallard','Battle of the Little Bighorn'],['Baboon','Britney Spears'],['Walrus','Mount Rushmore'],['Charlie Chaplin','The Lion King'],['Stonehenge','Mona Lisa'],['Leonhard Euler','Vancouver'],['Oliver Cromwell','Guitar'],['Amsterdam','Vladimir Lenin'],['Tokyo','Olympic Games'],['Philosophy','Mexico']];
+const prLab=['4e-5','5e-5','8e-5','1e-4','1.3e-4','1.8e-4','3e-4','4e-4','7e-4','1.5e-3'];
+const barCols=['#c9dcf0','#8db4de','#4a86c5','#1f4e8c'];
+const tiers=[['The tip','everyone knows it'],['below the waterline','things you half-know'],['deep down','barely anyone knows what it is']];
+function drawFame(d){
+  const i=d-1,w=win[i];
+  // iceberg: target marker
+  const ty=clamp(235-(d-1)*(150/9),70,225);
+  let ib=`<rect width="360" height="250" fill="#fff"/><rect y="105" width="360" height="145" fill="#cfe3f3"/><rect y="0" width="360" height="105" fill="#eaf5fc"/><circle cx="320" cy="30" r="14" fill="#f6e7a0"/>
+   <path d="M160 105 L195 25 L235 105z" fill="#fff" stroke="#6b8aa6" stroke-width="2"/><path d="M110 105 H290 L255 185 L225 235 L150 235 L120 175z" fill="#dff0fb" stroke="#6b8aa6" stroke-width="2"/>
+   <line x1="0" x2="360" y1="105" y2="105" stroke="#6b8aa6" stroke-dasharray="5 4"/>
+   <text x="10" y="22" font-size="11"  fill="#456">▲ the tip: everyone knows it</text><text x="10" y="122" font-size="11"  fill="#456">below the waterline:</text><text x="10" y="135" font-size="11"  fill="#456">things you half-know</text><text x="10" y="232" font-size="11"  fill="#456">deep down: barely anyone</text><text x="10" y="245" font-size="11"  fill="#456">knows what it is</text>`;
+  const ey=235-(d-1)*(205/9);
+  ib+=`<g class="tgt" style="cursor:help"><circle cx="208" cy="${ey}" r="26" fill="#fff" opacity="0"/><circle cx="208" cy="${ey}" r="12" fill="#135029" stroke="#fff" stroke-width="2"><animate attributeName="r" values="12;15;12" dur="1.4s" repeatCount="indefinite"/></circle><text x="228" y="${ey+4}" font-size="12" font-weight="bold"  fill="#135029">your target</text></g>`;
+  $('#iceberg').innerHTML=ib;tip($('#iceberg .tgt'),`<b>Targets at this fame level</b> (decile ${d}, PageRank ≈ ${prLab[i]}) look like:<br>• ${ex[i][0]}<br>• ${ex[i][1]}`);
+  // gauge
+  const a=Math.PI*(1-w/100),cx=120,cy=120,r=95,nx=cx+Math.cos(a)*r*.82,ny=cy-Math.sin(a)*r*.82;
+  const P=(an,rr)=>`${cx+Math.cos(an)*rr},${cy-Math.sin(an)*rr}`;let g=`<path d="M${P(Math.PI,r)} A${r},${r} 0 0 1 ${P(0,r)} L${P(0,r-18)} A${r-18},${r-18} 0 0 0 ${P(Math.PI,r-18)}z" fill="#ecebe8"/>`;
+  if(w>0)g+=`<path d="M${P(Math.PI,r)} A${r},${r} 0 0 1 ${P(a,r)} L${P(a,r-18)} A${r-18},${r-18} 0 0 0 ${P(Math.PI,r-18)}z" fill="${(()=>{const t=Math.max(0,Math.min(1,(w-20)/60));return `hsl(${Math.round(t*120)} ${Math.round(70-t*8)}% ${Math.round(44+t*14)}%)`})()}"/>`;
+  g+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#1b1a1f" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="#1b1a1f"/><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="26" font-weight="600" fill="#1b1a1f">${w}%</text><text x="14" y="138" font-size="10" fill="#888">0</text><text x="214" y="138" font-size="10" fill="#888">100</text>`;
+  $('#gauge').innerHTML=g;
+  const s=shares[i],lab=['2 clicks','3 clicks','4 clicks','5+ clicks'];
+  const best=s.indexOf(Math.max(...s));
+  $('#fameTxt').innerHTML=`<b class="sans">Decile ${d}/10</b> (median PageRank ≈ ${prLab[i]}): the win rate is about <b>${w}%</b>, and most such games are <b>${lab[best]}</b> apart (${s[best]}%). `+'Hover over "your target" on the iceberg to see two example titles. '+(d<=3?'Obscure target: expect a long way. Learn what it is before the game starts!':d>=8?'Famous target: probably only 2–3 clicks away. Go straight for its topic.':'Middle of the pack.');
+  // chart
+  const W=760,H=300,L=50,B=H-50,T=15,gw=(W-L-10)/10;let c='';
+  for(let v=0;v<=100;v+=20){const y=B-(B-T)*v/100;c+=`<line x1="${L}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#888">${v}%</text>`}
+  shares.forEach((sh,k)=>{let y0=B;const x=L+gw*k+6;sh.forEach((v,j)=>{const hh=(B-T)*v/100;y0-=hh;if(v>0)c+=`<rect x="${x}" y="${y0}" width="${gw-12}" height="${hh}" fill="${barCols[j]}" opacity="${k===i?1:.6}" data-t="<b>Decile ${k+1}</b><br>${lab[j]}: ${v}%"/>`+(hh>16?`<text x="${x+(gw-12)/2}" y="${y0+hh/2+4}" text-anchor="middle" font-size="11" fill="${j>=2?'#fff':'#1b1a1f'}" opacity="1">${v}</text>`:'')});
+    c+=`<text x="${x+(gw-12)/2}" y="${B+18}" text-anchor="middle" font-size="12"  fill="${k===i?'#135029':'#777'}" font-weight="${k===i?'bold':'normal'}">${k+1}</text>`});
+  const pts=win.map((v,k)=>[L+gw*k+gw/2,B-(B-T)*v/100]);
+  c+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#4a6fa5" stroke-width="3"/>`+pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${k===i?8:5}" fill="#fff" stroke="#4a6fa5" stroke-width="3" data-t="<b>Decile ${k+1}</b><br>win rate ${win[k]}%"/>`).join('');
+  c+=`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#666" >target PageRank decile (1 = least famous → 10 = most famous)</text>`;
+  $('#chFame').innerHTML=svg(W,H,c);bindTips('#chFame');
+}
+$('#fame').oninput=e=>drawFame(+e.target.value);drawFame(2);
+
+/* ---------- Part 1: stairs ---------- */
+const lv=[{d:2,p:74,t:77,te:84,txt:'Round 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
+{d:3,p:63,t:63,te:73,txt:'Round 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
+{d:3,p:53,t:56,te:66,txt:'Round 3: still 3 clicks in the median, but the targets are less famous: predicted win rate ≈ 53%.'},
+{d:3,p:39,t:37,te:48,txt:'Round 4: the median distance is still 3, but the target is rarely famous (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
+{d:4,p:25,t:23,te:32,txt:'Round 5: median distance 4 clicks, obscure targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
+function drawStairs(sel){
+  let s='<rect width="760" height="300" fill="#fff"/>';const hs=[70,100,130,165,200];
+  lv.forEach((l,i)=>{const x=40+i*140,h=hs[i],y=270-h;s+=`<g class="stp" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="130" height="${h}" fill="${i===sel?'#135029':'#fff'}" stroke="#1b1a1f" stroke-width="1"/><text x="${x+65}" y="${y+30}" text-anchor="middle" font-weight="600" font-size="22" fill="${i===sel?'#fff':'#1b1a1f'}">R${i+1}</text><text x="${x+65}" y="${y+52}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">dist ~${l.d}</text><text x="${x+65}" y="${y+68}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">win ≈ ${l.p}%</text></g>`});
+  $('#stairs').innerHTML=s;$('#stairTxt').innerHTML=lv[sel].txt;$$('.stp').forEach(g=>g.onclick=()=>drawStairs(+g.dataset.i))}
+drawStairs(0);
+/* ---------- Part 2: mini players ---------- */
+(()=>{let h='';[0,1,2,3,4].forEach(i=>{const x=270+i*88;h+=`<circle cx="${x}" cy="150" r="15" fill="${['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'][i]}"/><rect x="${x-15}" y="164" width="30" height="24" rx="6" fill="#135029"/><text x="${x}" y="182" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">${[8,23,10,6,15][i]}</text>`});
+ h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';$('#mini').innerHTML=h})();
+
+/* ---------- Part 2: odds ratios ---------- */
+(()=>{const ds=['2','3','4','5','6+'];
+ const pr=[[1.16,1.14,1.18],[1.70,1.68,1.73],[1.71,1.66,1.77],[1.48,1.36,1.61],[1.80,1.37,2.36]];
+ const tp=[[2.40,2.33,2.48],[2.35,2.27,2.44],[1.46,1.35,1.58],[1.16,0.93,1.43],[0.76,0.47,1.24]];
+ const W=760,H=360,L=60,B=H-50,T=20,gw=(W-L-20)/5,lg=v=>B-(B-T)*(Math.log(v)-Math.log(.4))/(Math.log(3)-Math.log(.4));
+ let s='';[.5,1,1.5,2,2.5].forEach(v=>{s+=`<line x1="${L}" x2="${W-10}" y1="${lg(v)}" y2="${lg(v)}" stroke="${v==1?'#555':'#eee'}" ${v==1?'stroke-dasharray="5 4"':''}/><text x="${L-8}" y="${lg(v)+4}" text-anchor="end" font-size="12" fill="#888">${v}</text>`});
+ ds.forEach((d,i)=>{const cx=L+gw*(i+.5);s+=`<text x="${cx}" y="${B+22}" text-anchor="middle" font-size="14" >${d} clicks</text>`;
+  [[pr[i],0,C.blue,'Hub (PageRank)'],[tp[i],0,C.orange,'Same topic as target']].forEach(([v,dx,col,nm])=>{const x=cx+dx;
+   s+=`<g data-t="<b>${nm}</b>, ${d} clicks away<br>OR = ${v[0]} (95% CI ${v[1]}–${v[2]})"><line x1="${x}" x2="${x}" y1="${lg(v[1])}" y2="${lg(v[2])}" stroke="${col}" stroke-width="3" opacity=".75"/><circle cx="${x}" cy="${lg(v[0])}" r="9" stroke="#fff" stroke-width="2" fill="${col}"/></g>`})});
+ s+=`<text x="16" y="${H/2}" transform="rotate(-90 16 ${H/2})" text-anchor="middle" font-size="12" fill="#666" >odds ratio of getting closer</text><text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#666" >distance to the target before the click</text>`;
+ $('#chOdds').innerHTML=svg(W,H,s);bindTips('#chOdds')})();
+
+/* ---------- Part 2: quiz ---------- */
+const Q=[
+ {d:'3 clicks from the target',t:'Target: <b>Lemon</b>. You are on <b>Fruit</b>. Links: <i>Citrus</i> · <i>Agriculture</i> · <i>United States</i> · <i>20th century</i>.',ans:0,fb:['Near the target the topic matters most (OR ≈ 2.4 at d = 2–3). <i>Citrus</i> shares the target’s category.','Not now: hubs pay off when you are far away. Close to the target, follow its topic.','A hub is tempting, but with the target this close, stay in its topic.','A big hub, but not the best choice at this distance.']},
+ {d:'5+ clicks from the target',t:'Target: <b>Quetzal</b> (a bird). You are on <b>Pottery</b>. Links: <i>Clay</i> · <i>Ancient Greece</i> · <i>Europe</i> · <i>Glaze</i>.',ans:2,fb:['Clay is close to nothing in the target’s world. Zoom out first.','A decent hub, but <i>Europe</i> is better connected.','Far from the target: zoom out to a hub. <i>Europe</i> links to almost everything, then you can go for the bird.','Too specific. You need to get “general” first.']},
+ {d:'2 clicks from the target',t:'Target: <b>Piano</b>. You are on <b>Mozart</b>. Links: <i>Austria</i> · <i>Classical music</i> · <i>18th century</i> · <i>Europe</i>.',ans:1,fb:['A hub, but you’re already near. Stay on topic.','Same topic as the target, one step from <i>Piano</i>.','Famous, but far from the target’s topic.','Same: hub-first is for far targets only.']}];
+(()=>{let h='',i=0;const root=$('#quiz');
+ function draw(){const q=Q[i];root.innerHTML=`<p class="title">Quiz ${i+1}/${Q.length} · ${q.d}</p><p>${q.t}</p><div id="opts"></div><div class="fb" id="fb"></div><button class="chip" id="nxt" style="display:none">Next →</button>`;
+  const names=[...q.t.matchAll(/<i>(.*?)<\/i>/g)].map(m=>m[1]);
+  names.forEach((n,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=n;b.onclick=()=>{$$('#opts .opt').forEach(x=>x.disabled=true);b.classList.add(k===q.ans?'good':'bad');if(k!==q.ans)$$('#opts .opt')[q.ans].classList.add('good');$('#fb').innerHTML=q.fb[k];$('#nxt').style.display='inline-block';$('#nxt').textContent=i<Q.length-1?'Next →':'Start again'};$('#opts').appendChild(b)});
+  $('#nxt').onclick=()=>{i=(i+1)%Q.length;draw()}}
+ draw()})();
+
+/* ---------- Part 2: profile ---------- */
+const prof={1:[3.25,5.0,5.1,5.15,5.1,4.6],2:[3.05,4.87,4.9,4.8,4.55,3.62],3:[3.05,5.22,5.07,4.87,4.45,2.75],4:[2.9,5.1,4.9,4.6,4.07,1.98],5:[2.78,5.1,4.92,4.5,3.38,1.27]};
+const lcol=['#b5cde9','#86addb','#5589c6','#2a62a8','#1b1a1f'];let curL=5;
+const profTxt={1:'Round 1: a quick hop to the hubs, then you stay high until the very end: the target is itself well-connected.',2:'Round 2: you stay on hubs for most of the route, then dive.',3:'Round 3: zoom out, glide through hubs, then a steeper dive towards a less-known target.',4:'Round 4: the dive starts earlier: the target is obscure.',5:'Round 5: the classic “zoom out → zoom in”. You must reach a hub within the first couple of clicks, then narrow down sharply to a very obscure target.'};
+function drawProf(){const W=760,H=320,L=50,B=H-45,T=15,xs=i=>L+(W-L-30)*i/5,y=v=>B-(B-T)*(v-1)/(5.6-1);let s='';
+ [1.5,2.5,3.5,4.5,5.5].forEach(v=>s+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#888">${v}</text>`);
+ ['start','20%','40%','60%','80%','target'].forEach((l,i)=>s+=`<text x="${xs(i)}" y="${B+22}" text-anchor="middle" font-size="13" >${l}</text>`);
+ [1,2,3,4,5].forEach(l=>{const on=l===curL;const pts=prof[l].map((v,i)=>[xs(i),y(v)]);
+  s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${lcol[l-1]}" stroke-width="${on?5:2}" opacity="${on?1:.25}"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${on?7:3}" fill="${lcol[l-1]}" opacity="${on?1:.3}" data-t="Level ${l}<br>${['start','20%','40%','60%','80%','target'][i]}: ${prof[l][i]}"/>`).join('')});
+ s+=`<text x="${xs(1)}" y="${y(5.55)}" font-size="12" font-weight="bold" fill="${C.maroon}" text-anchor="middle">Zoom out</text><text x="${xs(4.4)}" y="${y(5.55)}" font-size="12" font-weight="bold" fill="${C.maroon}" text-anchor="middle">Zoom in</text>`;
+ s+=`<text x="16" y="${H/2}" transform="rotate(-90 16 ${H/2})" text-anchor="middle" font-size="12" fill="#666">mean log in-degree (how well-linked)</text>`;
+ $('#chProfile').innerHTML=svg(W,H,s);bindTips('#chProfile');$('#profTxt').innerHTML='<b class="sans">Your path:</b> '+profTxt[curL];
+ $('#lvlChips').innerHTML=[1,2,3,4,5].map(l=>`<button class="chip ${l===curL?'on':''}" data-l="${l}" style="border-color:${lcol[l-1]}">Round ${l}</button>`).join('');$$('#lvlChips .chip').forEach(b=>b.onclick=()=>{curL=+b.dataset.l;drawProf()})}
+drawProf();
+
+/* ---------- first click chart ---------- */
+barChart('#chFirst',{labels:['First click not on a shortest path','First click on a shortest path'],series:[[48.8,59.8]],colors:['#2a62a8'],h:240});
+$('#chFirst svg rect:nth-of-type(n)');
+
+/* ---------- Part 3 ---------- */
+function stackBar(sel,rows,cols,W=700,labW=130){const rh=48;let s='';
+ rows.forEach((r,i)=>{let x=labW;const y=10+i*(rh+10),tot=r.v.reduce((a,b)=>a+b,0);
+  s+=`<text x="${labW-8}" y="${y+rh/2+4}" text-anchor="end" font-size="13" >${r.l}</text>`;
+  r.v.forEach((v,j)=>{const w=(W-labW-10)*v/tot;s+=`<rect x="${x}" y="${y}" width="${w}" height="${rh}" fill="${cols[j]}" data-t="${r.l}<br>${r.n[j]}: ${v}%"><animate attributeName="width" from="0" to="${w}" dur=".7s"/></rect>`+(w>34?`<text x="${x+w/2}" y="${y+rh/2+4}" text-anchor="middle" font-size="13" fill="${['#efe445','#a8da6c','#c9dcef'].includes(cols[j])?'#222':'#fff'}" >${v}%</text>`:'');x+=w})});
+ $(sel).innerHTML=svg(W,rows.length*(rh+10)+10,s);bindTips(sel)}
+stackBar('#chZones',[{l:'target link (when missed)',v:[12,9,7,72],n:['list+intro','1st section','2nd section','the rest']},{l:'what they clicked instead',v:[55,11,7,27],n:['list+intro','1st section','2nd section','the rest']}],['#4a6fa5','#8cb6e0','#c9dcef','#8d8d8d'],760,190);
+const nxtCols=['#c9dcf0','#8db4de','#4a86c5','#1f4e8c','#135029'],nxtN=['1 click later','2 clicks later','3 clicks later','4+ clicks later','gave up'];
+barChart('#chNext',{labels:['1 click','2 clicks','3 clicks','4+','gave up'],series:[[49,14,6,8,23]],colors:['#2a62a8'],h:260,w:380,ymax:50});
+(()=>{const r=[[52,17,8,8,15],[49,15,6,8,21],[50,11,8,8,26],[41,8,6,6,41],[34,5,1,5,56]];
+ stackBar('#chGiveUp',r.map((v,i)=>({l:'level '+(i+1),v,n:nxtN})),nxtCols,380,64)})();
+(()=>{const lab=['1','2','3','4','5'],a=[18.1,18.9,19.2,18.4,18.6],bb=[15.2,14.7,13.9,13.7,0];barChart('#chSections',{labels:['1 click later','2','3','4+','gave up'],series:[a,bb.map(v=>v||0)],colors:['#135029','#2a62a8'],names:['page where link was missed','page where the target was finally clicked'],ymax:25,unit:'',h:280,w:520})})();
+// find-the-link game on the real Plant article
+(()=>{const PL=[{"h":"Plant","p":[[12,14,"Life",18,"Organism",7,"Tree",4,"Flower",8,"Fern",5,"Moss",7,15,26,19,"Fern",8,17,22,21,16,14,27,22,10,33,27,17,14,23,20,"Photosynthesis",17,16,10],[43,21,17,26,5]]},{"h":"Classification","p":[["Aristotle",25,15,22,9,11,"Carolus Linnaeus",22,24,19,"Animal",20,21,38,33,"Fungus",18,13,24,24,16,9,14,28,21,24,18,23,16,19,33,9],[24,21,12,20,32,23,16,4],[11,11,17,9],[18,8,41,20,28,24],[18,8,29,18,27,28,12,27,28,30,19],[38,18,20,14,26,6]]},{"h":"Embryophytes","p":[[17,30,37,23,20,14,20,9,29,24,8,"Moss",22,12],[6,17,"Eukaryote",15,32,17,14,"Photosynthesis",7,"Light",4,"Carbon dioxide",13,17,21,6,36,16,33,18,12,22,33,15,27,16,31,45],[36,31,13,21,38,38,20,41,16,38,21,16,5,25,29,23,16,19],[37,4,"Silurian",14,4,"Devonian",15,20,14,32,14,29,34,13,35,20,21,27,24,31,30],[32,26,26,24,33,39,17,4,"Permian",4,"Triassic",11,30,23,26,9,18,"Seed",25,26,32,38,14,12,15,11,11,25,11,31,11],[17,12,17,17,18,28,34,14,11,11,14,42,23,8,"Tree",10,35,13,12,20,20,13,10,22,"Jurassic",35,"Cretaceous",14,16,38,13,24,30,7,17,8,21]]},{"h":"Algae and fungi","p":[[36,32,44,7,21,26,29,43,10,20,27,20,15,18,22,45],[31,20,10,24,6,30,11,10,24,33,16,16,24,30,38,10,13,8,10,27,38,"Mitochondrion",18],[32,32,40,32,15,18,18,21,25,19,20,23,18,23,18,28,9,22,37,13,6],[30,"Fungus",27,26,21,13,22,10,25,17,17,10,25,18,16,16,32,27,18,21,26,26,"Animal",16,14,21]]},{"h":"Importance","p":[[12,20,28,32,29,24,17,43,33,9,29,14,4,"Agriculture",14,34,40,16,9]]},{"h":"Food","p":[[13,31,31,23,7,6,"Herbivore",25,19,10,"Corn",4,"Wheat",4,"Rice",15,10,4,"Potato",14,14,15,39,24,18,19,"Coffee",4,"Tea",4,"Wine",4,"Beer",4,"Alcohol",4,"Sugar",11,11,14,"Sugar beet",9,23,10,"Soybean",4,"Canola",4,"Safflower",4,"Sunflower",7,26,11,17,27,7]]},{"h":"Nonfood products","p":[["Wood",11,39,41,8,15,"Cotton",9,24,23,34,29,19,"Biofuel",4,"Coal",4,"Petroleum",29,17,36,6,"Morphine",33,13,31,21,7,28,9,12,23,24,20,34,21,35,33,22,14,21,10,38,29,26,36,14,30,40,33,25,18,9,19,27,6,8,18]]},{"h":"Aesthetic uses","p":[[30,26,17,10,10,45,20,11,21,10,26,16,27,18,17,14,28,26,9,9,7,38,18,24,18,18,26,29,40,25,15,14,31,31,15,33,33,29,"Forest",31,27,24,19,18,27,13]]},{"h":"Scientific and cultural uses","p":[[17,26,26,26,29,15,20,19,9,"Gregor Mendel",7,30,22,18,17,18,12,24,11,18,25,12,34,7,24,7,28,22,18,12,23,14,19,25,28,17,14,17,18,10,22,7,"Gardening",6,29,19,27,21,25,18]]},{"h":"Negative effects","p":[["Weed",10,9,15,8,18,28,11,21,17,32,21,"Invasive species",23,27,22,26,29,20,11,15,15,24,17,29,22,31,11,"Tobacco",20,30,4,"Lung cancer",9,8]]},{"h":"Growth","p":[[7,30,12,13,8,10,9,12,16,22,33,8,"Photosynthesis",16,9,"Sunlight",17,16,36,23,24,29,6,26,19,33,6,"Nitrogen",4,"Phosphorus",17,20,19,27,9,14,34,12,10,19,17,24,14,12,26,11],[18,14,10,21,21,28,13,37,15],[26,18,7],[22,34,15],[15,16,30,12],[37,33,12,10,19,17,16,13,"Temperate",10,29,12,10,21,17,21,7],[18,34,21,17,33,27,9,12,21,30,7,5],[30,28,15,29,23,12,48,10,24,19,16,21,13]]},{"h":"Ecological relationships","p":[[4,"Photosynthesis",12,11,9,22,30,9,15,36,18,25,8,8,6,19,28,19,13,15,27,34,21,7,22,8,12,8,24,27,19,19],[15,21,29,27,26,"Nitrogen fixation",23,24,"Nitrogen cycle",7,13,17,"Soil",34,27,13,22,18,25,7],[31,17,17,"Flower",20,14,22,23,15,"Fruit",11,12,30,16,14,"Ant",22,9,23,8,13,11,9,4,"Herbivore",23,18,15,"Fertilizer",4],[29,18,30,22,30,14,18,11,9,22,9,25,19,43,14,33,9,18,28,40,33,24,9,22,8],[13,29,20,38,27,24,18,30,23,12,39,21,15,15,12,38,18,13,18,13],[34,18,43,30,24,34,25,18,19,30,11,25,"Fern",4,"Moss",24,30,13,35,18],[5,28,6,17,"Sundew",11,29,17,31]]},{"h":"Fossils","p":[[5,"Fossil",35,38,"Amber",15,31,11,35,33,36,27,20,22,27,20,13,27,34,15,10],[30,32,24,12,29,20,9,18,19,31,21,10,12,9],[17,18,19,25,22,23,13,18,9,8,"Coal",9,33,17,13,16,26,10,18,7,"Glasgow",4,"Scotland",5,23,15,17,17],[33,27,19,24,34,16,27,11,18,"Arecaceae",16],[14,9,16,10,28,7,15,11,12,34,32,28,17,7,21,31,25,38,14,17,15,6,11],[26,38,36,27,27,21,35]]},{"h":"Internal Distribution","p":[[23,15,20,30,21,10,"Photosynthesis",6,20,6,"Photosynthesis",21,21,15,16,8]]}],TG='Sunlight';const box=$('#plantBox'),ck=$('#clicks');let n=0,done=false;
+ let h='';PL.forEach((sec,si)=>{h+=`<h4${si?'':' class="first"'}>${sec.h}</h4>`;if(!si)h+='<div class="note">↖ most players click here</div>';
+  sec.p.forEach(pa=>{h+='<p class="fl">'+pa.map(it=>typeof it==='number'?`<span class="bar" style="width:${Math.round(it*6.4)}px"></span>`:`<button class="lk" data-t="${it}">${it}</button>`).join('')+'</p>'})});
+ box.innerHTML=h;
+ box.onclick=e=>{const b=e.target.closest('.lk');if(!b||done||b.classList.contains('wrong'))return;n++;
+  if(b.dataset.t===TG){b.classList.add('right');done=true;ck.textContent='found! in '+n+' click'+(n>1?'s':'');ck.classList.add('found')}
+  else{b.classList.add('wrong');ck.textContent='clicks: '+n}};
+ $('#skimMode').onchange=e=>box.classList.toggle('skim',e.target.checked)})();
+
+/* ---------- Bonus simulation ---------- */
+(()=>{
+ // tiny fictional graph. h = hub, cat = category
+ const N={
+  'Sparrow':{c:'Nature',l:['Bird','Europe','Seed','Nest']},
+  'Bird':{c:'Nature',l:['Sparrow','Animal','Flight','Europe']},
+  'Animal':{c:'Nature',l:['Bird','Mammal','Earth','Europe']},
+  'Seed':{c:'Nature',l:['Plant','Sparrow']},'Nest':{c:'Nature',l:['Bird']},'Plant':{c:'Nature',l:['Seed','Earth']},
+  'Flight':{c:'Science',l:['Aircraft','Bird','Physics']},
+  'Physics':{c:'Science',l:['Flight','Rocket','Earth','Energy']},
+  'Aircraft':{c:'Science',l:['Flight','Rocket','Europe']},
+  'Rocket':{c:'Science',l:['Aircraft','Physics','Moon landing']},
+  'Energy':{c:'Science',l:['Physics','Earth']},
+  'Mammal':{c:'Nature',l:['Animal']},
+  'Earth':{c:'Geography',l:['Europe','Animal','Physics','Plant','Energy','Asia']},
+  'Europe':{c:'Geography',l:['Earth','Sparrow','Bird','Aircraft','World War II','Asia','Animal','Italy']},
+  'Asia':{c:'Geography',l:['Earth','Europe','Italy']},
+  'Italy':{c:'Geography',l:['Europe','Asia','Pasta']},
+  'Pasta':{c:'Everyday',l:['Italy']},
+  'World War II':{c:'History',l:['Europe','Rocket','Moon landing']},
+  'Moon landing':{c:'Science',l:['Rocket','World War II']}};
+ const hub=new Set(['Europe','Earth']);
+ const rounds=[{n:'Round 1 (easy)',s:'Sparrow',t:'Bird',tip:'The target is famous and one hop away: stay on topic.'},
+  {n:'Round 3 (medium)',s:'Sparrow',t:'Aircraft',tip:'The target is moderately famous: Hub or Topic could both work.'},
+  {n:'Round 5 (hard)',s:'Nest',t:'Moon landing',tip:'Far, obscure target. Zoom out to a hub first, then zoom in.'}];
+ // BFS distances to a target
+ const dist=t=>{const d={[t]:0},q=[t],rev={};for(const k in N)N[k].l.forEach(x=>(rev[x]=rev[x]||[]).push(k));while(q.length){const u=q.shift();(rev[u]||[]).forEach(v=>{if(d[v]==null){d[v]=d[u]+1;q.push(v)}})}return d};
+ const root=$('#sim');let R=0,cur,path,D;
+ function start(){const r=rounds[R];cur=r.s;path=[cur];D=dist(r.t);draw('Your coach: '+r.tip)}
+ function draw(msg){const r=rounds[R],done=cur===r.t;
+  root.innerHTML=`<div>${rounds.map((x,i)=>`<button class="chip ${i===R?'on':''}" data-r="${i}">${x.n}</button>`).join('')}</div>
+  <p class="sans" style="margin:10px 0 4px">Target: <b style="color:#135029">${r.t}</b> &nbsp;·&nbsp; You are on: <b>${cur}</b> &nbsp;·&nbsp; clicks: <b>${path.length-1}</b> &nbsp;·&nbsp; shortest possible: <b>${D[r.s]}</b></p>
+  <div class="pathbar">${path.map(p=>`<span>${p}</span>`).join(' → ')}</div>
+  ${done?`<div class="card gold" style="text-align:center"><b class="sans" style="font-size:22px">You win in ${path.length-1} clicks!</b><br>${path.length-1===D[r.s]?'A perfect, shortest path!':'The shortest path was '+D[r.s]+' clicks. Try again?'}</div>`:`<div class="gamegrid">${N[cur].l.map(l=>`<button class="gamebtn" data-l="${l}">${l}<span class="t">${hub.has(l)?'hub · ':''}${N[l]?N[l].c:''}</span></button>`).join('')}</div>`}
+  <div class="tip" style="margin-top:12px">${msg}</div><button class="chip" id="rst">Restart</button>`;
+  $$('#sim [data-r]').forEach(b=>b.onclick=()=>{R=+b.dataset.r;start()});$('#rst').onclick=start;
+  $$('#sim .gamebtn').forEach(b=>b.onclick=()=>{const l=b.dataset.l,before=D[cur],after=D[l]??99;let m='';
+   const sameTopic=N[l]&&N[l].c===N[r.t].c;
+   if(l===r.t)m='Straight into the target!';
+   else if(after<before)m=`One step closer (${after} left).`+(hub.has(l)?' And you hit a hub, nicely done.':sameTopic?' On-topic: great when you are close.':'');
+   else if(after===before)m=`➖ No progress (still ${after} away).`;
+   else m=`Moved away from the target (${after} left). Losers do this early on a lot.`;
+   if(path.length>=2&&path[path.length-2]===l)m+=' You went back to a page you’d just visited.';
+   cur=l;path.push(l);draw(m)})}
+ start()})();
+
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.querySelectorAll('svg path[fill="none"]').forEach(x=>x.setAttribute('pathLength','1'));f.classList.add('play');setTimeout(()=>f.classList.remove('play'),1800);io.unobserve(f)}}),{threshold:.25});
+document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
+/* ===== Wikispeedia globe: tiles, intro animation, scroll scenes ===== */
+(()=>{
+const D=Math.PI/180, GL=['W','Ω','Я','世','ع','क','α','ñ','ß','ת','한','ก','Ж','ψ'];
+const tiles=[];{let n=0;for(let b=0;b<5;b++){const la0=-90+36*b,off=(b%2)*.5;for(let k=0;k<10;k++){if(b===3&&k===2){n++;continue}tiles.push({la0,la1:la0+36,lo0:(k+off)*36,lo1:(k+off+1)*36,g:(n%2===0)?GL[(n>>1)%GL.length]:'',r1:Math.random(),r2:Math.random(),r3:Math.random()});n++}}}
+tiles.forEach(t=>{const lm=(t.la0+t.la1)/2,dl=2.6/Math.max(.4,Math.cos(lm*D)),dp=2.2,pts=[],e=(a0,a1,o0,o1,n)=>{for(let i=0;i<n;i++){const f=i/n;pts.push([a0+(a1-a0)*f,o0+(o1-o0)*f])}};
+ const A=t.la0+dp,B=t.la1-dp,L0=t.lo0+dl,L1=t.lo1-dl;
+ for(let i=0;i<4;i++)pts.push([A,L0+(L1-L0)*i/4]);for(let i=0;i<3;i++)pts.push([A+(B-A)*i/3,L1]);for(let i=0;i<4;i++)pts.push([B,L1-(L1-L0)*i/4]);for(let i=0;i<3;i++)pts.push([B-(B-A)*i/3,L0]);
+ t.v=pts.map(([la,lo])=>[Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D),Math.cos(la*D)*Math.cos(lo*D)]);
+ const lc=lm,oc=(t.lo0+t.lo1)/2;t.c=[Math.cos(lc*D)*Math.sin(oc*D),Math.sin(lc*D),Math.cos(lc*D)*Math.cos(oc*D)];});
+const TILT=.38,ct=Math.cos(TILT),st=Math.sin(TILT),Lg=[-.4,.5,.75];
+function rot(v,th){const c=Math.cos(th),s=Math.sin(th);let x=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c,y=v[1];return[x,y*ct-z*st,y*st+z*ct]}
+function shade(z,n,back){const l=Math.max(0,n[0]*Lg[0]+n[1]*Lg[1]+n[2]*Lg[2]);let v=118+127*(.15+.85*l);if(back)v*=.62;v=Math.round(v);return`rgb(${v},${v+3},${v-1})`}
+function drawTile(ctx,t,pts,cx,cy,col,glyph,fs,gx,gy){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=col;ctx.fill();
+ if(glyph){ctx.fillStyle='rgba(19,80,41,.85)';ctx.font=`600 ${fs}px "WikiSerif","Libertinus Serif",serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(glyph,gx,gy)}}
+/* render globe at rotation th, explode e in [0,1]; returns tile records */
+function globe(ctx,cx,cy,R,th,e,alpha,snapshot){
+ const recs=[];
+ tiles.forEach(t=>{const rc=rot(t.c,th);const s=1+e*(.3+.5*t.r1);const dx=rc[0]*R*(s-1)*1.0,dy=-rc[1]*R*(s-1)*1.0,dz=rc[2]+(s-1)*rc[2];
+  const back=rc[2]<-.28;if(back&&e<.02)return;
+  const pts=t.v.map(v=>{const r=rot(v,th);return[cx+r[0]*R+dx,cy-r[1]*R+dy]});
+  let mx=0,my=0;pts.forEach(p=>{mx+=p[0];my+=p[1]});mx/=pts.length;my/=pts.length;
+  const sp=e*e*(t.r2*2-1)*2.4,cs=Math.cos(sp),sn=Math.sin(sp);
+  const rel=pts.map(p=>{const x=p[0]-mx,y=p[1]-my;return[x*cs-y*sn,x*sn+y*cs]});
+  recs.push({t,z:dz,mx,my,rel,col:shade(rc[2],rc,back),back,sp,g:t.g,vis:Math.max(.0001,rc[2])});});
+ recs.sort((a,b)=>a.z-b.z);
+ if(!snapshot)recs.forEach(r=>{ctx.globalAlpha=alpha*(r.back?Math.min(1,e*3):1);const pts=r.rel.map(p=>[p[0]+r.mx,p[1]+r.my]);drawTile(ctx,r.t,pts,0,0,r.col,r.g&&!r.back?r.g:'',R*.17*(.4+.6*r.vis),r.mx,r.my);});
+ ctx.globalAlpha=1;return recs}
+window.__globe={globe,tiles,rot};
+
+/* nav logo: static globe */
+(()=>{const c=document.createElement('canvas'),S=30;c.width=c.height=S*3;c.style.cssText=`width:${S}px;height:${S}px;display:block`;const x=c.getContext('2d');x.scale(3,3);
+ const g=globe;
+ // small version: no glyphs except W on a few
+ const R=S/2-1.5;x.fillStyle='#135029';x.beginPath();x.arc(S/2,S/2,S/2,0,7);x.fill();
+ globe(x,S/2,S/2,R,.75,0,1);document.getElementById('navLogo').appendChild(c);document.getElementById('navLogo').style.cssText='display:flex;margin-right:10px'})();
+
+/* ---------- layout vars ---------- */
+const nav=document.querySelector('nav');const setNav=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setNav();addEventListener('resize',setNav);
+
+/* ---------- title letters ---------- */
+const title=document.getElementById('title');
+function mk(txt,cls){const w=document.createElement('span');if(cls)w.className=cls;w.style.display='block';
+ txt.split(' ').forEach((word,wi,arr)=>{const ww=document.createElement('span');ww.style.cssText='display:inline-block;white-space:nowrap';[...word].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch'+(i===0?' c':'');s.textContent=ch;ww.appendChild(s)});w.appendChild(ww);if(wi<arr.length-1)w.appendChild(document.createTextNode(' '))});return w}
+title.appendChild(mk('WIKISPEEDIA'));title.appendChild(mk('WORLD CHAMPIONSHIP','l2'));
+const chars=[...title.querySelectorAll('.ch')];
+
+/* ---------- intro animation ---------- */
+const cv=document.getElementById('gc'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(a,b,c)=>Math.max(b,Math.min(c,a));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function finish(){chars.forEach(c=>c.classList.add('on'));['welcome','sub'].forEach(i=>document.getElementById(i).classList.add('on'));cv.style.display='none';document.documentElement.style.overflow='';nav.classList.remove('hid');document.body.classList.remove('pre');}
+function intro(){
+ const dpr=Math.min(2,devicePixelRatio||1),W=stage.clientWidth,H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const cx=W/2,cy=H*.46,R=Math.min(W,H)*.40;
+ const T_ROT=1300,T_EXP=750,T_END=T_ROT+T_EXP,T_FLY=1500;
+ const thetaAt=t=>{const q=Math.min(t,T_END)/1000;return .4+1.0*q+1.9*q*q};
+ const eAt=t=>t<T_ROT?0:Math.pow(cl((t-T_ROT)/T_EXP,0,1),2);
+ let recs=null,t0=null,navShown=false;
+ document.documentElement.style.overflow='hidden';
+ const snap=t=>globe(ctx,cx,cy,R,thetaAt(t),eAt(t),1,true);
+ function showNav(){if(navShown)return;navShown=true;nav.classList.remove('hid');document.body.classList.remove('pre');
+  const kf=[];for(let i=0;i<=40;i++){const q=i/40;kf.push({transform:`translateY(${(-110*Math.exp(-4.2*q)*Math.cos(q*Math.PI*3.2)).toFixed(2)}%)`})}
+  nav.animate(kf,{duration:1300,easing:'linear'})}
+ window.__showNav=showNav;
+ function frame(ts){if(t0===null)t0=ts;const t=ts-t0;ctx.clearRect(0,0,W,H);
+  if(t<T_END){
+   const e=eAt(t),fade=cl(t/500,0,1);
+   ctx.globalAlpha=.18*fade;const g=ctx.createRadialGradient(cx,cy,R*.6,cx,cy,R*1.5);g.addColorStop(0,'#e8c15a');g.addColorStop(1,'rgba(232,193,90,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+   if(e<.35){ctx.globalAlpha=fade*(1-e/.35);ctx.fillStyle='#0f3d21';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.globalAlpha=1}
+   globe(ctx,cx,cy,R,thetaAt(t),e,fade);
+   requestAnimationFrame(frame);return}
+  if(!recs){recs=snap(T_END);const prev=new Map();snap(T_END-16).forEach(r=>prev.set(r.t,r));
+   recs.forEach(r=>{const q=prev.get(r.t)||r;r.vx=(r.mx-q.mx)/16;r.vy=(r.my-q.my)/16;
+    let dx=r.mx-cx,dy=r.my-cy;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+    const dist=Math.max(W,H)*(.7+Math.random()*.6);r.ax=dx*2*dist/(T_FLY*T_FLY);r.ay=dy*2*dist/(T_FLY*T_FLY);
+    r.w0=2*(r.t.r2*2-1)*2.4*(2/T_EXP);r.life=T_FLY*(.85+Math.random()*.3);r.sT=1+Math.random()*.9});
+   chars.forEach((c,i)=>setTimeout(()=>c.classList.add('on'),500+i*45));}
+  const tf=t-T_END;let done=true;
+  recs.forEach(r=>{const q=tf/r.life;if(q<1)done=false;
+   const x=r.mx+r.vx*tf+.5*r.ax*tf*tf,y=r.my+r.vy*tf+.5*r.ay*tf*tf;const sc=1+(r.sT-1)*cl(q,0,1),a=q<.55?1:1-(q-.55)/.45,rt=r.w0*tf;
+   if(a<=0)return;ctx.globalAlpha=a;const cs=Math.cos(rt)*sc,sn=Math.sin(rt)*sc;
+   const pts=r.rel.map(p=>[x+p[0]*cs-p[1]*sn,y+p[0]*sn+p[1]*cs]);
+   drawTile(ctx,r.t,pts,0,0,r.col,r.g&&!r.back&&q<.3?r.g:'',R*.17*sc,x,y)});
+  ctx.globalAlpha=1;
+  if(tf>250)showNav();
+  if(tf>900){document.getElementById('sub').classList.add('on');document.getElementById('welcome').classList.add('on')}
+  if(done){setTimeout(finish,300);return}
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)}
+if(reduce||scrollY>40||location.hash&&location.hash!=='#top')finish();else{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(intro,250))}
+
+/* ---------- scroll scenes ---------- */
+const story=document.getElementById('story');
+const p0=document.getElementById('p0'),p1=document.getElementById('p1');
+const sm=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
+const G=[19,80,41],W=[255,255,255];
+function update(){const r=story.getBoundingClientRect(),total=story.offsetHeight-stage.clientHeight;const p=cl(-r.top/total,0,1);
+ const bg=sm(cl((p-.22)/.2,0,1));stage.style.background=`rgb(${G.map((g,i)=>Math.round(lerp(g,W[i],bg))).join(',')})`;
+ const o0=sm(cl((p-.08)/.2,0,1));p0.style.opacity=1-o0;p0.style.transform=`translateY(${-o0*50}px)`;
+ const i1=sm(cl((p-.36)/.2,0,1));p1.style.opacity=i1;p1.style.transform=`translateY(${(1-i1)*40}px)`;p1.style.pointerEvents=i1>.6?'auto':'none';
+ // coaches slide in from the sides
+ const vh=innerHeight,mv=Math.min(innerWidth*.6,620);
+ document.querySelectorAll('#team .coach').forEach((el,i)=>{const rc=el.getBoundingClientRect();const e=sm(cl((vh*.98-rc.top)/(vh*.5)-i*.07,0,1));const dir=i<3?-1:1;
+  el.style.opacity=e;el.style.transform=`translateX(${dir*(1-e)*mv}px)`});
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});addEventListener('resize',update);update();
+})();
+
+(()=>{const st=document.querySelector('.stats');if(!st)return;const ns=[...st.querySelectorAll('.n')];const fmt=n=>Math.round(n).toLocaleString('en-US');
+ const set=(el,v)=>el.textContent=el.dataset.p+fmt(v);ns.forEach(n=>set(n,+n.dataset.v));
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){st.classList.add('in');return}
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();st.classList.add('in');const t0=performance.now();
+  (function f(t){const q=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-q,3);ns.forEach((n,i)=>set(n,+n.dataset.v*e));if(q<1)requestAnimationFrame(f)})(t0)}},{threshold:.5});
+ ns.forEach(n=>set(n,0));io.observe(st)})();
+
+(()=>{const P=[.74,.63,.53,.39,.25],NM=['Warm-up','Easy','Medium','Hard','Expert'];let mode='all',busy=false;const tr=document.getElementById('sim2-track'),out=document.getElementById('sim2-out');
+ tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Trophy</b><span>win every round</span><div class="res"></div></div>';
+ const cells=[...tr.children],act=()=>mode==='all'?[0,1,2,3,4]:[0,4];
+ function reset(){cells.forEach((c,i)=>{c.className='round'+(i<5&&!act().includes(i)?' dim':'');c.querySelector('.res').textContent=''})}
+ function readout(){const pr=act().reduce((a,k)=>a*P[k],1);out.innerHTML=`Chance of winning every round: <b>${(pr*100).toFixed(1)}%</b>, about 1 player in ${Math.round(1/pr)}.`}
+ reset();readout();
+ document.querySelectorAll('#sim2 [data-mode]').forEach(b=>b.onclick=()=>{if(busy)return;mode=b.dataset.mode;document.querySelectorAll('#sim2 [data-mode]').forEach(x=>x.classList.toggle('on',x===b));reset();readout()});
+ document.getElementById('sim2-play').onclick=async()=>{if(busy)return;busy=true;reset();let alive=true;
+  for(const k of act()){await new Promise(r=>setTimeout(r,650));const w=Math.random()<P[k];cells[k].classList.add(w?'won':'lost');cells[k].querySelector('.res').textContent=w?'win':'lose';if(!w){alive=false;break}}
+  if(alive){await new Promise(r=>setTimeout(r,500));cells[5].classList.add('won');cells[5].querySelector('.res').textContent='Trophy!';out.innerHTML='<b>You brought back the trophy!</b>'}else out.innerHTML='Eliminated. Only '+(P.length&&(act().reduce((a,k)=>a*P[k],1)*100).toFixed(1))+'% of players win every round.';
+  busy=false};
+ document.getElementById('sim2-many').onclick=()=>{if(busy)return;reset();let n=1000;const N=1000;act().forEach(k=>{let w=0;for(let i=0;i<n;i++)if(Math.random()<P[k])w++;n=w;cells[k].classList.add('won');cells[k].querySelector('.res').textContent=n+' left'});
+  cells[5].classList.add(n?'won':'lost');cells[5].querySelector('.res').textContent=n+' of '+N;out.innerHTML=`Out of 1,000 players, <b>${n}</b> brought back the trophy.`}})();
