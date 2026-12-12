@@ -1,5 +1,5 @@
 # The coaches (team bADAb00m).
-# photo: file name in assets/images/ (e.g. maria.jpg). Leave empty to show initials.
+# photo: file name in assets/images/ (e.g. maria.jpg). Leave empty to show the initial.
 - name: "Maria"
   role: Coach · difficulty levels
   photo: ""
@@ -9,9 +9,9 @@
 - name: "Marion"
   role: Coach
   photo: ""
-- name: "TODO: Name 4"
+- name: "Coach 4"
   role: Coach
   photo: ""
-- name: "TODO: Name 5"
+- name: "Coach 5"
   role: Coach
   photo: ""

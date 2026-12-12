@@ -1,19 +1,18 @@
-# docs_story — version "data story" of the site
+# docs_v1: the animated "data story" site
 
-Second version of the website, following the structure of the data story (ADA_story.pdf):
-
-1. Title page · 2. Introduction (rules, dataset, coaches) · 3. Research questions · 4. Summary ·
-5.0 Lexicon · 5.1 Setting the difficulty levels · 5.2 Strategies (a: path vs difficulty, b: read the whole article) ·
-6. Conclusion · 7. Bonus: championship simulation.
-
-The first version in `docs/` is unchanged. To publish this one instead, replace the content of `docs/` with this folder
-(same `baseurl`).
+Jekyll site (same structure as `docs/`): the Wikispeedia World Championship data story with the globe intro,
+scroll scenes and interactive charts.
 
 ## Where to edit
+- Coaches: `_data/team.yml`. Put each photo in `assets/images/` and write its file name in `photo`
+  (for example `maria.jpg`). With no photo, the page shows the initial.
+- Text and page structure: `index.html` (one `<section>` per chapter).
+- Style: `assets/css/story.css`. Fonts: `assets/fonts/`.
+- Charts, games, intro animation and scroll effects: `assets/js/story.js`
+  (the numbers read off notebook figures are in the chart code; replace them with the exact notebook values).
+- Site title and `baseurl`: `_config.yml`.
 
-- Text: `index.html` (one long page, one `<section>` per chapter).
-- Coaches: `_data/team.yml` (put photos in `assets/images/` and write the file name in `photo`).
-- Figures from the notebooks: `assets/images/`.
-- Interactive widgets: `assets/js/story.js`. The numbers at the top of the file (`DECILES`, `LEVELS`, `OR_HUB`, `OR_TOPIC`)
-  were read from the figures of the PDF: replace them with the exact values exported from the notebooks.
-- Style: `assets/css/story.css` (plain CSS, colors at the top).
+## Preview and publish
+Local preview: `bundle install && bundle exec jekyll serve`, then open `http://localhost:4000/wikiworldcup/`.
+GitHub Pages serves one folder: to publish this version, set the Pages source to `/docs_v1`
+(or copy its content into `docs/`).
