@@ -190,6 +190,16 @@ title: Welcome
     </svg>
   </div>
 
+  <div class="threadsfig" id="threads" data-src="{{ '/assets/data/threads.json' | relative_url }}">
+    <div class="tf-text">
+      <h3>Every winning route, one gold thread</h3>
+      <p>Each thread is the real route of one player who won. Articles sit by topic around the circle, the most important ones near the centre. Where thousands of routes cross, the gold piles up: those knots are the hubs. Winners from everywhere zoom out to them, then zoom in on their target.</p>
+    </div>
+    <canvas id="threadsCv" width="1600" height="1600" role="img" aria-label="Gold threads of 2,500 real winning routes, converging on hub articles such as United States and Europe near the centre"></canvas>
+    <p class="tf-cap" id="threadsCap"></p>
+    <p class="tf-ctl"><button class="chip" id="threadsAgain">Draw the routes again</button></p>
+  </div>
+
   <h3>a) Path vs difficulty</h3>
 <h4 class="step">Step 1: size up your target</h4>
   <p>First, look at the target article. Is it general knowledge? Then it has a high PageRank. Is it obscure, and you barely know what it refers to? Then it has a low PageRank. That one glance tells you a lot, because the PageRank of the target is strongly linked to how far it is.</p>

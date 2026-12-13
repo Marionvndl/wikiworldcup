@@ -187,3 +187,23 @@ h4.step{font-size:21px;margin:36px 0 8px;letter-spacing:-.02em}
 .team .coach .ph.initial{font-family:var(--display);font-size:34px;color:var(--accent)}
 .botrow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:700px){.botrow{grid-template-columns:1fr}}
+
+/* ===== texture: paper grain on the green opening scene, foil on the gold title ===== */
+#stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.p0 h1.wiki .l2.foil .ch{background:radial-gradient(circle 230px at var(--fx,50%) var(--fy,40%),#fffbe8 0%,#f6dc88 32%,#e8c15a 58%,#b98a25 100%);-webkit-background-clip:text;background-clip:text}
+
+/* ===== gold threads: every winning route, one thread (start of Part 2) ===== */
+.threadsfig{position:relative;width:100vw;margin:40px 0 48px calc(50% - 50vw);padding:56px 24px 36px;overflow:hidden;color:#fff;
+ background:radial-gradient(ellipse at 50% 55%,#1d6236 0%,var(--accent) 45%,#0d3a1c 100%)}
+.threadsfig::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.threadsfig .tf-text{max-width:760px;margin:0 auto}
+.threadsfig h3{color:#fff;margin-top:0}
+.threadsfig p{color:#d7e6dc}
+.threadsfig canvas{display:block;width:min(92vw,880px);height:auto;aspect-ratio:1;margin:0 auto}
+.threadsfig .tf-cap{max-width:640px;margin:8px auto 0;text-align:center;font-size:14.5px;color:#cfe0d4}
+.threadsfig .tf-ctl{text-align:center;margin:14px 0 0}
+.threadsfig .chip{background:transparent;color:#fff;border-color:#fff}
+.threadsfig .chip:hover{background:rgba(255,255,255,.12)}
+
