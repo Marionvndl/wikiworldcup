@@ -154,51 +154,49 @@ barChart('#chNext',{labels:['1 click','2 clicks','3 clicks','4+','gave up'],seri
   else{b.classList.add('wrong');ck.textContent='clicks: '+n}};
  $('#skimMode').onchange=e=>box.classList.toggle('skim',e.target.checked)})();
 
-/* ---------- Bonus simulation ---------- */
-(()=>{
- // tiny fictional graph. h = hub, cat = category
- const N={
-  'Sparrow':{c:'Nature',l:['Bird','Europe','Seed','Nest']},
-  'Bird':{c:'Nature',l:['Sparrow','Animal','Flight','Europe']},
-  'Animal':{c:'Nature',l:['Bird','Mammal','Earth','Europe']},
-  'Seed':{c:'Nature',l:['Plant','Sparrow']},'Nest':{c:'Nature',l:['Bird']},'Plant':{c:'Nature',l:['Seed','Earth']},
-  'Flight':{c:'Science',l:['Aircraft','Bird','Physics']},
-  'Physics':{c:'Science',l:['Flight','Rocket','Earth','Energy']},
-  'Aircraft':{c:'Science',l:['Flight','Rocket','Europe']},
-  'Rocket':{c:'Science',l:['Aircraft','Physics','Moon landing']},
-  'Energy':{c:'Science',l:['Physics','Earth']},
-  'Mammal':{c:'Nature',l:['Animal']},
-  'Earth':{c:'Geography',l:['Europe','Animal','Physics','Plant','Energy','Asia']},
-  'Europe':{c:'Geography',l:['Earth','Sparrow','Bird','Aircraft','World War II','Asia','Animal','Italy']},
-  'Asia':{c:'Geography',l:['Earth','Europe','Italy']},
-  'Italy':{c:'Geography',l:['Europe','Asia','Pasta']},
-  'Pasta':{c:'Everyday',l:['Italy']},
-  'World War II':{c:'History',l:['Europe','Rocket','Moon landing']},
-  'Moon landing':{c:'Science',l:['Rocket','World War II']}};
- const hub=new Set(['Europe','Earth']);
- const rounds=[{n:'Round 1 (easy)',s:'Sparrow',t:'Bird',tip:'The target is famous and one hop away: stay on topic.'},
-  {n:'Round 3 (medium)',s:'Sparrow',t:'Aircraft',tip:'The target is moderately famous: Hub or Topic could both work.'},
-  {n:'Round 5 (hard)',s:'Nest',t:'Moon landing',tip:'Far, obscure target. Zoom out to a hub first, then zoom in.'}];
- // BFS distances to a target
- const dist=t=>{const d={[t]:0},q=[t],rev={};for(const k in N)N[k].l.forEach(x=>(rev[x]=rev[x]||[]).push(k));while(q.length){const u=q.shift();(rev[u]||[]).forEach(v=>{if(d[v]==null){d[v]=d[u]+1;q.push(v)}})}return d};
- const root=$('#sim');let R=0,cur,path,D;
- function start(){const r=rounds[R];cur=r.s;path=[cur];D=dist(r.t);draw('Your coach: '+r.tip)}
- function draw(msg){const r=rounds[R],done=cur===r.t;
-  root.innerHTML=`<div>${rounds.map((x,i)=>`<button class="chip ${i===R?'on':''}" data-r="${i}">${x.n}</button>`).join('')}</div>
-  <p class="sans" style="margin:10px 0 4px">Target: <b style="color:#135029">${r.t}</b> &nbsp;·&nbsp; You are on: <b>${cur}</b> &nbsp;·&nbsp; clicks: <b>${path.length-1}</b> &nbsp;·&nbsp; shortest possible: <b>${D[r.s]}</b></p>
-  <div class="pathbar">${path.map(p=>`<span>${p}</span>`).join(' → ')}</div>
-  ${done?`<div class="card gold" style="text-align:center"><b class="sans" style="font-size:22px">You win in ${path.length-1} clicks!</b><br>${path.length-1===D[r.s]?'A perfect, shortest path!':'The shortest path was '+D[r.s]+' clicks. Try again?'}</div>`:`<div class="gamegrid">${N[cur].l.map(l=>`<button class="gamebtn" data-l="${l}">${l}<span class="t">${hub.has(l)?'hub · ':''}${N[l]?N[l].c:''}</span></button>`).join('')}</div>`}
-  <div class="tip" style="margin-top:12px">${msg}</div><button class="chip" id="rst">Restart</button>`;
-  $$('#sim [data-r]').forEach(b=>b.onclick=()=>{R=+b.dataset.r;start()});$('#rst').onclick=start;
-  $$('#sim .gamebtn').forEach(b=>b.onclick=()=>{const l=b.dataset.l,before=D[cur],after=D[l]??99;let m='';
-   const sameTopic=N[l]&&N[l].c===N[r.t].c;
-   if(l===r.t)m='Straight into the target!';
-   else if(after<before)m=`One step closer (${after} left).`+(hub.has(l)?' And you hit a hub, nicely done.':sameTopic?' On-topic: great when you are close.':'');
-   else if(after===before)m=`➖ No progress (still ${after} away).`;
-   else m=`Moved away from the target (${after} left). Losers do this early on a lot.`;
-   if(path.length>=2&&path[path.length-2]===l)m+=' You went back to a page you’d just visited.';
-   cur=l;path.push(l);draw(m)})}
- start()})();
+/* ---------- Bonus: race the coach bot on real games (data: assets/data/race.json) ---------- */
+(()=>{const box=document.getElementById('race');if(!box)return;
+ fetch(box.dataset.src).then(r=>r.json()).then(RACE=>{const nice=s=>s.replace(/_/g,' ');const RG=RACE,NM=RG.names.map(nice),A=RG.adj,HUB=new Set(RG.hubs),TOP=RG.tops.map(nice);
+ const rev=A.map(()=>[]);A.forEach((l,i)=>l.forEach(j=>rev[j].push(i)));
+ const bfs=t=>{const d=new Int16Array(A.length).fill(-1);d[t]=0;const q=[t];for(let k=0;k<q.length;k++){const u=q[k];for(const v of rev[u])if(d[v]<0){d[v]=d[u]+1;q.push(v)}}return d};
+ const root=$('#race');let R=1,G=null,cur,path,D,stack,msg='',done=false,gaveUp=false,last={};
+ const ORD={},POS={};
+ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function pick(r){R=r;if(!ORD[R]||POS[R]>=ORD[R].length){const prev=ORD[R]&&ORD[R][ORD[R].length-1];ORD[R]=shuffle(RG.games.filter(g=>g.r===R));if(prev&&ORD[R].length>1&&ORD[R][0]===prev)ORD[R].push(ORD[R].shift());POS[R]=0}
+  G=ORD[R][POS[R]++];restart()}
+ function restart(){const g=G;
+  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`Your coach: the target is ${g.d} clicks away at best. ${R>=4?'A hard round: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
+ const tag=i=>(HUB.has(i)?'hub · ':'')+(RG.cats[i]>=0?TOP[RG.cats[i]]:'');
+ const dd=i=>D[i]<0?'∞':D[i];
+ function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b style="color:#135029">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
+  const n=p.length-1;return `<b class="sans">Coach bot: ${ok?n+' clicks':'did not make it in 20 clicks'}</b><br>${h.join(' → ')}`}
+ function shortest(){const r=[G.s];let c=G.s;while(c!==G.t){c=A[c].find(x=>D[x]===D[c]-1);if(c===undefined)break;r.push(c)}return r.map(x=>NM[x]).join(' → ')}
+ function draw(){const t=G.t,links=A[cur];
+  const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Round ${r}</button>`).join('')}<button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button></div>
+  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#135029">${NM[t]}</b> · You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
+  <div class="pathbar">${path.map(x=>x==='<'?'<span>↩</span>':`<span>${NM[x]}</span>`).join(' → ')}</div>`;
+  let body;
+  if(done||gaveUp){const you=path.length-1,bp=G.coach,bok=G.cok,bot=bp.length-1;let verdict;
+   if(gaveUp)verdict=bok?'You gave up; the bot made it.':'You gave up, and so did the bot.';
+   else if(!bok)verdict='You beat the bot: it did not reach the target!';
+   else verdict=you<bot?'You beat the bot!':you===bot?'A draw with the bot.':'The bot was faster this time.';
+   body=`<div class="botrow"><div class="card gold"><b class="sans">You: ${gaveUp?'gave up after '+you+(you===1?' click':' clicks'):you+(you===1?' click':' clicks')}</b><br>${path.map(x=>x==='<'?'<span class="note">↩ back</span>':NM[x]).join(' → ')}</div><div class="card maroon">${botHtml()}</div></div>
+   <p class="sans" style="font-size:18px;margin:6px 0">${verdict}</p><p class="note" style="margin:0 0 10px">One of the shortest routes (${G.d} clicks): ${shortest()}</p><button class="chip" id="rcAgain">play another round ${R} game</button>`}
+  else body=`<p class="note" style="margin:6px 0">${links.length} links on this page, in the order of the article${stack.length>1?' · <button class="chip" id="rcBack" style="height:30px;line-height:28px">↩ back</button>':''} · <button class="chip" id="rcGive" style="height:30px;line-height:28px">give up</button></p>
+   <div class="gamegrid" style="max-height:330px;overflow:auto">${links.map(l=>`<button class="gamebtn" data-l="${l}">${NM[l]}<span class="t">${tag(l)}</span></button>`).join('')}</div>`;
+  root.innerHTML=head+body+`<div class="tip" style="margin-top:12px">${msg}</div>`;
+  $$('#race [data-r]').forEach(x=>x.onclick=()=>pick(+x.dataset.r));$('#rcNew').onclick=()=>pick(R);$('#rcRestart').onclick=restart;
+  if($('#rcAgain'))$('#rcAgain').onclick=()=>pick(R);
+  if($('#rcGive'))$('#rcGive').onclick=()=>{gaveUp=true;msg='Here is how the bot played it.';draw()};
+  if($('#rcBack'))$('#rcBack').onclick=()=>{stack.pop();cur=stack[stack.length-1];path.push('<');msg=`Back on ${NM[cur]} (${dd(cur)} left).`;draw()};
+  $$('#race .gamebtn').forEach(x=>x.onclick=()=>{const l=+x.dataset.l,before=D[cur],after=D[l];
+   if(l===t){msg='Straight into the target!';done=true}
+   else if(after<0)msg=`Dead end: the target cannot be reached from ${NM[l]}. Go back.`;
+   else if(after<before)msg=`One step closer (${after} left).`+(HUB.has(l)?' A hub, nicely done.':'');
+   else if(after===before)msg=`No progress (still ${after} away).`;
+   else msg=`Moved away from the target (${after} left). Losers do this early a lot.`;
+   cur=l;path.push(l);stack.push(l);draw()})}
+ pick(1)})})();
 
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.querySelectorAll('svg path[fill="none"]').forEach(x=>x.setAttribute('pathLength','1'));f.classList.add('play');setTimeout(()=>f.classList.remove('play'),1800);io.unobserve(f)}}),{threshold:.25});
 document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
@@ -317,11 +315,11 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
   (function f(t){const q=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-q,3);ns.forEach((n,i)=>set(n,+n.dataset.v*e));if(q<1)requestAnimationFrame(f)})(t0)}},{threshold:.5});
  ns.forEach(n=>set(n,0));io.observe(st)})();
 
-(()=>{const P=[.74,.63,.53,.39,.25],NM=['Warm-up','Easy','Medium','Hard','Expert'];let mode='all',busy=false;const tr=document.getElementById('sim2-track'),out=document.getElementById('sim2-out');
- tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Trophy</b><span>win every round</span><div class="res"></div></div>';
+(()=>{const P=[.766,.631,.558,.370,.226],PCI=[[74.6,78.7],[60.8,65.3],[52.8,58.7],[34.6,39.5],[20.4,24.8]],TCI={all:[2.0,2.6],ends:[15.6,19.1]},NM=['Warm-up','Easy','Medium','Hard','Expert'];let mode='all',busy=false;const tr=document.getElementById('sim2-track'),out=document.getElementById('sim2-out');
+ tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win (${Math.round(PCI[i][0])}–${Math.round(PCI[i][1])}%)</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Trophy</b><span>win every round</span><div class="res"></div></div>';
  const cells=[...tr.children],act=()=>mode==='all'?[0,1,2,3,4]:[0,4];
  function reset(){cells.forEach((c,i)=>{c.className='round'+(i<5&&!act().includes(i)?' dim':'');c.querySelector('.res').textContent=''})}
- function readout(){const pr=act().reduce((a,k)=>a*P[k],1);out.innerHTML=`Chance of winning every round: <b>${(pr*100).toFixed(1)}%</b>, about 1 player in ${Math.round(1/pr)}.`}
+ function readout(){const pr=act().reduce((a,k)=>a*P[k],1);out.innerHTML=`Chance of winning every round: <b>${(pr*100).toFixed(1)}%</b> (95% CI ${TCI[mode][0].toFixed(1)}–${TCI[mode][1].toFixed(1)}%), about 1 player in ${Math.round(1/pr)}.`}
  reset();readout();
  document.querySelectorAll('#sim2 [data-mode]').forEach(b=>b.onclick=()=>{if(busy)return;mode=b.dataset.mode;document.querySelectorAll('#sim2 [data-mode]').forEach(x=>x.classList.toggle('on',x===b));reset();readout()});
  document.getElementById('sim2-play').onclick=async()=>{if(busy)return;busy=true;reset();let alive=true;
@@ -330,3 +328,30 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
   busy=false};
  document.getElementById('sim2-many').onclick=()=>{if(busy)return;reset();let n=1000;const N=1000;act().forEach(k=>{let w=0;for(let i=0;i<n;i++)if(Math.random()<P[k])w++;n=w;cells[k].classList.add('won');cells[k].querySelector('.res').textContent=n+' left'});
   cells[5].classList.add(n?'won':'lost');cells[5].querySelector('.res').textContent=n+' of '+N;out.innerHTML=`Out of 1,000 players, <b>${n}</b> brought back the trophy.`}})();
+
+/* C2: a calm start you can see (win rate by number of early moves to a less related title, averaged over levels) */
+barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6,66.0,56.5,48.4]],colors:['#2a62a8'],h:250});
+
+/* C1: your level, your playbook (win-rate gap in points, [estimate, lo, hi] per round) */
+(()=>{const PB=[
+ {n:'Calm start (first 5 moves)',g:[[13.2,10.9,17.1],[17.5,14.8,20.1],[21.7,18.7,25.5],[27.5,24.3,30.9],[31.1,28.0,34.2]]},
+ {n:'First click on a shortest path',g:[[14.2,12.3,16.5],[13.2,11.3,15.7],[13.7,10.6,16.8],[8.2,2.8,12.3],[6.4,4.1,8.7]]},
+ {n:'First click on the target\u2019s topic',g:[[7.2,4.9,8.9],[7.8,4.5,10.5],[7.3,4.5,10.5],[14.4,7.8,22.2],[6.0,2.9,9.0]]},
+ {n:'First click on a hub',g:[[7.4,4.0,9.7],[5.3,2.4,7.5],[4.1,2.2,7.3],[0.3,-4.6,4.3],[2.6,0.2,4.8]]}];
+ function draw(l){l=+l;const W=760,rh=50,L=250,R=W-20,H=PB.length*rh+40,x=v=>L+(R-L)*(v+5)/45;let s='';
+  [-5,0,5,10,15,20,25,30,35,40].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="10" y2="${H-25}" stroke="${v===0?'#555':'#eee'}"/><text x="${x(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#888">${v>0?'+':''}${v}</text>`});
+  PB.forEach((r,i)=>{const [v,lo,hi]=r.g[l-1],y=14+i*rh,clear=lo>0,col=clear?C.blue:C.grey;
+   s+=`<text x="${L-10}" y="${y+20}" text-anchor="end" font-size="13.5">${r.n}</text><rect x="${Math.min(x(0),x(v))}" y="${y+6}" width="${Math.abs(x(v)-x(0))}" height="24" fill="${col}" opacity=".85" data-t="<b>${r.n}</b><br>Round ${l}: ${v>0?'+':''}${v} points (95% CI ${lo} to ${hi})"/>`;
+   s+=`<line x1="${x(lo)}" x2="${x(hi)}" y1="${y+18}" y2="${y+18}" stroke="#222" stroke-width="1.5"/><line x1="${x(lo)}" x2="${x(lo)}" y1="${y+12}" y2="${y+24}" stroke="#222"/><line x1="${x(hi)}" x2="${x(hi)}" y1="${y+12}" y2="${y+24}" stroke="#222"/>`;
+   s+=`<text x="${x(hi)+8}" y="${y+23}" font-size="12.5" font-weight="bold" fill="${col}">${v>0?'+':''}${v}</text>`});
+  $('#chPlaybook').innerHTML=svg(W,H,s);bindTips('#chPlaybook');
+  const ord=PB.map(r=>({n:r.n,v:r.g[l-1][0],lo:r.g[l-1][1]})).sort((a,b)=>b.v-a.v),weak=ord.filter(o=>o.lo<=0);
+  $('#pbTxt').innerHTML=`<b class="sans">Round ${l}.</b> The biggest edge goes with: <b>${ord[0].n.toLowerCase()}</b> (+${ord[0].v} points), then ${ord[1].n.toLowerCase()} (+${ord[1].v}).`+(weak.length?` ${weak.map(o=>o.n).join(', ')}: no clear edge in this round.`:'')}
+ draw(5);chips('#pbChips',draw)})();
+
+/* C3: stepping stones of each topic (share of winning paths through the article, each target counted once) */
+(()=>{const ST={"Geography": {"n": 636, "s": [["Europe", 13], ["Africa", 12], ["North America", 6], ["Atlantic Ocean", 5], ["Asia", 5], ["South America", 4]]}, "Science": {"n": 530, "s": [["Periodic table", 11], ["Animal", 9], ["Earth", 9], ["Bird", 8], ["Science", 8], ["Mammal", 7]]}, "People": {"n": 268, "s": [["United States", 29], ["United Kingdom", 15], ["President of the United States", 12], ["France", 5], ["British monarchy", 4], ["British Empire", 4]]}, "History": {"n": 206, "s": [["United Kingdom", 19], ["England", 13], ["World War II", 12], ["Roman Empire", 6], ["British monarchy", 5], ["British Empire", 5]]}, "Everyday life": {"n": 184, "s": [["Agriculture", 9], ["Fruit", 8], ["Plant", 7], ["Television", 6], ["Japan", 5], ["Film", 5]]}, "Countries": {"n": 179, "s": [["Africa", 20], ["Europe", 19], ["Asia", 8], ["United Nations", 7], ["North America", 6], ["South America", 6]]}, "Citizenship": {"n": 122, "s": [["United Kingdom", 14], ["United Nations", 6], ["Canada", 6], ["Human", 5], ["Democracy", 4], ["United States Constitution", 3]]}, "Design and Technology": {"n": 86, "s": [["London", 14], ["World War II", 6], ["Industrial Revolution", 6], ["Technology", 5], ["Computer", 4], ["Amtrak", 4]]}, "Language and literature": {"n": 67, "s": [["United Kingdom", 21], ["English language", 16], ["Europe", 15], ["England", 12], ["William Shakespeare", 12], ["Language", 8]]}, "Religion": {"n": 66, "s": [["Christianity", 18], ["Religion", 14], ["Roman Catholic Church", 11], ["Philosophy", 8], ["Islam", 8], ["Mythology", 6]]}, "Music": {"n": 45, "s": [["Music", 30], ["United Kingdom", 21], ["Musical instrument", 18], ["Jazz", 15], ["England", 13], ["Hip hop music", 10]]}, "IT": {"n": 37, "s": [["Computer", 54], ["Internet", 31], ["World Wide Web", 22], ["Microsoft Windows", 20], ["Computer science", 15], ["Programming language", 13]]}, "Business Studies": {"n": 33, "s": [["Currency", 15], ["Economics", 10], ["Finance", 7], ["Money", 7], ["Capitalism", 7], ["United Nations", 6]]}, "Mathematics": {"n": 24, "s": [["Mathematics", 66], ["Arithmetic", 14], ["Science", 12], ["Physics", 10], ["Differential equation", 9], ["Ancient Greece", 8]]}, "Art": {"n": 16, "s": [["Art", 34], ["Painting", 14], ["Renaissance", 12], ["Fine art", 10], ["Leonardo da Vinci", 9], ["Paris", 7]]}};const names=Object.keys(ST);
+ $('#stChipRow').innerHTML=names.map((n,i)=>`<button class="chip${i?'':' on'}" data-m="${n}">${n}</button>`).join('');
+ function draw(n){const d=ST[n],mx=Math.max(...d.s.map(r=>r[1]));
+  $('#stList').innerHTML=`<p class="note" style="margin:4px 0 10px">${d.n} targets in this topic</p>`+d.s.map(([a,p])=>`<div style="display:flex;align-items:center;gap:12px;margin:6px 0"><span class="sans" style="width:230px;text-align:right">${a}</span><span style="display:inline-block;height:20px;width:${Math.max(4,380*p/mx)}px;background:var(--blue,#2a62a8)"></span><b class="sans">${p}%</b></div>`).join('')}
+ draw(names[0]);chips('#stChips',draw)})();
