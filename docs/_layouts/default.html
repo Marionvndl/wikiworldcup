@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title }} · {{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
-    <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body class="pre">
     {{ content }}
-    <script src="{{ '/assets/js/story.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/story.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>
