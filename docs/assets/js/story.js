@@ -75,11 +75,11 @@ function drawFame(d){
 $('#fame').oninput=e=>drawFame(+e.target.value);drawFame(2);
 
 /* ---------- Part 1: stairs ---------- */
-const lv=[{d:2,p:74,t:77,te:84,txt:'Round 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
-{d:3,p:63,t:63,te:73,txt:'Round 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
-{d:3,p:53,t:56,te:66,txt:'Round 3: still 3 clicks in the median, but the targets are less famous: predicted win rate ≈ 53%.'},
-{d:3,p:39,t:37,te:48,txt:'Round 4: the median distance is still 3, but the target is rarely famous (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
-{d:4,p:25,t:23,te:32,txt:'Round 5: median distance 4 clicks, obscure targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
+const lv=[{d:2,p:74,t:77,te:84,txt:'Level 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
+{d:3,p:63,t:63,te:73,txt:'Level 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
+{d:3,p:53,t:56,te:66,txt:'Level 3: still 3 clicks in the median, but the targets are less famous: predicted win rate ≈ 53%.'},
+{d:3,p:39,t:37,te:48,txt:'Level 4: the median distance is still 3, but the target is rarely famous (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
+{d:4,p:25,t:23,te:32,txt:'Level 5: median distance 4 clicks, obscure targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
 function drawStairs(sel){
   let s='<rect width="760" height="300" fill="#fff"/>';const hs=[70,100,130,165,200];
   lv.forEach((l,i)=>{const x=40+i*140,h=hs[i],y=270-h;s+=`<g class="stp" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="130" height="${h}" fill="${i===sel?'#135029':'#fff'}" stroke="#1b1a1f" stroke-width="1"/><text x="${x+65}" y="${y+30}" text-anchor="middle" font-weight="600" font-size="22" fill="${i===sel?'#fff':'#1b1a1f'}">R${i+1}</text><text x="${x+65}" y="${y+52}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">dist ~${l.d}</text><text x="${x+65}" y="${y+68}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">win ≈ ${l.p}%</text></g>`});
@@ -116,7 +116,7 @@ const Q=[
 /* ---------- Part 2: profile ---------- */
 const prof={1:[3.25,5.0,5.1,5.15,5.1,4.6],2:[3.05,4.87,4.9,4.8,4.55,3.62],3:[3.05,5.22,5.07,4.87,4.45,2.75],4:[2.9,5.1,4.9,4.6,4.07,1.98],5:[2.78,5.1,4.92,4.5,3.38,1.27]};
 const lcol=['#b5cde9','#86addb','#5589c6','#2a62a8','#1b1a1f'];let curL=5;
-const profTxt={1:'Round 1: a quick hop to the hubs, then you stay high until the very end: the target is itself well-connected.',2:'Round 2: you stay on hubs for most of the route, then dive.',3:'Round 3: zoom out, glide through hubs, then a steeper dive towards a less-known target.',4:'Round 4: the dive starts earlier: the target is obscure.',5:'Round 5: the classic “zoom out → zoom in”. You must reach a hub within the first couple of clicks, then narrow down sharply to a very obscure target.'};
+const profTxt={1:'Level 1: a quick hop to the hubs, then you stay high until the very end: the target is itself well-connected.',2:'Level 2: you stay on hubs for most of the route, then dive.',3:'Level 3: zoom out, glide through hubs, then a steeper dive towards a less-known target.',4:'Level 4: the dive starts earlier: the target is obscure.',5:'Level 5: the classic “zoom out → zoom in”. You must reach a hub within the first couple of clicks, then narrow down sharply to a very obscure target.'};
 function drawProf(){const W=760,H=320,L=50,B=H-45,T=15,xs=i=>L+(W-L-30)*i/5,y=v=>B-(B-T)*(v-1)/(5.6-1);let s='';
  [1.5,2.5,3.5,4.5,5.5].forEach(v=>s+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#888">${v}</text>`);
  ['start','20%','40%','60%','80%','target'].forEach((l,i)=>s+=`<text x="${xs(i)}" y="${B+22}" text-anchor="middle" font-size="13" >${l}</text>`);
@@ -125,7 +125,7 @@ function drawProf(){const W=760,H=320,L=50,B=H-45,T=15,xs=i=>L+(W-L-30)*i/5,y=v=
  s+=`<text x="${xs(1)}" y="${y(5.55)}" font-size="12" font-weight="bold" fill="${C.maroon}" text-anchor="middle">Zoom out</text><text x="${xs(4.4)}" y="${y(5.55)}" font-size="12" font-weight="bold" fill="${C.maroon}" text-anchor="middle">Zoom in</text>`;
  s+=`<text x="16" y="${H/2}" transform="rotate(-90 16 ${H/2})" text-anchor="middle" font-size="12" fill="#666">mean log in-degree (how well-linked)</text>`;
  $('#chProfile').innerHTML=svg(W,H,s);bindTips('#chProfile');$('#profTxt').innerHTML='<b class="sans">Your path:</b> '+profTxt[curL];
- $('#lvlChips').innerHTML=[1,2,3,4,5].map(l=>`<button class="chip ${l===curL?'on':''}" data-l="${l}" style="border-color:${lcol[l-1]}">Round ${l}</button>`).join('');$$('#lvlChips .chip').forEach(b=>b.onclick=()=>{curL=+b.dataset.l;drawProf()})}
+ $('#lvlChips').innerHTML=[1,2,3,4,5].map(l=>`<button class="chip ${l===curL?'on':''}" data-l="${l}" style="border-color:${lcol[l-1]}">Level ${l}</button>`).join('');$$('#lvlChips .chip').forEach(b=>b.onclick=()=>{curL=+b.dataset.l;drawProf()})}
 drawProf();
 
 /* ---------- first click chart ---------- */
@@ -165,14 +165,14 @@ barChart('#chNext',{labels:['1 click','2 clicks','3 clicks','4+','gave up'],seri
  function pick(r){R=r;if(!ORD[R]||POS[R]>=ORD[R].length){const prev=ORD[R]&&ORD[R][ORD[R].length-1];ORD[R]=shuffle(RG.games.filter(g=>g.r===R));if(prev&&ORD[R].length>1&&ORD[R][0]===prev)ORD[R].push(ORD[R].shift());POS[R]=0}
   G=ORD[R][POS[R]++];restart()}
  function restart(){const g=G;
-  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`Your coach: the target is ${g.d} clicks away at best. ${R>=4?'A hard round: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
+  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`Your coach: the target is ${g.d} clicks away at best. ${R>=4?'A hard level: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
  const tag=i=>(HUB.has(i)?'hub · ':'')+(RG.cats[i]>=0?TOP[RG.cats[i]]:'');
  const dd=i=>D[i]<0?'∞':D[i];
  function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b style="color:#135029">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
   const n=p.length-1;return `<b class="sans">Coach bot: ${ok?n+' clicks':'did not make it in 20 clicks'}</b><br>${h.join(' → ')}`}
  function shortest(){const r=[G.s];let c=G.s;while(c!==G.t){c=A[c].find(x=>D[x]===D[c]-1);if(c===undefined)break;r.push(c)}return r.map(x=>NM[x]).join(' → ')}
  function draw(){const t=G.t,links=A[cur];
-  const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Round ${r}</button>`).join('')}<button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button></div>
+  const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Level ${r}</button>`).join('')}<button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button></div>
   <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#135029">${NM[t]}</b> · You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
   <div class="pathbar">${path.map(x=>x==='<'?'<span>↩</span>':`<span>${NM[x]}</span>`).join(' → ')}</div>`;
   let body;
@@ -181,7 +181,7 @@ barChart('#chNext',{labels:['1 click','2 clicks','3 clicks','4+','gave up'],seri
    else if(!bok)verdict='You beat the bot: it did not reach the target!';
    else verdict=you<bot?'You beat the bot!':you===bot?'A draw with the bot.':'The bot was faster this time.';
    body=`<div class="botrow"><div class="card gold"><b class="sans">You: ${gaveUp?'gave up after '+you+(you===1?' click':' clicks'):you+(you===1?' click':' clicks')}</b><br>${path.map(x=>x==='<'?'<span class="note">↩ back</span>':NM[x]).join(' → ')}</div><div class="card maroon">${botHtml()}</div></div>
-   <p class="sans" style="font-size:18px;margin:6px 0">${verdict}</p><p class="note" style="margin:0 0 10px">One of the shortest routes (${G.d} clicks): ${shortest()}</p><button class="chip" id="rcAgain">play another round ${R} game</button>`}
+   <p class="sans" style="font-size:18px;margin:6px 0">${verdict}</p><p class="note" style="margin:0 0 10px">One of the shortest routes (${G.d} clicks): ${shortest()}</p><button class="chip" id="rcAgain">play another level ${R} game</button>`}
   else body=`<p class="note" style="margin:6px 0">${links.length} links on this page, in the order of the article${stack.length>1?' · <button class="chip" id="rcBack" style="height:30px;line-height:28px">↩ back</button>':''} · <button class="chip" id="rcGive" style="height:30px;line-height:28px">give up</button></p>
    <div class="gamegrid" style="max-height:330px;overflow:auto">${links.map(l=>`<button class="gamebtn" data-l="${l}">${NM[l]}<span class="t">${tag(l)}</span></button>`).join('')}</div>`;
   root.innerHTML=head+body+`<div class="tip" style="margin-top:12px">${msg}</div>`;
@@ -316,18 +316,18 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
  ns.forEach(n=>set(n,0));io.observe(st)})();
 
 (()=>{const P=[.766,.631,.558,.370,.226],PCI=[[74.6,78.7],[60.8,65.3],[52.8,58.7],[34.6,39.5],[20.4,24.8]],TCI={all:[2.0,2.6],ends:[15.6,19.1]},NM=['Warm-up','Easy','Medium','Hard','Expert'];let mode='all',busy=false;const tr=document.getElementById('sim2-track'),out=document.getElementById('sim2-out');
- tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win (${Math.round(PCI[i][0])}–${Math.round(PCI[i][1])}%)</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Trophy</b><span>win every round</span><div class="res"></div></div>';
+ tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win (${Math.round(PCI[i][0])}–${Math.round(PCI[i][1])}%)</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Selected</b><span>pass all 5 levels</span><div class="res"></div></div>';
  const cells=[...tr.children],act=()=>mode==='all'?[0,1,2,3,4]:[0,4];
  function reset(){cells.forEach((c,i)=>{c.className='round'+(i<5&&!act().includes(i)?' dim':'');c.querySelector('.res').textContent=''})}
- function readout(){const pr=act().reduce((a,k)=>a*P[k],1);out.innerHTML=`Chance of winning every round: <b>${(pr*100).toFixed(1)}%</b> (95% CI ${TCI[mode][0].toFixed(1)}–${TCI[mode][1].toFixed(1)}%), about 1 player in ${Math.round(1/pr)}.`}
+ function readout(){const pr=act().reduce((a,k)=>a*P[k],1);out.innerHTML=`Chance of passing every level: <b>${(pr*100).toFixed(1)}%</b> (95% CI ${TCI[mode][0].toFixed(1)}–${TCI[mode][1].toFixed(1)}%), about 1 player in ${Math.round(1/pr)}.`}
  reset();readout();
  document.querySelectorAll('#sim2 [data-mode]').forEach(b=>b.onclick=()=>{if(busy)return;mode=b.dataset.mode;document.querySelectorAll('#sim2 [data-mode]').forEach(x=>x.classList.toggle('on',x===b));reset();readout()});
  document.getElementById('sim2-play').onclick=async()=>{if(busy)return;busy=true;reset();let alive=true;
   for(const k of act()){await new Promise(r=>setTimeout(r,650));const w=Math.random()<P[k];cells[k].classList.add(w?'won':'lost');cells[k].querySelector('.res').textContent=w?'win':'lose';if(!w){alive=false;break}}
-  if(alive){await new Promise(r=>setTimeout(r,500));cells[5].classList.add('won');cells[5].querySelector('.res').textContent='Trophy!';out.innerHTML='<b>You brought back the trophy!</b>'}else out.innerHTML='Eliminated. Only '+(P.length&&(act().reduce((a,k)=>a*P[k],1)*100).toFixed(1))+'% of players win every round.';
+  if(alive){await new Promise(r=>setTimeout(r,500));cells[5].classList.add('won');cells[5].querySelector('.res').textContent='Selected!';out.innerHTML='<b>You are selected for the Swiss team!</b>'}else out.innerHTML='Eliminated. Only '+(P.length&&(act().reduce((a,k)=>a*P[k],1)*100).toFixed(1))+'% of candidates pass every level.';
   busy=false};
  document.getElementById('sim2-many').onclick=()=>{if(busy)return;reset();let n=1000;const N=1000;act().forEach(k=>{let w=0;for(let i=0;i<n;i++)if(Math.random()<P[k])w++;n=w;cells[k].classList.add('won');cells[k].querySelector('.res').textContent=n+' left'});
-  cells[5].classList.add(n?'won':'lost');cells[5].querySelector('.res').textContent=n+' of '+N;out.innerHTML=`Out of 1,000 players, <b>${n}</b> brought back the trophy.`}})();
+  cells[5].classList.add(n?'won':'lost');cells[5].querySelector('.res').textContent=n+' of '+N;out.innerHTML=`Out of 1,000 candidates, <b>${n}</b> qualified.`}})();
 
 /* C2: a calm start you can see (win rate by number of early moves to a less related title, averaged over levels) */
 barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6,66.0,56.5,48.4]],colors:['#2a62a8'],h:250});
@@ -341,12 +341,12 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
  function draw(l){l=+l;const W=760,rh=50,L=250,R=W-20,H=PB.length*rh+40,x=v=>L+(R-L)*(v+5)/45;let s='';
   [-5,0,5,10,15,20,25,30,35,40].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="10" y2="${H-25}" stroke="${v===0?'#555':'#eee'}"/><text x="${x(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#888">${v>0?'+':''}${v}</text>`});
   PB.forEach((r,i)=>{const [v,lo,hi]=r.g[l-1],y=14+i*rh,clear=lo>0,col=clear?C.blue:C.grey;
-   s+=`<text x="${L-10}" y="${y+20}" text-anchor="end" font-size="13.5">${r.n}</text><rect x="${Math.min(x(0),x(v))}" y="${y+6}" width="${Math.abs(x(v)-x(0))}" height="24" fill="${col}" opacity=".85" data-t="<b>${r.n}</b><br>Round ${l}: ${v>0?'+':''}${v} points (95% CI ${lo} to ${hi})"/>`;
+   s+=`<text x="${L-10}" y="${y+20}" text-anchor="end" font-size="13.5">${r.n}</text><rect x="${Math.min(x(0),x(v))}" y="${y+6}" width="${Math.abs(x(v)-x(0))}" height="24" fill="${col}" opacity=".85" data-t="<b>${r.n}</b><br>Level ${l}: ${v>0?'+':''}${v} points (95% CI ${lo} to ${hi})"/>`;
    s+=`<line x1="${x(lo)}" x2="${x(hi)}" y1="${y+18}" y2="${y+18}" stroke="#222" stroke-width="1.5"/><line x1="${x(lo)}" x2="${x(lo)}" y1="${y+12}" y2="${y+24}" stroke="#222"/><line x1="${x(hi)}" x2="${x(hi)}" y1="${y+12}" y2="${y+24}" stroke="#222"/>`;
    s+=`<text x="${x(hi)+8}" y="${y+23}" font-size="12.5" font-weight="bold" fill="${col}">${v>0?'+':''}${v}</text>`});
   $('#chPlaybook').innerHTML=svg(W,H,s);bindTips('#chPlaybook');
   const ord=PB.map(r=>({n:r.n,v:r.g[l-1][0],lo:r.g[l-1][1]})).sort((a,b)=>b.v-a.v),weak=ord.filter(o=>o.lo<=0);
-  $('#pbTxt').innerHTML=`<b class="sans">Round ${l}.</b> The biggest edge goes with: <b>${ord[0].n.toLowerCase()}</b> (+${ord[0].v} points), then ${ord[1].n.toLowerCase()} (+${ord[1].v}).`+(weak.length?` ${weak.map(o=>o.n).join(', ')}: no clear edge in this round.`:'')}
+  $('#pbTxt').innerHTML=`<b class="sans">Level ${l}.</b> The biggest edge goes with: <b>${ord[0].n.toLowerCase()}</b> (+${ord[0].v} points), then ${ord[1].n.toLowerCase()} (+${ord[1].v}).`+(weak.length?` ${weak.map(o=>o.n).join(', ')}: no clear edge at this level.`:'')}
  draw(5);chips('#pbChips',draw)})();
 
 /* C3: stepping stones of each topic (share of winning paths through the article, each target counted once) */
