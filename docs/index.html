@@ -6,7 +6,7 @@ title: Welcome
 
 <nav class="hid">
   <a class="brand" href="#top" aria-label="WWC Wikispeedia, back to the top"><span id="navLogo"></span><span class="wm"><span class="c">W</span>W<span class="c">C</span>.<span class="c">W</span>IKISPEEDI<span class="c">A</span></span></a>
-  <a href="#intro">Intro</a><a href="#worldcup">World Cup</a><a href="#difficulty">Levels</a><a href="#coaches">Coaching</a><a href="#strategy">Advice</a><a href="#bonus">Train</a><a href="#conclusion">Conclusion</a>
+  <a href="#intro">Intro</a><a href="#worldcup">World Cup</a><a href="#difficulty">Levels</a><a href="#coaches">Coaching</a><a href="#strategy">Advice</a><a href="#bonus">Training</a><a href="#conclusion">Conclusion</a>
 </nav>
 
 <!-- ============ 1+2. STORY ============ -->
@@ -14,23 +14,17 @@ title: Welcome
  <div id="intro" class="marker"></div>
  <div id="stage">
   <div class="panel p0" id="p0">
-   <p class="small" id="welcome">Ladies and gentlemen, welcome to the…</p>
+   <div id="threads" class="hero-threads" data-src="{{ '/assets/data/threads.json' | relative_url }}"><canvas id="threadsCv" width="1600" height="1600" role="img" aria-label="Gold threads of 2,500 real winning routes, converging on hub articles near the centre"></canvas></div>
    <h1 class="wiki" id="title" aria-label="Wikispeedia World Championship"></h1>
-   <p class="sub" id="sub">Five levels. One place on the Swiss team. Only Wikipedia links allowed.</p>
   </div>
   <canvas id="gc" aria-hidden="true"></canvas>
-  <div class="panel tx" id="p1"><div class="kicker">Introduction</div><h2>The Swiss selection is open…</h2><p>The first <b>Wikispeedia World Cup</b> is coming, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out.</p><p style="margin-top:16px">To be <b>selected</b>, a candidate has to pass the <b>five levels</b> of the qualification, one after the other. Very few make it: an average player passes all five only about 2 times in 100.</p></div>
+  <div class="panel tx" id="p1"><h2>The Swiss selection is open…</h2>
+<p>The first <b>Wikispeedia World Cup</b> is coming, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out.</p>
+<p>To be <b>selected</b>, a candidate has to pass the <b>five levels</b> of the qualification, one after the other.</p>
+<p>We are team <b>bADAb00m</b>, a team of coaches. We studied thousands of real Wikispeedia games to understand what makes a player win, and we offer to train every motivated candidate. Our programme has three steps:</p>
+<ol><li><a href="#worldcup">The Wikispeedia World Cup</a>: the rules of the game, and how the committee builds the five qualification levels.</li><li><a href="#coaches">Our coaching</a>: the questions we asked, the games we analysed, and what we found, turned into advice.</li><li><a href="#bonus">Training</a>: play real games of every level, and see whether you would qualify.</li></ol></div>
  </div>
 </div>
-
-<section id="format"><div class="wrap">
-  <p>We are team <b>bADAb00m</b>, a team of coaches. We studied thousands of real Wikispeedia games to understand what makes a player win, and we offer to train every motivated candidate. Our programme has three steps:</p>
-  <ol class="plan">
-    <li><a href="#worldcup"><b>The Wikispeedia World Cup</b></a>: the rules of the game, and how the committee builds the five qualification levels.</li>
-    <li><a href="#coaches"><b>Our coaching</b></a>: the questions we asked, the games we analysed, and what we found, turned into advice.</li>
-    <li><a href="#bonus"><b>Train with us</b></a>: play real games of every level, and see whether you would qualify.</li>
-  </ol>
-</div></section>
 
 <!-- ============ PART 1. THE WIKISPEEDIA WORLD CUP ============ -->
 <section id="worldcup"><div class="wrap">
@@ -199,15 +193,6 @@ title: Welcome
     </svg>
   </div>
 
-  <div class="threadsfig" id="threads" data-src="{{ '/assets/data/threads.json' | relative_url }}">
-    <div class="tf-text">
-      <h3>Every winning route, one gold thread</h3>
-      <p>Each thread is the real route of one player who won. Articles sit by topic around the circle, the most important ones near the centre. Where thousands of routes cross, the gold piles up: those knots are the hubs. Winners from everywhere zoom out to them, then zoom in on their target.</p>
-    </div>
-    <canvas id="threadsCv" width="1600" height="1600" role="img" aria-label="Gold threads of 2,500 real winning routes, converging on hub articles such as United States and Europe near the centre"></canvas>
-    <p class="tf-cap" id="threadsCap"></p>
-    <p class="tf-ctl"><button class="chip" id="threadsAgain">Draw the routes again</button></p>
-  </div>
 
   <h3>a) Path vs difficulty</h3>
 <h4 class="step">Step 1: size up your target</h4>
@@ -229,8 +214,7 @@ title: Welcome
     <div class="note" style="color:#555">Player-friendly version: from link titles only, “looks famous” and “title sounds like the target” reproduce the same pattern (title similarity OR = 2.7 at d = 2, falling to 1.2 at d ≥ 5; guessable PageRank rising from 1.07 to about 1.5–1.7).</div>
   </div>
 
-  <h3>Your turn: which link would you click?</h3>
-  <div class="fig" id="quiz"></div>
+  <p>Put it into practice with the quiz in the <a href="#bonus">training</a> part.</p>
 
   <h4 class="step">Step 3: plan your route according to the level</h4>
 <p>Since the difficulty of a game is closely linked to the length of the shortest path, you can assume that a level 1 target is close: click on the target's topic right away. A level 5 target is usually far: unless a link is clearly related to it, go through a hub first. So your route should look like this, depending on the level you are playing.</p>
@@ -277,15 +261,8 @@ title: Welcome
 <section id="skim"><div class="wide">
   <div class="kicker">Our results · lesson b)</div>
 <h2>b) Read the whole article</h2>
-  <p>You wouldn't think so, but players often <b>miss the link that would take them to the target</b>. It delays their win, and some of them even give up and lose!</p>
+  <p>You wouldn't think so, but players often <b>miss the link that would take them to the target</b>. It delays their win, and some of them even give up and lose! (You can test yourself in the <a href="#bonus">training</a> part.)</p>
 
-  <div class="fig" id="findFig">
-    <h3 style="margin:0 0 8px;font-size:30px">Find the target link</h3>
-    <p style="margin:0">You are on <b>Plant</b>. Your target, <b class="tgt">Sunlight</b>, is one click away. Click the right link!</p>
-    <div class="fbar"><label><input type="checkbox" id="skimMode"> skim mode: only look at the links</label><b id="clicks">clicks: 0</b></div>
-    <div id="plantBox"></div>
-    <div class="cap">Tip: most players click near the top… where the target usually isn't.</div>
-  </div>
 
   <div class="fig">
     <p class="title">Where was the target link, and where did they click instead?</p>
@@ -320,19 +297,32 @@ title: Welcome
   </div>
 </div></section>
 
-<!-- ============ PART 3. TRAIN WITH US ============ -->
+<!-- ============ PART 3. TRAINING ============ -->
 <section id="bonus"><div class="wrap">
-  <div class="kicker">Part 3 · Train with us</div>
-  <h2>Will you qualify? Simulate the selection</h2>
+  <div class="kicker">Part 3 · Training</div>
+  <h2>Training</h2>
+<p>Time to practise. Four exercises, from a quick quiz to a full selection.</p>
+<h3>Which link would you click?</h3>
+<p>Lesson a) in practice: for each situation, pick the link a coach would click.</p>
+<div class="fig" id="quiz"></div>
+<h3>Find the target link</h3>
+<p>Lesson b) in practice: the target is one click away, somewhere on the page.</p>
+  <div class="fig" id="findFig">
+    <p style="margin:0">You are on <b>Plant</b>. Your target, <b class="tgt">Sunlight</b>, is one click away. Click the right link!</p>
+    <div class="fbar"><label><input type="checkbox" id="skimMode"> skim mode: only look at the links</label><b id="clicks">clicks: 0</b></div>
+    <div id="plantBox"></div>
+    <div class="cap">Tip: most players click near the top… where the target usually isn't.</div>
+  </div>
+<h3>Race the coach bot</h3>
+<p>Pick a level and play a real Wikispeedia game: 20 different games per level, drawn from the games of that level, with the real links of every page in the order they appear in the article. When you reach the target (or give up), the <b>coach bot</b> shows its own route. It plays like a well-read player who follows our advice. It reads the whole page, so it never misses the target link. It knows what each linked article is about (it compares the full text of the articles, not just their titles) and follows the link closest to the target's topic, with a slight preference for big hub pages. It sees only the links of the page it is on, nothing further. Over all 26,019 games of the dataset it reaches the target 91% of the time (69% at level 5). The 20 games of each level are drawn at random among the games of that level that the coach bot solves in fewer than 10 clicks, so it always shows you a real, reasonably short route to the target.</p>
+<div class="fig" id="race" data-src="{{ '/assets/data/race.json' | relative_url }}"></div>
+<h3>Will you qualify? Simulate the selection</h3>
 <p>How hard is it to qualify? Each level is played with the win rate observed for its level on held-out games, whose start–target pairs the model never saw when it built the levels (an average player from the dataset). Try the selection once, or simulate 1,000 candidates at once.</p>
 <div class="fig" id="sim2">
  <div class="fbar" style="flex-wrap:wrap;gap:10px"><div><button class="chip on" data-mode="all">all 5 levels</button><button class="chip" data-mode="ends">levels 1 and 5 only</button></div><div><button class="chip" id="sim2-play">try the selection</button><button class="chip" id="sim2-many">simulate 1,000 candidates</button></div></div>
  <div id="sim2-track" class="sim2"></div>
  <p id="sim2-out" style="margin:14px 0 0;font-size:17px"></p>
 </div>
-<h3>Race the coach bot</h3>
-<p>Pick a level and play a real Wikispeedia game: 20 different games per level, drawn from the games of that level, with the real links of every page in the order they appear in the article. When you reach the target (or give up), the <b>coach bot</b> shows its own route. It plays like a well-read player who follows our advice. It reads the whole page, so it never misses the target link. It knows what each linked article is about (it compares the full text of the articles, not just their titles) and follows the link closest to the target's topic, with a slight preference for big hub pages. It sees only the links of the page it is on, nothing further. Over all 26,019 games of the dataset it reaches the target 91% of the time (69% at level 5). The 20 games of each level are drawn at random among the games of that level that the coach bot solves in fewer than 10 clicks, so it always shows you a real, reasonably short route to the target.</p>
-<div class="fig" id="race" data-src="{{ '/assets/data/race.json' | relative_url }}"></div>
 </div></section>
 
 <section id="conclusion"><div class="wrap" style="text-align:center">

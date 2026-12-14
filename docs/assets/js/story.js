@@ -250,7 +250,7 @@ const chars=[...title.querySelectorAll('.ch')];
 const cv=document.getElementById('gc'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(a,b,c)=>Math.max(b,Math.min(c,a));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function finish(){chars.forEach(c=>c.classList.add('on'));['welcome','sub'].forEach(i=>document.getElementById(i).classList.add('on'));cv.style.display='none';document.documentElement.style.overflow='';nav.classList.remove('hid');document.body.classList.remove('pre');}
+function finish(){chars.forEach(c=>c.classList.add('on'));cv.style.display='none';document.documentElement.style.overflow='';nav.classList.remove('hid');document.body.classList.remove('pre');}
 function intro(){
  const dpr=Math.min(2,devicePixelRatio||1),W=stage.clientWidth,H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
  const cx=W/2,cy=H*.46,R=Math.min(W,H)*.40;
@@ -285,7 +285,7 @@ function intro(){
    drawTile(ctx,r.t,pts,0,0,r.col,r.g&&!r.back&&q<.3?r.g:'',R*.17*sc,x,y)});
   ctx.globalAlpha=1;
   if(tf>250)showNav();
-  if(tf>900){document.getElementById('sub').classList.add('on');document.getElementById('welcome').classList.add('on')}
+  
   if(done){setTimeout(finish,300);return}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)}
@@ -367,7 +367,7 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
  const cv=document.getElementById('threadsCv'),ctx=cv.getContext('2d'),S=cv.width,C=S/2,R=S*0.36,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  fetch(box.dataset.src).then(r=>r.json()).then(T=>{
   const xy=T.xy.map(([x,y])=>{const r=Math.hypot(x,y),a=Math.atan2(y,x),r2=0.16+0.84*Math.pow(r,0.8);return[C+Math.cos(a)*r2*R,C+Math.sin(a)*r2*R]});
-  document.getElementById('threadsCap').textContent=`${T.n_games.toLocaleString('en-US')} real winning games, drawn at random from the dataset. Labels: the hubs crossed by the most of these routes.`;
+  const cap=document.getElementById('threadsCap');if(cap)cap.textContent=`${T.n_games.toLocaleString('en-US')} real winning games, drawn at random from the dataset. Labels: the hubs crossed by the most of these routes.`;
   function thread(p){if(p.length<2)return;ctx.beginPath();ctx.moveTo(...xy[p[0]]);
    for(let i=1;i<p.length;i++){const [x0,y0]=xy[p[i-1]],[x1,y1]=xy[p[i]],mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0;ctx.quadraticCurveTo(mx-dy*.18,my+dx*.18,x1,y1)}ctx.stroke()}
   function labels(){const small=cv.clientWidth<600,fs=small?Math.round(13*S/Math.max(1,cv.clientWidth)):38;
@@ -381,10 +381,10 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
     ctx.textAlign='left';ctx.fillStyle='rgba(255,246,214,.95)';ctx.fillText(txt,tx,ly+(Math.sin(a)>0?fs*0.8:-8))})}
   let raf;function draw(){cancelAnimationFrame(raf);ctx.clearRect(0,0,S,S);ctx.lineWidth=1.3;ctx.strokeStyle='rgba(240,200,110,0.035)';ctx.globalCompositeOperation='lighter';
    const P=T.paths.slice().sort(()=>Math.random()-.5);
-   if(reduce){P.forEach(thread);labels();return}
+   if(reduce){P.forEach(thread);if(!box.classList.contains('hero-threads'))labels();return}
    let k=0;const per=Math.ceil(P.length/150);
-   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else labels()};step()}
+   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else if(!box.classList.contains('hero-threads'))labels()};step()}
   const go=()=>(document.fonts&&document.fonts.load?document.fonts.load('38px Chalk'):Promise.resolve()).then(draw,draw);
-  let done=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;go()}}),{threshold:.25}).observe(cv);
-  document.getElementById('threadsAgain').onclick=go})})();
+  let done=false;const start=()=>document.body.classList.contains('pre')?setTimeout(start,200):go();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;start()}}),{threshold:.25}).observe(cv);
+  const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();
 
