@@ -75,14 +75,14 @@ function drawFame(d){
 $('#fame').oninput=e=>drawFame(+e.target.value);drawFame(2);
 
 /* ---------- Part 1: stairs ---------- */
-const lv=[{d:2,p:74,t:77,te:84,txt:'Level 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
-{d:3,p:63,t:63,te:73,txt:'Level 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
-{d:3,p:53,t:56,te:66,txt:'Level 3: still 3 clicks in the median, but the targets are less famous: predicted win rate ≈ 53%.'},
-{d:3,p:39,t:37,te:48,txt:'Level 4: the median distance is still 3, but the target is rarely famous (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
-{d:4,p:25,t:23,te:32,txt:'Level 5: median distance 4 clicks, obscure targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
+const lv=[{pr:'7.1e-4',d:2,p:74,t:77,te:84,txt:'Level 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
+{pr:'2.6e-4',d:3,p:63,t:63,te:73,txt:'Level 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
+{pr:'1.3e-4',d:3,p:53,t:56,te:66,txt:'Level 3: still 3 clicks in the median, but the targets are less famous: predicted win rate ≈ 53%.'},
+{pr:'6.7e-5',d:3,p:39,t:37,te:48,txt:'Level 4: the median distance is still 3, but the target is rarely famous (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
+{pr:'4.2e-5',d:4,p:25,t:23,te:32,txt:'Level 5: median distance 4 clicks, obscure targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
 function drawStairs(sel){
-  let s='<rect width="760" height="300" fill="#fff"/>';const hs=[70,100,130,165,200];
-  lv.forEach((l,i)=>{const x=40+i*140,h=hs[i],y=270-h;s+=`<g class="stp" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="130" height="${h}" fill="${i===sel?'#135029':'#fff'}" stroke="#1b1a1f" stroke-width="1"/><text x="${x+65}" y="${y+30}" text-anchor="middle" font-weight="600" font-size="22" fill="${i===sel?'#fff':'#1b1a1f'}">R${i+1}</text><text x="${x+65}" y="${y+52}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">dist ~${l.d}</text><text x="${x+65}" y="${y+68}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">win ≈ ${l.p}%</text></g>`});
+  let s='<rect width="760" height="300" fill="#fff"/>';const hs=[92,122,152,186,220];
+  lv.forEach((l,i)=>{const x=40+i*140,h=hs[i],y=270-h;s+=`<g class="stp" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="130" height="${h}" fill="${i===sel?'#135029':'#fff'}" stroke="#1b1a1f" stroke-width="1"/><text x="${x+65}" y="${y+30}" text-anchor="middle" font-weight="600" font-size="20" fill="${i===sel?'#fff':'#1b1a1f'}">Level ${i+1}</text><text x="${x+65}" y="${y+52}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">dist ~${l.d}</text><text x="${x+65}" y="${y+68}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">PageRank ${l.pr}</text><text x="${x+65}" y="${y+84}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">win ≈ ${l.p}%</text></g>`});
   $('#stairs').innerHTML=s;$('#stairTxt').innerHTML=lv[sel].txt;$$('.stp').forEach(g=>g.onclick=()=>drawStairs(+g.dataset.i))}
 drawStairs(0);
 /* ---------- Part 2: mini players ---------- */
@@ -381,9 +381,9 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
     ctx.textAlign='left';ctx.fillStyle='rgba(255,246,214,.95)';ctx.fillText(txt,tx,ly+(Math.sin(a)>0?fs*0.8:-8))})}
   let raf;function draw(){cancelAnimationFrame(raf);ctx.clearRect(0,0,S,S);ctx.lineWidth=1.3;ctx.strokeStyle='rgba(240,200,110,0.035)';ctx.globalCompositeOperation='lighter';
    const P=T.paths.slice().sort(()=>Math.random()-.5);
-   if(reduce){P.forEach(thread);labels();return}
+   if(reduce){P.forEach(thread);labels();const hc=document.querySelector('.hero-cap');if(hc)hc.classList.add('on');return}
    let k=0;const per=Math.ceil(P.length/150);
-   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else labels()};step()}
+   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else{labels();const hc=document.querySelector('.hero-cap');if(hc)hc.classList.add('on')}};step()}
   const go=()=>(document.fonts&&document.fonts.load?document.fonts.load('500 38px Hanken'):Promise.resolve()).then(draw,draw);
   let done=false;const start=()=>document.body.classList.contains('pre')?setTimeout(start,200):go();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;start()}}),{threshold:.25}).observe(cv);
   const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();
