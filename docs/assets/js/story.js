@@ -243,7 +243,7 @@ const nav=document.querySelector('nav');const setNav=()=>document.documentElemen
 const title=document.getElementById('title');
 function mk(txt,cls){const w=document.createElement('span');if(cls)w.className=cls;w.style.display='block';
  txt.split(' ').forEach((word,wi,arr)=>{const ww=document.createElement('span');ww.style.cssText='display:inline-block;white-space:nowrap';[...word].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch'+(i===0?' c':'');s.textContent=ch;ww.appendChild(s)});w.appendChild(ww);if(wi<arr.length-1)w.appendChild(document.createTextNode(' '))});return w}
-title.appendChild(mk('WIKISPEEDIA'));title.appendChild(mk('WORLD CHAMPIONSHIP','l2'));
+title.appendChild(mk('Wikispeedia'));title.appendChild(mk('World Cup','l2'));
 const chars=[...title.querySelectorAll('.ch')];
 
 /* ---------- intro animation ---------- */
@@ -295,7 +295,7 @@ if(reduce||scrollY>40||location.hash&&location.hash!=='#top')finish();else{(docu
 const story=document.getElementById('story');
 const p0=document.getElementById('p0'),p1=document.getElementById('p1');
 const sm=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
-const G=[19,80,41],W=[255,255,255];
+const G=[12,49,28],W=[255,255,255];
 function update(){const r=story.getBoundingClientRect(),total=story.offsetHeight-stage.clientHeight;const p=cl(-r.top/total,0,1);
  const bg=sm(cl((p-.22)/.2,0,1));stage.style.background=`rgb(${G.map((g,i)=>Math.round(lerp(g,W[i],bg))).join(',')})`;
  const o0=sm(cl((p-.08)/.2,0,1));p0.style.opacity=1-o0;p0.style.transform=`translateY(${-o0*50}px)`;
@@ -370,21 +370,21 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
   const cap=document.getElementById('threadsCap');if(cap)cap.textContent=`${T.n_games.toLocaleString('en-US')} real winning games, drawn at random from the dataset. Labels: the hubs crossed by the most of these routes.`;
   function thread(p){if(p.length<2)return;ctx.beginPath();ctx.moveTo(...xy[p[0]]);
    for(let i=1;i<p.length;i++){const [x0,y0]=xy[p[i-1]],[x1,y1]=xy[p[i]],mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0;ctx.quadraticCurveTo(mx-dy*.18,my+dx*.18,x1,y1)}ctx.stroke()}
-  function labels(){const small=cv.clientWidth<600,fs=small?Math.round(13*S/Math.max(1,cv.clientWidth)):38;
-   ctx.globalCompositeOperation='source-over';ctx.font=fs+'px Chalk, cursive';const used=[];
+  function labels(){const small=cv.clientWidth<600,fs=small?Math.round(15*S/Math.max(1,cv.clientWidth)):38;
+   ctx.globalCompositeOperation='source-over';ctx.font='500 '+fs+'px Hanken, Arial, sans-serif';const used=[];
    T.hubs.slice(0,small?4:6).forEach(([i,n,c])=>{const [x,y]=xy[i];let a=Math.atan2(y-C,x-C);
     while(used.some(u=>Math.abs(((a-u+Math.PI*3)%(Math.PI*2))-Math.PI)<0.42))a+=0.45;used.push(a);
     const lx=C+Math.cos(a)*R*1.02,ly=C+Math.sin(a)*R*1.02;
     ctx.strokeStyle='rgba(255,246,214,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.stroke();
     ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
-    const txt=small?`${n} (${c})`:`${n}, on ${c} routes`,w=ctx.measureText(txt).width;let tx=Math.cos(a)>=0?lx+10:lx-10-w;tx=Math.max(12,Math.min(S-12-w,tx));
+    const txt=n,w=ctx.measureText(txt).width;let tx=Math.cos(a)>=0?lx+10:lx-10-w;tx=Math.max(12,Math.min(S-12-w,tx));
     ctx.textAlign='left';ctx.fillStyle='rgba(255,246,214,.95)';ctx.fillText(txt,tx,ly+(Math.sin(a)>0?fs*0.8:-8))})}
   let raf;function draw(){cancelAnimationFrame(raf);ctx.clearRect(0,0,S,S);ctx.lineWidth=1.3;ctx.strokeStyle='rgba(240,200,110,0.035)';ctx.globalCompositeOperation='lighter';
    const P=T.paths.slice().sort(()=>Math.random()-.5);
-   if(reduce){P.forEach(thread);if(!box.classList.contains('hero-threads'))labels();return}
+   if(reduce){P.forEach(thread);labels();return}
    let k=0;const per=Math.ceil(P.length/150);
-   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else if(!box.classList.contains('hero-threads'))labels()};step()}
-  const go=()=>(document.fonts&&document.fonts.load?document.fonts.load('38px Chalk'):Promise.resolve()).then(draw,draw);
+   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else labels()};step()}
+  const go=()=>(document.fonts&&document.fonts.load?document.fonts.load('500 38px Hanken'):Promise.resolve()).then(draw,draw);
   let done=false;const start=()=>document.body.classList.contains('pre')?setTimeout(start,200):go();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;start()}}),{threshold:.25}).observe(cv);
   const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();
 

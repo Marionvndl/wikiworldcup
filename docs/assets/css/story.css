@@ -1,6 +1,7 @@
 @font-face{font-family:'WikiSerif';src:url('../fonts/wikiserif.woff2') format('woff2');font-weight:700}
 @font-face{font-family:'Schibsted';src:url('../fonts/schibsted-grotesk.woff2') format('woff2');font-weight:400 900}
 @font-face{font-family:'Hanken';src:url('../fonts/hanken-grotesk.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'InterDisplay';src:url('../fonts/interdisplay-black.woff') format('woff');font-weight:900}
 @font-face{font-family:'Chalk';src:url('../fonts/caveat.woff2') format('woff2');font-weight:400}
 :root{
   --ink:#1b1a1f; --muted:#5f5d66; --line:#dcd9df; --surface:#f6f5f2;
@@ -209,7 +210,7 @@ h4.step{font-size:21px;margin:36px 0 8px;letter-spacing:-.02em}
 
 
 /* ===== title page: gold threads behind the title ===== */
-.p0 .hero-threads{position:absolute;left:50%;top:50%;width:min(94vh,94vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none;opacity:.9}
+.p0 .hero-threads{position:relative;width:min(50vh,72vw);aspect-ratio:1;margin:-2vh auto -3vh;pointer-events:none}
 .p0 .hero-threads canvas{display:block;width:100%;height:100%}
 .p0 h1.wiki{position:relative;z-index:1}
 /* ===== intro: one font, one size (title apart) ===== */
@@ -219,3 +220,15 @@ h4.step{font-size:21px;margin:36px 0 8px;letter-spacing:-.02em}
 .panel.tx ol{margin:12px 0 0;padding-left:1.3em}
 .panel.tx li{margin:4px 0}
 .panel.tx a{color:inherit;font-weight:600}
+
+/* ===== title page: modern title, dark green ===== */
+#stage{background:#0c311c}
+.panel.p0{background:none}
+.p0 h1.wiki{font-family:'InterDisplay',var(--display);font-weight:900;text-transform:none;letter-spacing:-.04em;font-size:clamp(44px,7.4vw,96px);line-height:1;filter:none}
+.p0 h1.wiki .ch.c{font-size:1em}
+.p0 h1.wiki .l2{margin-top:.04em}
+.p0 h1.wiki .ch{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.p0 h1.wiki .l2 .ch,.p0 h1.wiki .l2.foil .ch{background:none;-webkit-text-fill-color:#e9bf4f;color:#e9bf4f}
+.p0 .hero-cap{font-family:var(--text);color:rgba(255,255,255,.78);font-size:15px;max-width:560px;margin:6px auto 0;line-height:1.5}
+nav .brand .wm{font-family:var(--display);letter-spacing:-.01em}
+nav .brand .wm .c{font-size:1em}
