@@ -58,14 +58,14 @@ title: Welcome
 <section id="difficulty"><div class="wide">
   <div class="kicker">Part 1 · what the player cannot control</div>
   <h2>How the five levels are built</h2>
-  <p>The committee builds the levels from parameters that have a strong influence on the win rate, and over which the player has <b>no control</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target.</p>
+  <p>The committee builds the levels from parameters that have a strong influence on the win rate, and over which the player has <b>no control</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target articles.</p>
 
   <h3>① Distance: the further, the harder</h3>
   <div class="fig">
     <p class="title">Win rate by shortest-path length</p>
     <div id="chDist"></div>
     <div><button class="chip on" data-m="inc">With timeouts</button><button class="chip" data-m="exc">Without timeouts</button></div>
-    <div class="cap">Distances 2, 3 and 4 only: the distance-7 result had too few attempts (16) to be reliable. Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
+    <div class="cap">Whiskers: 95% CI. Distance 6 is less certain, with only 111 games. Distance 7 is left out because it has too few games (16). Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
   </div>
 
   <h3>② Slide through target fame</h3>
