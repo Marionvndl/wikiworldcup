@@ -68,14 +68,15 @@ title: Welcome
   <h2>How the five levels are built</h2>
   <p>The committee builds the levels from parameters that have a strong influence on the win rate, and over which the player has <b>no control</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target articles.</p>
 
-  <h3>① Distance: the further, the harder</h3>
+  <h3>Distance: the further, the harder</h3>
   <div class="fig">
     <p class="title">Win rate by shortest-path length</p>
     <div id="chDist"></div>
-    <div class="cap">Timed-out games count as losses. Without them, win rates are higher (80%, 66%, 46%, 24% and 21%), but the trend is the same. Whiskers: 95% CI. Distance 6 is less certain, with only 111 games. Distance 7 is left out because it has too few games (16). Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
+    <div class="cap">Timed-out games count as losses. Without them, win rates are higher (80%, 66%, 46%, 24% and 21%), but the trend is the same. Whiskers: 95% CI. Distance 6 is less certain, with only 111 games. Distance 7 is left out because it has too few games (16).</div>
   </div>
+  <p><b>Every extra click makes the game harder.</b> When the target is 2 clicks away, players win almost 3 games out of 4. At 4 clicks, they win about 1 in 3, and at 5 clicks, only 1 in 6. But distance is not the whole story: two games of the same length can be very different.</p>
 
-  <h3>② Slide through target connections</h3>
+  <h3>Slide through target connections</h3>
   <p>Take the 26,019 distinct games and sort them by how well connected their <b>target</b> is, into ten groups of equal size. Drag the slider from <i>less connected</i> to <i>well connected</i>.</p>
   <div class="fig" id="fameFig">
     <div class="row">
@@ -96,7 +97,7 @@ title: Welcome
 <div style="display:none">
   </div>
 
-  <h3>③ Five levels, five steps of the staircase</h3>
+  <h3>Five levels, five steps of the staircase</h3>
   <p>The committee gave these parameters (and a few others known before the game starts, like how well connected the start article is) to a model trained on past games. The model predicts the chance of winning each game. The committee then sorted all the games from easiest to hardest and cut them into five groups of the same size: the five levels. Click a step to see its median distance, median target PageRank and predicted win rate.</p>
   <div class="fig">
     <svg viewBox="0 0 760 300" id="stairs" role="img" aria-label="podium stairs of 5 levels"></svg>
