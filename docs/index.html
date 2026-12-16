@@ -196,11 +196,11 @@ title: Welcome
 
 <h4 class="step">Step 2: choose your clicks according to the distance</h4>
 <p>Remember <a href="#difficulty">Part 1</a>: the more famous the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
-<p><b>Far from the target</b> (4 clicks or more), what brings you closer most often is a click on a <b>hub</b>, a very well-connected page. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
+<p><b>Far from the target</b> (4 clicks or more), what brings you closer most often is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: years and centuries, countries, languages, big institutions. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
   <div class="fig">
     <div class="legend"><span><i style="background:var(--blue)"></i>clicked page is a hub (PageRank, +1 std)</span><span><i style="background:#e3b23c"></i>clicked page is in the target’s topic</span></div>
     <div id="chOdds"></div>
-    <div class="cap">Odds ratio of getting closer to the target after a click, by distance before the click. Above 1: this kind of link helps. Whiskers: 95% CI (log scale, clustered by game). Topic is not significant from d = 5 on (p = 0.19 and 0.27), because few clicks land on a same-topic page that far from the target. That is a lack of evidence, not proof it stops mattering.</div>
+    <div class="cap">Odds ratio of getting closer to the target after a click, by distance before the click. Above 1: this kind of link helps. Whiskers: 95% CI (clustered by game). Topic is not significant from d = 5 on (p = 0.19 and 0.27), because few clicks land on a same-topic page that far from the target. That is a lack of evidence, not proof it stops mattering.</div>
   </div>
   <div class="card maroon">
     <div class="rules2"><div><b class="sans" style="font-size:19px">Target is close (2–3 clicks)</b><p style="margin:6px 0 0">Prioritize a link <b>on the target's topic</b>. It more than doubles your odds of getting closer.</p></div><div><b class="sans" style="font-size:19px">Target is far (4+ clicks)</b><p style="margin:6px 0 0">Nothing related in sight? Go through a <b>hub</b>, then switch to the target's topic as soon as you see it.</p></div></div>
