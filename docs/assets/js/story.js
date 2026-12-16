@@ -31,11 +31,8 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
 
 /* ---------- Part 1: distance ---------- */
 /* win rate (%) and 95% Wilson CI by distance 2..6, from data/processed/games.csv; n = 7549, 25937, 7624, 1030, 111 games (without timeouts: 6827, 21593, 5790, 686, 71) */
-const distData={inc:[72,55,35,16,14],exc:[80,66,46,24,21]};
-const distCI={inc:[[71,73],[55,56],[34,36],[14,19],[8,21]],exc:[[79,81],[66,67],[45,48],[21,28],[13,32]]};
-const drawDist=m=>barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks','5 clicks','6 clicks'],series:[distData[m]],ci:[distCI[m]],colors:['#2a62a8'],h:260});
-drawDist('inc');chips('#chDist',drawDist);
-$('#chDist').parentNode.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$$('#chDist ~ div .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawDist(b.dataset.m)});
+/* timeouts count as losses; without them: 80, 66, 46, 24, 21 % (quoted in the caption) */
+barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks','5 clicks','6 clicks'],series:[[72,55,35,16,14]],ci:[[[71,73],[55,56],[34,36],[14,19],[8,21]]],colors:['#2a62a8'],h:260});
 
 /* ---------- Part 1: fame slider ---------- */
 const shares=[[0,16,53,31],[2,33,60,5],[2,48,48,2],[7,61,31,1],[11,70,19,0],[16,72,12,0],[22,71,7,0],[30,67,3,0],[42,56,2,0],[66,33,0,0]];
