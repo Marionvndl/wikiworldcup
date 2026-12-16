@@ -232,15 +232,35 @@ h4.step{font-size:21px;margin:36px 0 8px;letter-spacing:-.02em}
 nav .brand .wm{font-family:var(--display);letter-spacing:-.01em}
 nav .brand .wm .c{font-size:1em}
 
-/* intro text: longer copy, must fit the one-screen stage; scrolls inside the panel on small screens instead of being cut */
-#p1{justify-content:safe center;overflow-x:hidden;overflow-y:auto;padding-top:20px;padding-bottom:20px}
+/* intro text: can be taller than the screen; story.js slides it up while scrolling, then moves on to #p2 */
+#p1,#p2{bottom:auto;min-height:100%}
+#p1{justify-content:safe center;padding-top:clamp(20px,4vh,44px);padding-bottom:clamp(28px,7vh,72px)}
 #p1>*{max-width:940px;flex-shrink:0}
 #p1 h2{font-size:clamp(26px,3.2vw,46px);margin:0 0 14px}
-#p1 p,#p1 ol{font-size:clamp(15px,1.4vw,18px);line-height:1.5}
-#p1 p+p,#p1 ol{margin-top:10px}
-/* coach bubbles inside the intro panel: smaller, and scaled to the window height so the panel still fits on one screen */
+#p1 p,#p1 ul{font-size:clamp(15px,1.4vw,18px);line-height:1.5}
+#p1 p+p{margin-top:10px}
+#p1 ul{margin:10px 0 0;padding-left:1.3em}
+#p1 li{margin:10px 0}
+/* coach bubbles inside the intro panel: smaller, and scaled to the window height */
 #p1 .team{margin:clamp(10px,2vh,20px) 0}
 #p1 .coach{font-size:clamp(13px,1.2vw,16px);line-height:1.3}
 #p1 .coach .ph{width:min(clamp(52px,10.5vh,104px),100%);margin-bottom:6px}
 #p1 .coach .ph.initial{font-size:clamp(20px,3.6vh,34px)}
-@media(max-height:740px) and (min-width:761px){#p1{padding-top:8px;padding-bottom:8px}#p1 h2{font-size:26px;margin-bottom:8px}#p1 p,#p1 ol{font-size:15px;line-height:1.4}#p1 p+p,#p1 ol{margin-top:6px}#p1 .team{margin:8px 0}}
+
+/* ===== "what awaits you" page: same green, title font and gold as the title page ===== */
+#p2{color:#fff;justify-content:flex-start;padding-top:clamp(28px,9vh,96px);padding-bottom:clamp(28px,7vh,72px)}
+#p2>*{max-width:1120px}
+#p2 h2{font-family:'InterDisplay',var(--display);font-weight:900;letter-spacing:-.04em;line-height:1.04;text-wrap:balance;font-size:clamp(34px,4.3vw,62px);color:#fff;margin:0 0 clamp(24px,6vh,60px)}
+#p2 h2 span{display:block;color:#e9bf4f}
+#p2 ul{list-style:none;margin:0;padding:0}
+#p2 li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;align-items:baseline;margin:0;padding:clamp(14px,2.6vh,24px) 0;border-top:1px solid rgba(233,191,79,.38)}
+#p2 a{font-family:var(--display);font-weight:500;font-size:clamp(20px,1.9vw,27px);line-height:1.2;letter-spacing:-.02em;color:#e9bf4f;text-decoration:none}
+#p2 a:hover{text-decoration:underline;text-underline-offset:4px}
+#p2 a:focus-visible{outline-color:#e9bf4f}
+#p2 p{font-size:clamp(15px,1.4vw,18px);line-height:1.5;margin:0;color:rgba(255,255,255,.88)}
+@media(max-width:700px){#p2 li{grid-template-columns:minmax(0,1fr)}}
+
+/* menu: Levels, Coaching and Training glow while that page is on screen */
+nav a.part{transition:color .6s,text-shadow .6s,-webkit-text-stroke-color .6s;-webkit-text-stroke:.5px transparent}
+nav.glow a.part{color:#0c311c;-webkit-text-stroke-color:#0c311c;text-shadow:0 0 3px #f0c86e,0 0 8px #f0c86e,0 0 16px #e9bf4f;animation:partglow 1.5s ease-in-out .6s infinite alternate}
+@keyframes partglow{to{text-shadow:0 0 4px #f0c86e,0 0 12px #e9bf4f,0 0 26px #e9bf4f,0 0 34px #e9bf4f}}
