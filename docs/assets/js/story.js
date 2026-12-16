@@ -87,7 +87,7 @@ function drawStairs(sel){
 drawStairs(0);
 /* ---------- Part 2: mini players ---------- */
 (()=>{let h='';[0,1,2,3,4].forEach(i=>{const x=270+i*88;h+=`<circle cx="${x}" cy="150" r="15" fill="${['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'][i]}"/><rect x="${x-15}" y="164" width="30" height="24" rx="6" fill="#135029"/><text x="${x}" y="182" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">${[8,23,10,6,15][i]}</text>`});
- h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';$('#mini').innerHTML=h})();
+ h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';if($('#mini'))$('#mini').innerHTML=h})();
 
 /* ---------- Part 2: odds ratios ---------- */
 (()=>{const ds=['2','3','4','5','6+'];
@@ -388,3 +388,17 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
   let done=false;const start=()=>document.body.classList.contains('pre')?setTimeout(start,200):go();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;start()}}),{threshold:.25}).observe(cv);
   const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();
 
+
+/* ===== Step 1: what a famous title looks like (title features -> log PageRank, results_restructured.ipynb) ===== */
+(()=>{const box=$('#chTitle');if(!box)return;
+ const R=[[9.14,'A year or a century','19th century, 20th century'],[3.49,'A country','United States, France, Germany'],[2.91,'A language','English language, French language'],
+  [2.39,'Topic: politics and institutions','United Nations, European Union, Democracy'],[1.92,'Topic: economy and money','Currency, Euro, Petroleum'],[1.88,'Topic: religion','Christianity, Islam, Judaism'],
+  [1.69,'Topic: geography','Europe, Africa, London'],[1.69,'Topic: mathematics','Mathematics, Geometry, Statistics'],[1.47,'Topic: history','World War II, Roman Empire'],[1.40,'Topic: art','Art, Sculpture, Painting'],
+  [0.79,'Each extra word in the title',''],[0.77,'Parentheses in the title','Ben-Hur (1959 film)'],[0.72,'A digit (not a year)','2005 Lake Tanganyika earthquake, EMD GP30']];
+ const W=760,L=250,Rr=W-70,rh=40,T=10,H=T+R.length*rh+36,lo=Math.log(.5),hi=Math.log(12),x=v=>L+(Rr-L)*(Math.log(v)-lo)/(hi-lo);let s='';
+ [.5,1,2,5,10].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-28}" stroke="${v===1?'#555':'#eee'}" ${v===1?'stroke-dasharray="5 4"':''}/><text x="${x(v)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#888">×${v}</text>`});
+ R.forEach(([v,lab,ex],i)=>{const y=T+i*rh,up=v>=1,col=up?C.gold:C.grey,x0=Math.min(x(1),x(v)),w=Math.abs(x(v)-x(1));
+  s+=`<text x="${L-12}" y="${y+(ex?15:22)}" text-anchor="end" font-size="13.5" font-weight="600" fill="#1b1a1f">${lab}</text>`+(ex?`<text x="${L-12}" y="${y+31}" text-anchor="end" font-size="11.5" fill="#777">${ex}</text>`:'');
+  s+=`<rect x="${x0}" y="${y+8}" width="${w}" height="22" rx="3" fill="${col}" data-t="<b>${lab}</b><br>PageRank ×${v.toFixed(2)}${ex?'<br>e.g. '+ex:''}"/><text x="${up?x(v)+8:x(v)-8}" y="${y+24}" text-anchor="${up?'start':'end'}" font-size="12.5" font-weight="bold" fill="${up?'#8a6410':'#666'}">×${v.toFixed(1)}</text>`});
+ s+=`<text x="${x(1)+6}" y="${H-30}" font-size="11" fill="#888">more famous →</text><text x="${x(1)-6}" y="${H-30}" font-size="11" fill="#888" text-anchor="end">← less famous</text>`;
+ box.innerHTML=svg(W,H,s);bindTips('#chTitle')})();
