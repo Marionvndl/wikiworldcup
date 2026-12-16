@@ -98,7 +98,7 @@ drawStairs(0);
  const W=760,H=360,L=60,B=H-50,T=20,gw=(W-L-20)/5,lg=v=>B-(B-T)*(Math.log(v)-Math.log(.4))/(Math.log(3)-Math.log(.4));
  let s='';[.5,1,1.5,2,2.5].forEach(v=>{s+=`<line x1="${L}" x2="${W-10}" y1="${lg(v)}" y2="${lg(v)}" stroke="${v==1?'#555':'#eee'}" ${v==1?'stroke-dasharray="5 4"':''}/><text x="${L-8}" y="${lg(v)+4}" text-anchor="end" font-size="12" fill="#888">${v}</text>`});
  ds.forEach((d,i)=>{const cx=L+gw*(i+.5);s+=`<text x="${cx}" y="${B+22}" text-anchor="middle" font-size="14" >${d} clicks</text>`;
-  [[pr[i],0,C.blue,'Hub (PageRank)'],[tp[i],0,C.orange,'Same topic as target']].forEach(([v,dx,col,nm])=>{const x=cx+dx;
+  [[pr[i],-14,C.blue,'Hub (PageRank)'],[tp[i],14,'#e3b23c','Same topic as target']].forEach(([v,dx,col,nm])=>{const x=cx+dx;
    s+=`<g data-t="<b>${nm}</b>, ${d} clicks away<br>OR = ${v[0]} (95% CI ${v[1]}–${v[2]})"><line x1="${x}" x2="${x}" y1="${lg(v[1])}" y2="${lg(v[2])}" stroke="${col}" stroke-width="3" opacity=".75"/><circle cx="${x}" cy="${lg(v[0])}" r="9" stroke="#fff" stroke-width="2" fill="${col}"/></g>`})});
  s+=`<text x="16" y="${H/2}" transform="rotate(-90 16 ${H/2})" text-anchor="middle" font-size="12" fill="#666" >odds ratio of getting closer</text><text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#666" >distance to the target before the click</text>`;
  $('#chOdds').innerHTML=svg(W,H,s);bindTips('#chOdds')})();

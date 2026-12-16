@@ -194,16 +194,11 @@ title: Welcome
   </div>
   <div class="tip"><b class="sans">Coach’s tip.</b> Famous titles are short and general: a year or a century, a country, a language, a big institution or concept (<i>United Nations</i>, <i>Euro</i>, <i>Christianity</i>). Long titles, parentheses and digits point to something specific, and usually obscure: <i>Hurricane John (2006)</i>, <i>Pere Marquette 1225</i>, <i>Ben-Hur (1959 film)</i>. To train, read up on the kinds of articles that rank lowest: rare animals and birds, dinosaurs, a single novel or film, an individual storm, an obscure railway engine.</div>
 
-<h4 class="step">Step 2: from the target’s PageRank, guess how far you are</h4>
-  <p>Why does it matter? By estimating the PageRank of the target, you estimate how well connected it is, and so how far away it probably is. A well-connected target can be reached from many directions, often in 2 clicks. An obscure one usually takes 4 or more. If your target looks obscure, expect a long way round, and take a moment to understand what it is before you start.</p>
-  <div class="card gold">
-    <b class="sans">Guess how far you are, just from the title.</b> Before your first click, the fame of the target is the best clue to how far away it is (Spearman ρ = −0.67 between the target's PageRank and the shortest path; the five levels themselves follow target fame almost perfectly, ρ = −0.96). A country, a continent or a big event is often 2 clicks away. An obscure novel, bird or storm is usually 4 or more. You do not need to see any number: how well you know the target is enough to estimate the distance.
-  </div>
-
-  <h4 class="step">Step 3: choose your clicks according to the distance</h4>
-<p>Now that you have an idea of how far you are, you can pick the right kind of link. The best click is not the same 2 clicks away from the target and 5 or more clicks away.</p>
+<h4 class="step">Step 2: choose your clicks according to the distance</h4>
+<p>Remember <a href="#difficulty">Part 1</a>: the more famous the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
+<p><b>Far from the target</b> (4 clicks or more), what brings you closer most often is a click on a <b>hub</b>, a very well-connected page. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
   <div class="fig">
-    <div class="legend"><span><i style="background:var(--blue)"></i>clicked page is a hub (PageRank, +1 std)</span><span><i style="background:var(--orange)"></i>clicked page is in the target’s topic</span></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>clicked page is a hub (PageRank, +1 std)</span><span><i style="background:#e3b23c"></i>clicked page is in the target’s topic</span></div>
     <div id="chOdds"></div>
     <div class="cap">Odds ratio of getting closer to the target after a click, by distance before the click. Above 1: this kind of link helps. Whiskers: 95% CI (log scale, clustered by game). Topic is not significant from d = 5 on (p = 0.19 and 0.27), because few clicks land on a same-topic page that far from the target. That is a lack of evidence, not proof it stops mattering.</div>
   </div>
@@ -214,7 +209,7 @@ title: Welcome
 
   <p>Put it into practice with the quiz in the <a href="#bonus">training</a> part.</p>
 
-  <h4 class="step">Step 4: plan your route according to the level</h4>
+  <h4 class="step">Step 3: plan your route according to the level</h4>
 <p>Since the difficulty of a game is closely linked to the length of the shortest path, you can assume that a level 1 target is close: click on the target's topic right away. A level 5 target is usually far: unless a link is clearly related to it, go through a hub first. So your route should look like this, depending on the level you are playing.</p>
   <div class="fig">
     <div id="lvlChips"></div>
