@@ -262,5 +262,10 @@ nav .brand .wm .c{font-size:1em}
 
 /* menu: Levels, Coaching and Training glow while that page is on screen */
 nav a.part{transition:color .6s,text-shadow .6s,-webkit-text-stroke-color .6s;-webkit-text-stroke:.5px transparent}
-nav.glow a.part{color:#0c311c;-webkit-text-stroke-color:#0c311c;text-shadow:0 0 3px #f0c86e,0 0 8px #f0c86e,0 0 16px #e9bf4f;animation:partglow 1.5s ease-in-out .6s infinite alternate}
-@keyframes partglow{to{text-shadow:0 0 4px #f0c86e,0 0 12px #e9bf4f,0 0 26px #e9bf4f,0 0 34px #e9bf4f}}
+/* a gold halo widens then tightens around the letters, one title after the other, to show they can be clicked */
+nav a.part::before{content:"";position:absolute;z-index:-1;inset:-5px -9px;border-radius:999px;background:#f0c86e;filter:blur(6px);opacity:0;transform:scale(.85,.6);transition:opacity .6s;pointer-events:none}
+nav.glow a.part{color:#0c311c;-webkit-text-stroke-color:#0c311c;text-shadow:0 0 3px #f0c86e,0 0 6px #f0c86e}
+nav.glow a.part::before{opacity:.5;animation:partglow 1s ease-in-out .6s infinite alternate}
+nav.glow a.part:nth-of-type(4)::before{animation-delay:.8s}
+nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
+@keyframes partglow{from{opacity:.3;transform:scale(.8,.5)}to{opacity:.85;transform:scale(1.04,1.15)}}
