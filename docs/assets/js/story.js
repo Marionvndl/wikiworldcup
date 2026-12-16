@@ -28,9 +28,6 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
       s+=`<rect x="${x}" y="${B}" width="${bw-4}" height="0" rx="4" fill="${colors[j]}" data-t="<b>${labels[i]}</b><br>${names?names[j]+': ':''}${v}${unit}${c?` (95% CI ${c[0]}–${c[1]}${unit})`:''}"><animate attributeName="height" from="0" to="${bh}" dur=".6s" fill="freeze"/><animate attributeName="y" from="${B}" to="${B-bh}" dur=".6s" fill="freeze"/></rect>${c?`<path d="M${mx} ${yv(c[0])}V${yv(c[1])}M${mx-6} ${yv(c[0])}h12M${mx-6} ${yv(c[1])}h12" stroke="#1b1a1f" stroke-width="1.5" fill="none" pointer-events="none"/>`:''}${v?`<text x="${mx}" y="${top-6}" text-anchor="middle" font-size="12.5" font-weight="bold"  fill="${colors[j]}">${v}${unit}</text>`:''}`})});
   $(sel).innerHTML=svg(w,h,s)+(names&&k>1?`<div class="legend">${names.map((n,j)=>`<span><i style="background:${colors[j]}"></i>${n}</span>`).join('')}</div>`:'');bindTips(sel)}
 
-/* ---------- Part 1: distance ---------- */
-/* win rate (%) and 95% Wilson CI by distance 2..6, from data/processed/games.csv; n = 7549, 25937, 7624, 1030, 111 games (without timeouts: 6827, 21593, 5790, 686, 71) */
-/* timeouts count as losses; without them: 80, 66, 46, 24, 21 % (quoted in the caption) */
 /* difficulty ratings given by players after a finished game (counts of the "rating" column of paths_finished.tsv; 22,817 finished games have no rating) */
 (()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']],tot=D.reduce((a,d)=>a+d[2],0);
  const small=innerWidth<600,W=small?360:720,bw=small?54:92,gap=small?14:40,x0=(W-5*bw-4*gap)/2,top=34,base=284;let s=`<clipPath id="rateClip"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath>`;
@@ -39,58 +36,6 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
   if(l)s+=`<text x="${x+bw/2}" y="${base+46}" text-anchor="middle" font-size="14" fill="#5f5d66">${l}</text>`});
  s+=`<line x1="${x0-12}" x2="${W-x0+12}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
  $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
-barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks','5 clicks','6 clicks'],series:[[72,55,35,16,14]],ci:[[[71,73],[55,56],[34,36],[14,19],[8,21]]],colors:['#2a62a8'],h:260});
-
-/* ---------- Part 1: fame slider ---------- */
-const shares=[[0,16,53,31],[2,33,60,5],[2,48,48,2],[7,61,31,1],[11,70,19,0],[16,72,12,0],[22,71,7,0],[30,67,3,0],[42,56,2,0],[66,33,0,0]];
-const win=[21,33,43,53,50,59,61,70,71,79];
-const ex=[['Mallard','Battle of the Little Bighorn'],['Baboon','Britney Spears'],['Walrus','Mount Rushmore'],['Charlie Chaplin','The Lion King'],['Stonehenge','Mona Lisa'],['Leonhard Euler','Vancouver'],['Oliver Cromwell','Guitar'],['Amsterdam','Vladimir Lenin'],['Tokyo','Olympic Games'],['Philosophy','Mexico']];
-const prLab=['4e-5','5e-5','8e-5','1e-4','1.3e-4','1.8e-4','3e-4','4e-4','7e-4','1.5e-3'];
-const barCols=['#c9dcf0','#8db4de','#4a86c5','#1f4e8c'];
-const tiers=[['The tip','everyone knows it'],['below the waterline','things you half-know'],['deep down','barely anyone knows what it is']];
-function drawFame(d){
-  const i=d-1,w=win[i];
-  // iceberg: target marker
-  const ty=clamp(235-(d-1)*(150/9),70,225);
-  let ib=`<rect width="360" height="250" fill="#fff"/><rect y="105" width="360" height="145" fill="#cfe3f3"/><rect y="0" width="360" height="105" fill="#eaf5fc"/><circle cx="320" cy="30" r="14" fill="#f6e7a0"/>
-   <path d="M160 105 L195 25 L235 105z" fill="#fff" stroke="#6b8aa6" stroke-width="2"/><path d="M110 105 H290 L255 185 L225 235 L150 235 L120 175z" fill="#dff0fb" stroke="#6b8aa6" stroke-width="2"/>
-   <line x1="0" x2="360" y1="105" y2="105" stroke="#6b8aa6" stroke-dasharray="5 4"/>
-   <text x="10" y="22" font-size="11"  fill="#456">▲ the tip: everyone knows it</text><text x="10" y="122" font-size="11"  fill="#456">below the waterline:</text><text x="10" y="135" font-size="11"  fill="#456">things you half-know</text><text x="10" y="232" font-size="11"  fill="#456">deep down: barely anyone</text><text x="10" y="245" font-size="11"  fill="#456">knows what it is</text>`;
-  const ey=235-(d-1)*(205/9);
-  ib+=`<g class="tgt" style="cursor:help"><circle cx="208" cy="${ey}" r="26" fill="#fff" opacity="0"/><circle cx="208" cy="${ey}" r="12" fill="#135029" stroke="#fff" stroke-width="2"><animate attributeName="r" values="12;15;12" dur="1.4s" repeatCount="indefinite"/></circle><text x="228" y="${ey+4}" font-size="12" font-weight="bold"  fill="#135029">your target</text></g>`;
-  $('#iceberg').innerHTML=ib;tip($('#iceberg .tgt'),`<b>Targets at this connection level</b> (decile ${d}, PageRank ≈ ${prLab[i]}) look like:<br>• ${ex[i][0]}<br>• ${ex[i][1]}`);
-  // gauge
-  const a=Math.PI*(1-w/100),cx=120,cy=120,r=95,nx=cx+Math.cos(a)*r*.82,ny=cy-Math.sin(a)*r*.82;
-  const P=(an,rr)=>`${cx+Math.cos(an)*rr},${cy-Math.sin(an)*rr}`;let g=`<path d="M${P(Math.PI,r)} A${r},${r} 0 0 1 ${P(0,r)} L${P(0,r-18)} A${r-18},${r-18} 0 0 0 ${P(Math.PI,r-18)}z" fill="#ecebe8"/>`;
-  if(w>0)g+=`<path d="M${P(Math.PI,r)} A${r},${r} 0 0 1 ${P(a,r)} L${P(a,r-18)} A${r-18},${r-18} 0 0 0 ${P(Math.PI,r-18)}z" fill="${(()=>{const t=Math.max(0,Math.min(1,(w-20)/60));return `hsl(${Math.round(t*120)} ${Math.round(70-t*8)}% ${Math.round(44+t*14)}%)`})()}"/>`;
-  g+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#1b1a1f" stroke-width="2" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="#1b1a1f"/><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="26" font-weight="600" fill="#1b1a1f">${w}%</text><text x="14" y="138" font-size="10" fill="#888">0</text><text x="214" y="138" font-size="10" fill="#888">100</text>`;
-  $('#gauge').innerHTML=g;
-  const s=shares[i],lab=['2 clicks','3 clicks','4 clicks','5+ clicks'];
-  const best=s.indexOf(Math.max(...s));
-  $('#fameTxt').innerHTML=`<b class="sans">Decile ${d}/10</b> (median PageRank ≈ ${prLab[i]}): the win rate is about <b>${w}%</b>, and most such games are <b>${lab[best]}</b> apart (${s[best]}%). `+'Hover over "your target" on the iceberg to see two example titles. '+(d<=3?'Less connected target: expect a long way. Learn what it is before the game starts!':d>=8?'Well-connected target: probably only 2–3 clicks away. Go straight for its topic.':'Middle of the pack.');
-  // chart
-  const W=760,H=300,L=50,B=H-50,T=15,gw=(W-L-10)/10;let c='';
-  for(let v=0;v<=100;v+=20){const y=B-(B-T)*v/100;c+=`<line x1="${L}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#888">${v}%</text>`}
-  shares.forEach((sh,k)=>{let y0=B;const x=L+gw*k+6;sh.forEach((v,j)=>{const hh=(B-T)*v/100;y0-=hh;if(v>0)c+=`<rect x="${x}" y="${y0}" width="${gw-12}" height="${hh}" fill="${barCols[j]}" opacity="${k===i?1:.6}" data-t="<b>Decile ${k+1}</b><br>${lab[j]}: ${v}%"/>`+(hh>16?`<text x="${x+(gw-12)/2}" y="${y0+hh/2+4}" text-anchor="middle" font-size="11" fill="${j>=2?'#fff':'#1b1a1f'}" opacity="1">${v}</text>`:'')});
-    c+=`<text x="${x+(gw-12)/2}" y="${B+18}" text-anchor="middle" font-size="12"  fill="${k===i?'#135029':'#777'}" font-weight="${k===i?'bold':'normal'}">${k+1}</text>`});
-  const pts=win.map((v,k)=>[L+gw*k+gw/2,B-(B-T)*v/100]);
-  c+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#4a6fa5" stroke-width="3"/>`+pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${k===i?8:5}" fill="#fff" stroke="#4a6fa5" stroke-width="3" data-t="<b>Decile ${k+1}</b><br>win rate ${win[k]}%"/>`).join('');
-  c+=`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#666" >target PageRank decile (1 = least connected → 10 = most connected)</text>`;
-  $('#chFame').innerHTML=svg(W,H,c);bindTips('#chFame');
-}
-$('#fame').oninput=e=>drawFame(+e.target.value);drawFame(2);
-
-/* ---------- Part 1: stairs ---------- */
-const lv=[{pr:'7.1e-4',d:2,p:74,t:77,te:84,txt:'Level 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
-{pr:'2.6e-4',d:3,p:63,t:63,te:73,txt:'Level 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
-{pr:'1.3e-4',d:3,p:53,t:56,te:66,txt:'Level 3: still 3 clicks in the median, but the targets are less connected: predicted win rate ≈ 53%.'},
-{pr:'6.7e-5',d:3,p:39,t:37,te:48,txt:'Level 4: the median distance is still 3, but the target is rarely well connected (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
-{pr:'4.2e-5',d:4,p:25,t:23,te:32,txt:'Level 5: median distance 4 clicks, less connected targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
-function drawStairs(sel){
-  let s='<rect width="760" height="300" fill="#fff"/>';const hs=[92,122,152,186,220];
-  lv.forEach((l,i)=>{const x=40+i*140,h=hs[i],y=270-h;s+=`<g class="stp" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="130" height="${h}" fill="${i===sel?'#135029':'#fff'}" stroke="#1b1a1f" stroke-width="1"/><text x="${x+65}" y="${y+30}" text-anchor="middle" font-weight="600" font-size="20" fill="${i===sel?'#fff':'#1b1a1f'}">Level ${i+1}</text><text x="${x+65}" y="${y+52}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">dist ~${l.d}</text><text x="${x+65}" y="${y+68}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">PageRank ${l.pr}</text><text x="${x+65}" y="${y+84}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">win ≈ ${l.p}%</text></g>`});
-  $('#stairs').innerHTML=s;$('#stairTxt').innerHTML=lv[sel].txt;$$('.stp').forEach(g=>g.onclick=()=>drawStairs(+g.dataset.i))}
-drawStairs(0);
 /* ---------- Part 2: mini players ---------- */
 (()=>{let h='';[0,1,2,3,4].forEach(i=>{const x=270+i*88;h+=`<circle cx="${x}" cy="150" r="15" fill="${['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'][i]}"/><rect x="${x-15}" y="164" width="30" height="24" rx="6" fill="#135029"/><text x="${x}" y="182" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">${[8,23,10,6,15][i]}</text>`});
  h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';if($('#mini'))$('#mini').innerHTML=h})();
