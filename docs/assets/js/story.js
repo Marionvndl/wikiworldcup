@@ -95,15 +95,15 @@ drawStairs(0);
 (()=>{const ds=['2','3','4','5','6+'];
  const pr=[[1.16,1.14,1.18],[1.70,1.68,1.73],[1.71,1.66,1.77],[1.48,1.36,1.61],[1.80,1.37,2.36]];
  const tp=[[2.40,2.33,2.48],[2.35,2.27,2.44],[1.46,1.35,1.58],[1.16,0.93,1.43],[0.76,0.47,1.24]];
- /* road to the target: bars start at x1 (no effect); no bar when the 95% CI includes 1 */
- const W=760,H=282,B=194,Y=v=>B-(v-1)*114,ry=233;let s='',r='';
+ /* road to the target: bars start at x1 (no effect) */
+ const W=760,H=338,B=194,Y=v=>B-(v-1)*114,ry=289;let s='',r='';
+ const ci=(c,v)=>[[c,c,Y(v[2]),Y(v[1])],[c-5,c+5,Y(v[2]),Y(v[2])],[c-5,c+5,Y(v[1]),Y(v[1])]].map(([a,b,e,f])=>`<line x1="${a}" x2="${b}" y1="${e}" y2="${f}" stroke="#1b1a1f" stroke-width="1.5"/>`).join('');
  ds.map((d,i)=>[d,pr[i],tp[i]]).reverse().forEach(([d,h,t],i)=>{const x=86+i*133;
   [[h,x-21,C.blue,'hub','Hub (PageRank)',h[0]>t[0]],[t,x+21,C.gold,'topic','Same topic as target',t[0]>h[0]]].forEach(([v,c,col,lab,nm,win])=>{
    const ns=v[1]<1&&v[2]>1;
    s+=`<g data-t="<b>${nm}</b>, ${d} clicks away<br>OR = ${v[0].toFixed(2)} (95% CI ${v[1].toFixed(2)}–${v[2].toFixed(2)})${ns?'<br>Not significant':''}">`;
-   if(ns)s+=`<rect x="${c-14}" y="${B-58}" width="72" height="56" fill="transparent"/>`+['no','significant','effect'].map((w,k)=>`<text x="${c-12}" y="${B-40+k*15}" font-size="12.5" fill="#666">${w}</text>`).join('');
-   else s+=`<rect x="${c-17}" y="${Y(v[0])}" width="34" height="${B-Y(v[0])}" fill="${col}" opacity="${win?1:.45}"/>`+[[c,c,Y(v[2]),Y(v[1])],[c-5,c+5,Y(v[2]),Y(v[2])],[c-5,c+5,Y(v[1]),Y(v[1])]].map(([a,b,e,f])=>`<line x1="${a}" x2="${b}" y1="${e}" y2="${f}" stroke="#1b1a1f" stroke-width="1.5"/>`).join('')+`<text x="${c}" y="${Y(v[2])-7}" text-anchor="middle" font-size="13.5" ${win?'font-weight="bold" fill="#1b1a1f"':'fill="#666"'}>×${v[0].toFixed(2)}</text>`;
-   s+='</g>';r+=`<text x="${c}" y="${B+18}" text-anchor="middle" font-size="12.5" fill="#666">${lab}</text>`});
+   s+=`<rect x="${c-17}" y="${Math.min(B,Y(v[0]))}" width="34" height="${Math.abs(B-Y(v[0]))}" fill="${col}" opacity="${win?1:.45}"/>`+ci(c,v)+`<text x="${c}" y="${Y(v[2])-7}" text-anchor="middle" font-size="13.5" ${win?'font-weight="bold" fill="#1b1a1f"':'fill="#666"'}>×${v[0].toFixed(2)}</text>`;
+   s+='</g>';r+=`<text x="${c}" y="${ry-21}" text-anchor="middle" font-size="12.5" fill="#666">${lab}</text>`});
   r+=`<circle cx="${x}" cy="${ry}" r="9" fill="#fff" stroke="#1b1a1f" stroke-width="3"/><text x="${x}" y="${ry+37}" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1a1f">${d} clicks</text>`});
  s+=`<line x1="36" x2="672" y1="${B}" y2="${B}" stroke="#555" stroke-dasharray="5 4"/><text x="28" y="${B+4}" text-anchor="end" font-size="12.5" fill="#666">×1</text>`
   +`<rect x="28" y="${ry-9}" width="704" height="18" rx="9" fill="#c9c8ce"/><line x1="40" x2="720" y1="${ry}" y2="${ry}" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>`+r
