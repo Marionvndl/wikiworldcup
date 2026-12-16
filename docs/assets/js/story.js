@@ -31,6 +31,14 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
 /* ---------- Part 1: distance ---------- */
 /* win rate (%) and 95% Wilson CI by distance 2..6, from data/processed/games.csv; n = 7549, 25937, 7624, 1030, 111 games (without timeouts: 6827, 21593, 5790, 686, 71) */
 /* timeouts count as losses; without them: 80, 66, 46, 24, 21 % (quoted in the caption) */
+/* difficulty ratings given by players after a finished game (counts of the "rating" column of paths_finished.tsv; 22,817 finished games have no rating) */
+(()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']],tot=D.reduce((a,d)=>a+d[2],0);
+ const small=innerWidth<600,W=small?360:720,bw=small?54:92,gap=small?14:40,x0=(W-5*bw-4*gap)/2,top=34,base=284;let s=`<clipPath id="rateClip"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath>`;
+ D.forEach(([r,l,n,c],i)=>{const x=x0+i*(bw+gap),h=(base-top)*n/8792,y=base-h,t=n.toLocaleString('en-US');
+  s+=`<g clip-path="url(#rateClip)"><rect x="${x}" y="${y}" width="${bw}" height="${h+8}" rx="5" fill="${c}" data-t="<b>Rating ${r}${l?` (${l})`:''}</b><br>${t} ratings, ${Math.round(100*n/tot)}% of all ratings"/></g><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b1a1f">${t}</text><text x="${x+bw/2}" y="${base+26}" text-anchor="middle" font-size="19" font-weight="500" fill="#1b1a1f">${r}</text>`;
+  if(l)s+=`<text x="${x+bw/2}" y="${base+46}" text-anchor="middle" font-size="14" fill="#5f5d66">${l}</text>`});
+ s+=`<line x1="${x0-12}" x2="${W-x0+12}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
+ $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
 barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks','5 clicks','6 clicks'],series:[[72,55,35,16,14]],ci:[[[71,73],[55,56],[34,36],[14,19],[8,21]]],colors:['#2a62a8'],h:260});
 
 /* ---------- Part 1: fame slider ---------- */

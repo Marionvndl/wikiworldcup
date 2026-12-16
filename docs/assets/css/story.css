@@ -44,6 +44,7 @@ p{margin:0 0 16px}
 .fig{margin:32px 0;border:1px solid var(--line);border-radius:0;padding:20px 20px 12px;background:none}
 .fig .title{font-weight:600;color:var(--ink);font-size:16px;margin:0 0 4px}
 .fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
+.fig.ratings{max-width:760px;margin-left:auto;margin-right:auto}
 svg{max-width:100%;height:auto;display:block}
 .row{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 280px}
@@ -251,7 +252,9 @@ nav .brand .wm .c{font-size:1em}
 #p1 .coach .ph{width:min(clamp(52px,10.5vh,104px),100%);margin-bottom:6px}
 #p1 .coach .ph.initial{font-size:clamp(20px,3.6vh,34px)}
 /* the numbers of the games we analysed, under the coaches */
-#p1 .stats{margin:clamp(8px,1.5vh,16px) 0 clamp(32px,5.5vh,52px)}
+#p1 h2.games{font-size:clamp(23px,2.4vw,34px);margin:clamp(4px,1vh,10px) 0 10px}
+#p1 .stats{margin:clamp(20px,3.2vh,30px) 0 clamp(12px,2vh,18px)}
+#p1 p.games-note{font-size:clamp(14px,1.15vw,15.5px);margin:0 0 clamp(30px,5vh,48px)}
 #p1 .stat{padding:16px 18px 10px 0;margin-right:18px}
 #p1 .stat:last-child{margin-right:0}
 #p1 .stat .n{font-size:clamp(26px,2.8vw,38px)}
