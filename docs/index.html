@@ -30,7 +30,7 @@ title: Welcome
   </div>
   {% endfor %}
 </div>
-<p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this see whether you are ready to qualify.</p>
+<p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this page to see whether you are ready to qualify.</p>
 <ol><li><a href="#worldcup">The Wikispeedia World Cup</a>: the rules of the game, and how the committee builds the five qualification levels.</li><li><a href="#coaches">Our coaching</a>: the questions we asked, the games we analysed, and what we found, turned into advice.</li><li><a href="#bonus">Training</a>: play real games of every level, and see whether you would qualify.</li></ol></div>
  </div>
 </div>
@@ -195,11 +195,11 @@ title: Welcome
 
 <h4 class="step">Step 2: choose your clicks according to the distance</h4>
 <p>Remember <a href="#difficulty">Part 1</a>: the better connected the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
-<p><b>Far from the target</b> (4 clicks or more), what brings you closer most often is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: years and centuries, countries, languages, big institutions. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
+<p><b>Far from the target</b> (4 clicks or more), your safest bet is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: years and centuries, countries, languages, big institutions. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
   <div class="fig">
-    <div class="legend"><span><i style="background:var(--blue)"></i>clicked page is a hub (PageRank, +1 std)</span><span><i style="background:#e3b23c"></i>clicked page is in the target’s topic</span></div>
+    <p class="title">How much each kind of click raises your odds of getting closer</p>
     <div id="chOdds"></div>
-    <div class="cap">Odds ratio of getting closer to the target after a click, by distance before the click. Above 1: this kind of link helps. Whiskers: 95% CI (clustered by game). Topic is not significant from d = 5 on (p = 0.19 and 0.27), because few clicks land on a same-topic page that far from the target. That is a lack of evidence, not proof it stops mattering.</div>
+    <div class="cap">Odds ratio of getting closer to the target after a click, by distance before the click. Above ×1, this kind of click helps. Hub: PageRank +1 std. Topic: the page is in the target’s topic. Whiskers: 95% CI (clustered by game). From 5 clicks on, few clicks land on a same-topic page, so the topic effect is not significant (×1.16, CI 0.93–1.43 at 5 clicks; ×0.76, CI 0.47–1.24 at 6+). That is a lack of evidence, not proof it stops mattering.</div>
   </div>
   <div class="card maroon">
     <div class="rules2"><div><b class="sans" style="font-size:19px">Target is close (2–3 clicks)</b><p style="margin:6px 0 0">Prioritize a link <b>on the target's topic</b>. It more than doubles your odds of getting closer.</p></div><div><b class="sans" style="font-size:19px">Target is far (4+ clicks)</b><p style="margin:6px 0 0">Nothing related in sight? Go through a <b>hub</b>, then switch to the target's topic as soon as you see it.</p></div></div>
