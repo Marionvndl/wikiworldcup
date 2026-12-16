@@ -16,18 +16,26 @@ title: Welcome
   <div class="panel p0" id="p0">
    <h1 class="wiki" id="title" aria-label="Wikispeedia World Cup"></h1>
    <div id="threads" class="hero-threads" data-src="{{ '/assets/data/threads.json' | relative_url }}"><canvas id="threadsCv" width="1600" height="1600" role="img" aria-label="Gold threads of 2,500 real winning routes, converging on hub articles near the centre"></canvas></div>
-   <p class="hero-cap">2,500 winning games, drawn as roads between articles. The busiest crossroads are the hubs.</p>
   </div>
   <canvas id="gc" aria-hidden="true"></canvas>
-  <div class="panel tx" id="p1"><h2>Selections of the Swiss National Wikispeedia team are now on…</h2>
-<p>The first ever <b>Wikispeedia World Cup</b> is coming in less than six months, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out. It is organizing a qualification competition during which a candidate has to pass the <b>five levels</b> of increasing difficulty, in order to be <b>selected</b>.</p>
+  <div class="panel tx" id="p1"><h2>Selections for the Swiss National Wikispeedia team are now on…</h2>
+<p>The first ever <b>Wikispeedia World Cup</b> is coming in less than six months, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out. It is organising a qualification competition during which a candidate has to pass the <b>five levels</b> of increasing difficulty, in order to be <b>selected</b>.</p>
 <p>We are five Wikispeedia enthusiasts who have come together under the coaching team named <b>bADAb00m</b>, in order to train every motivated candidate for the selection trials, after having studied thousands of past games for hours to determine winning strategies and adapt them to the qualification competition format.</p>
-<p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this page to get a hint at whether your game is worth qualification level.</p>
+<div class="team" id="team">
+  {% for m in site.data.team %}
+  <div class="coach">
+    {% if m.photo and m.photo != "" %}<div class="ph"><img src="{{ '/assets/images/' | append: m.photo | relative_url }}" alt="{{ m.name }}"></div>
+    {% else %}<div class="ph initial">{{ m.name | slice: 0 }}</div>{% endif %}
+    <b>{{ m.name }}</b>
+  </div>
+  {% endfor %}
+</div>
+<p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this see whether you are ready to qualify.</p>
 <ol><li><a href="#worldcup">The Wikispeedia World Cup</a>: the rules of the game, and how the committee builds the five qualification levels.</li><li><a href="#coaches">Our coaching</a>: the questions we asked, the games we analysed, and what we found, turned into advice.</li><li><a href="#bonus">Training</a>: play real games of every level, and see whether you would qualify.</li></ol></div>
  </div>
 </div>
 
-<!-- ============ PART 1. THE WIKISPEEDIA WORLD CUP ============ -->
+<!-- ============ PART 1. THE WIKISPEEDIA WORLD CUP SWISS NATIONAL WIKISPEEDIA WORLD CUPTEAM SELECTIONS ============ -->
 <section id="worldcup"><div class="wrap">
   <div class="kicker">Part 1 · The Wikispeedia World Cup</div>
   <h2>The Wikispeedia World Cup</h2>
@@ -140,15 +148,6 @@ title: Welcome
     <div class="cap">Our coaches, preparing the team. (Hover over a player.)</div>
   </div>
   <p>We are team bADAb00m, a team of coaches. We do not choose the players: the committee does. What we offer is to train every motivated candidate, with strategies drawn from thousands of real games.</p>
-  <div class="team" id="team">
-  {% for m in site.data.team %}
-  <div class="coach">
-    {% if m.photo and m.photo != "" %}<div class="ph"><img src="{{ '/assets/images/' | append: m.photo | relative_url }}" alt="{{ m.name }}"></div>
-    {% else %}<div class="ph initial">{{ m.name | slice: 0 }}</div>{% endif %}
-    <b>{{ m.name }}</b><br><span class="note">{{ m.role }}</span>
-  </div>
-  {% endfor %}
-</div>
 </div></section>
 
 <section id="rq"><div class="wrap">

@@ -302,9 +302,9 @@ function update(){const r=story.getBoundingClientRect(),total=story.offsetHeight
  const bg=sm(cl((p-.22)/.2,0,1));stage.style.background=`rgb(${G.map((g,i)=>Math.round(lerp(g,W[i],bg))).join(',')})`;
  const o0=sm(cl((p-.08)/.2,0,1));p0.style.opacity=1-o0;p0.style.transform=`translateY(${-o0*50}px)`;
  const i1=sm(cl((p-.36)/.2,0,1));p1.style.opacity=i1;p1.style.transform=`translateY(${(1-i1)*40}px)`;p1.style.pointerEvents=i1>.6?'auto':'none';
- // coaches slide in from the sides
- const vh=innerHeight,mv=Math.min(innerWidth*.6,620);
- document.querySelectorAll('#team .coach').forEach((el,i)=>{const rc=el.getBoundingClientRect();const e=sm(cl((vh*.98-rc.top)/(vh*.5)-i*.07,0,1));const dir=i<3?-1:1;
+ // coaches slide in from the sides, together with the intro text
+ const mv=Math.min(innerWidth*.6,620);
+ document.querySelectorAll('#team .coach').forEach((el,i)=>{const e=sm(cl((p-.36)/.15-i*.05,0,1));const dir=i<3?-1:1;
   el.style.opacity=e;el.style.transform=`translateX(${dir*(1-e)*mv}px)`});
 }
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});addEventListener('resize',update);update();
@@ -374,18 +374,20 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
    for(let i=1;i<p.length;i++){const [x0,y0]=xy[p[i-1]],[x1,y1]=xy[p[i]],mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0;ctx.quadraticCurveTo(mx-dy*.18,my+dx*.18,x1,y1)}ctx.stroke()}
   function labels(){const small=cv.clientWidth<600,fs=small?Math.round(15*S/Math.max(1,cv.clientWidth)):38;
    ctx.globalCompositeOperation='source-over';ctx.font='500 '+fs+'px Hanken, Arial, sans-serif';const used=[];
-   T.hubs.slice(0,small?4:6).forEach(([i,n,c])=>{const [x,y]=xy[i];let a=Math.atan2(y-C,x-C);
+   T.hubs.slice(0,small?4:6).forEach(([i,n,c])=>{const [x,y]=xy[i];let a={'United Kingdom':0.35,'Germany':0.82}[n]??Math.atan2(y-C,x-C); /* these two labels go on the right: on the left their lines cross Europe's cluster */
     while(used.some(u=>Math.abs(((a-u+Math.PI*3)%(Math.PI*2))-Math.PI)<0.42))a+=0.45;used.push(a);
     const lx=C+Math.cos(a)*R*1.02,ly=C+Math.sin(a)*R*1.02;
-    ctx.strokeStyle='rgba(255,246,214,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.stroke();
-    ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+    /* leader line ending in a dot on the hub: dark outline first so it stays readable over the bright threads (u = 1 CSS pixel) */
+    const u=S/Math.max(1,cv.clientWidth);ctx.lineCap='round';
+    [['rgba(12,49,28,.75)',4,4],['#fff',1.75,3]].forEach(([col,w,r])=>{ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=w*u;
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*u,0,7);ctx.fill()});
     const txt=n,w=ctx.measureText(txt).width;let tx=Math.cos(a)>=0?lx+10:lx-10-w;tx=Math.max(12,Math.min(S-12-w,tx));
     ctx.textAlign='left';ctx.fillStyle='rgba(255,246,214,.95)';ctx.fillText(txt,tx,ly+(Math.sin(a)>0?fs*0.8:-8))})}
   let raf;function draw(){cancelAnimationFrame(raf);ctx.clearRect(0,0,S,S);ctx.lineWidth=1.3;ctx.strokeStyle='rgba(240,200,110,0.035)';ctx.globalCompositeOperation='lighter';
    const P=T.paths.slice().sort(()=>Math.random()-.5);
-   if(reduce){P.forEach(thread);labels();const hc=document.querySelector('.hero-cap');if(hc)hc.classList.add('on');return}
+   if(reduce){P.forEach(thread);labels();return}
    let k=0;const per=Math.ceil(P.length/150);
-   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else{labels();const hc=document.querySelector('.hero-cap');if(hc)hc.classList.add('on')}};step()}
+   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else labels()};step()}
   const go=()=>(document.fonts&&document.fonts.load?document.fonts.load('500 38px Hanken'):Promise.resolve()).then(draw,draw);
   let done=false;const start=()=>document.body.classList.contains('pre')?setTimeout(start,200):go();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;start()}}),{threshold:.25}).observe(cv);
   const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();

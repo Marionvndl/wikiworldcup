@@ -1,4 +1,5 @@
 # The coaches (team bADAb00m).
+# role: kept for reference, not shown on the page.
 # photo: file name in assets/images/ (e.g. maria.jpg). Leave empty to show the initial.
 - name: "Maria"
   role: Coach · difficulty levels
@@ -9,9 +10,9 @@
 - name: "Marion"
   role: Coach
   photo: ""
-- name: "Coach 4"
+- name: "Eve"
   role: Coach
   photo: ""
-- name: "Coach 5"
+- name: "Madeleine"
   role: Coach
   photo: ""
