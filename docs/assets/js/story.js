@@ -25,13 +25,15 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
   let s='';
   for(let v=0;v<=ymax;v+=ymax/5){const y=B-(B-T)*v/ymax;s+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#888" >${v}${unit}</text>`}
   labels.forEach((lb,i)=>{const cx=L+gw*(i+.5);s+=`<text x="${cx}" y="${B+20}" text-anchor="middle" font-size="13" >${lb}</text>`;
-    series.forEach((ser,j)=>{const v=ser[i],bh=(B-T)*v/ymax,x=cx-bw*k/2+j*bw;
-      s+=`<rect x="${x}" y="${B}" width="${bw-4}" height="0" rx="4" fill="${colors[j]}" data-t="<b>${labels[i]}</b><br>${names?names[j]+': ':''}${v}${unit}"><animate attributeName="height" from="0" to="${bh}" dur=".6s" fill="freeze"/><animate attributeName="y" from="${B}" to="${B-bh}" dur=".6s" fill="freeze"/></rect>${v?`<text x="${x+(bw-4)/2}" y="${B-bh-6}" text-anchor="middle" font-size="12.5" font-weight="bold"  fill="${colors[j]}">${v}${unit}</text>`:''}`})});
+    series.forEach((ser,j)=>{const v=ser[i],bh=(B-T)*v/ymax,x=cx-bw*k/2+j*bw,c=ci&&ci[j][i],yv=q=>B-(B-T)*q/ymax,mx=x+(bw-4)/2,top=c?yv(c[1]):B-bh;
+      s+=`<rect x="${x}" y="${B}" width="${bw-4}" height="0" rx="4" fill="${colors[j]}" data-t="<b>${labels[i]}</b><br>${names?names[j]+': ':''}${v}${unit}${c?` (95% CI ${c[0]}–${c[1]}${unit})`:''}"><animate attributeName="height" from="0" to="${bh}" dur=".6s" fill="freeze"/><animate attributeName="y" from="${B}" to="${B-bh}" dur=".6s" fill="freeze"/></rect>${c?`<path d="M${mx} ${yv(c[0])}V${yv(c[1])}M${mx-6} ${yv(c[0])}h12M${mx-6} ${yv(c[1])}h12" stroke="#1b1a1f" stroke-width="1.5" fill="none" pointer-events="none"/>`:''}${v?`<text x="${mx}" y="${top-6}" text-anchor="middle" font-size="12.5" font-weight="bold"  fill="${colors[j]}">${v}${unit}</text>`:''}`})});
   $(sel).innerHTML=svg(w,h,s)+(names&&k>1?`<div class="legend">${names.map((n,j)=>`<span><i style="background:${colors[j]}"></i>${n}</span>`).join('')}</div>`:'');bindTips(sel)}
 
 /* ---------- Part 1: distance ---------- */
-const distData={inc:[72,55,35],exc:[80,66,46]};
-const drawDist=m=>barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks'],series:[distData[m]],colors:['#2a62a8'],h:260});
+/* win rate (%) and 95% Wilson CI by distance 2..6, from data/processed/games.csv; n = 7549, 25937, 7624, 1030, 111 games (without timeouts: 6827, 21593, 5790, 686, 71) */
+const distData={inc:[72,55,35,16,14],exc:[80,66,46,24,21]};
+const distCI={inc:[[71,73],[55,56],[34,36],[14,19],[8,21]],exc:[[79,81],[66,67],[45,48],[21,28],[13,32]]};
+const drawDist=m=>barChart('#chDist',{labels:['2 clicks','3 clicks','4 clicks','5 clicks','6 clicks'],series:[distData[m]],ci:[distCI[m]],colors:['#2a62a8'],h:260});
 drawDist('inc');chips('#chDist',drawDist);
 $('#chDist').parentNode.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$$('#chDist ~ div .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawDist(b.dataset.m)});
 

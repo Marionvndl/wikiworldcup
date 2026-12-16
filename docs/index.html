@@ -19,10 +19,10 @@ title: Welcome
    <p class="hero-cap">2,500 winning games, drawn as roads between articles. The busiest crossroads are the hubs.</p>
   </div>
   <canvas id="gc" aria-hidden="true"></canvas>
-  <div class="panel tx" id="p1"><h2>The Swiss selection is open…</h2>
-<p>The first <b>Wikispeedia World Cup</b> is coming, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out.</p>
-<p>To be <b>selected</b>, a candidate has to pass the <b>five levels</b> of the qualification, one after the other.</p>
-<p>We are team <b>bADAb00m</b>, a team of coaches. We studied thousands of real Wikispeedia games to understand what makes a player win, and we offer to train every motivated candidate. Our programme has three steps:</p>
+  <div class="panel tx" id="p1"><h2>Selections of the Swiss National Wikispeedia team are now on…</h2>
+<p>The first ever <b>Wikispeedia World Cup</b> is coming in less than six months, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out. It is organizing a qualification competition during which a candidate has to pass the <b>five levels</b> of increasing difficulty, in order to be <b>selected</b>.</p>
+<p>We are five Wikispeedia enthusiasts who have come together under the coaching team named <b>bADAb00m</b>, in order to train every motivated candidate for the selection trials, after having studied thousands of past games for hours to determine winning strategies and adapt them to the qualification competition format.</p>
+<p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this page to get a hint at whether your game is worth qualification level.</p>
 <ol><li><a href="#worldcup">The Wikispeedia World Cup</a>: the rules of the game, and how the committee builds the five qualification levels.</li><li><a href="#coaches">Our coaching</a>: the questions we asked, the games we analysed, and what we found, turned into advice.</li><li><a href="#bonus">Training</a>: play real games of every level, and see whether you would qualify.</li></ol></div>
  </div>
 </div>
@@ -44,28 +44,28 @@ title: Welcome
 <h2>Lexicon</h2>
 <p>Before going further, here are the key terms we use throughout this page, and what we mean by each of them:</p>
   <div class="lex">
-<p class="def"><b>PageRank (= popularity)</b> How important an article is in the network of links. An article that many pages link to (and important pages above all) has a high PageRank. <i>United States</i> is high; <i>Zebra</i> is low.</p>
-<p class="def"><b>Hub</b> A very well connected article, linked from and to a huge number of pages (countries, continents, centuries). A hub is a crossroads: from there you can go almost anywhere.</p>
-<p class="def"><b>Shortest path</b> The smallest number of clicks needed to go from the start to the target, if you always picked the best link. It is the true distance between the two articles.</p>
-<p class="def"><b>Optimal click vs click away</b> An optimal click brings you one step closer to the target (the shortest path shrinks). A click away leaves you as far or even farther.</p>
-<p class="def"><b>On topic vs off topic</b> Every article has a category (Science, Geography, People…). A link is on topic when it shares a category with the target.</p>
-<p class="def"><b>Back-click</b> Using the back button to return to the previous page, usually after realizing you took a wrong turn.</p>
-<p class="def"><b>Win rate</b> The share of attempts at a game that reach the target.</p>
-<p class="def"><b>Timeout</b> An unfinished game in which the player stopped playing for too long. It counts as a loss.</p>
+<p class="def"><b>PageRank:</b> A score that measures how well-connected a page is in the network of links. It is the probability of landing on that page during a very long random walk from article to article, and it is calculated from the PageRank of the articles that link to it. So a page has a high PageRank if many pages link to it, especially if these pages have a high PageRank themselves. <i>United States</i> has the highest score (1,551 articles link to it), while <i>Black panther</i> has a low one, with only one article linking to it. PageRank values range from about 3.3 × 10<sup>−5</sup>, for articles such as <i>Barracuda</i> and <i>Selena</i>, up to 9.6 × 10<sup>−3</sup> for <i>United States</i>.</p>
+<p class="def"><b>Hub:</b> A very well connected article, linked from and to a huge number of pages (countries, continents, centuries). A hub is a crossroads: from there you can go almost anywhere.</p>
+<p class="def"><b>Shortest path:</b> The smallest number of clicks needed to go from the start to the target, if you always picked an optimal click. It defines the true distance between the two articles.</p>
+<p class="def"><b>Optimal click vs click away:</b> An optimal click brings you one step closer to the target, along the shortest path (the shortest path shrinks). What is referred to as a “click away” is a click that takes you farther from the target than the article you just left. A click can also be neither, if it leaves you at the same distance.</p>
+<p class="def"><b>On topic vs off topic:</b> Every article belongs to one or more general categories (Science, Geography, People…). During a game, a click is “on topic” when it is done on an article sharing at least one of these categories with the target article. Otherwise, it is “off topic”.</p>
+<p class="def"><b>Back-click:</b> Using the back button to return to the previous page, usually after realizing you took a wrong turn.</p>
+<p class="def"><b>Win rate:</b> The percentage of games in which the player reached the target, within a group of games (for example, all the games of the same level). Games that were given up or timed out count as losses. Over all the games analysed, the win rate is 54%, or 65% if timed-out games are left out.</p>
+<p class="def"><b>Timeout:</b> An unfinished game in which the player stopped playing for too long. It counts as a loss.</p>
 </div>
 </div></section>
 
 <section id="difficulty"><div class="wide">
   <div class="kicker">Part 1 · what the player cannot control</div>
   <h2>How the five levels are built</h2>
-  <p>The committee builds the levels from parameters that have a strong influence on the win rate, and over which the player has <b>no control</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target.</p>
+  <p>The committee builds the levels from parameters that have a strong influence on the win rate, and over which the player has <b>no control</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target articles.</p>
 
   <h3>① Distance: the further, the harder</h3>
   <div class="fig">
     <p class="title">Win rate by shortest-path length</p>
     <div id="chDist"></div>
     <div><button class="chip on" data-m="inc">With timeouts</button><button class="chip" data-m="exc">Without timeouts</button></div>
-    <div class="cap">Distances 2, 3 and 4 only: the distance-7 result had too few attempts (16) to be reliable. Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
+    <div class="cap">Whiskers: 95% CI. Distance 6 is less certain, with only 111 games (71 without timeouts). Distance 7 is left out because it has too few games (16). Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
   </div>
 
   <h3>② Slide through target fame</h3>
