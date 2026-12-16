@@ -16,7 +16,7 @@ title: Welcome
   <div class="panel p0" id="p0">
    <h1 class="wiki" id="title" aria-label="Wikispeedia World Cup"></h1>
    <div id="threads" class="hero-threads" data-src="{{ '/assets/data/threads.json' | relative_url }}"><canvas id="threadsCv" width="1600" height="1600" role="img" aria-label="Gold threads of 2,500 real winning routes, converging on hub articles near the centre"></canvas></div>
-   <p class="hero-rules"><span><b>Wikispeedia</b> is simple: from your start page, Wikipedia links lead the way!</span> <span>Reach the <b>target</b> and you win, yay!</span> <span>Give up or stay idle for too long, and a loss ruins your day.</span></p>
+   <p class="hero-rules"><span>Wikispeedia is simple: from your start page, Wikipedia links lead the way!</span> <span>Reach the target and you win, yay!</span> <span>Give up or stay idle for too long, and a loss ruins your day.</span></p>
   </div>
   <canvas id="gc" aria-hidden="true"></canvas>
   <div class="panel tx" id="p1"><h2>Selections for the Swiss National Wikispeedia team are now on…</h2>
@@ -30,6 +30,12 @@ title: Welcome
     <b>{{ m.name }}</b>
   </div>
   {% endfor %}
+</div>
+<div class="stats">
+  <div class="stat"><div class="n" data-v="4604" data-p="">0</div><div class="l">Wikipedia articles (a 2007 selection made for schools)</div></div>
+  <div class="stat"><div class="n" data-v="120000" data-p="~">0</div><div class="l">links between those articles</div></div>
+  <div class="stat"><div class="n" data-v="51000" data-p="~">0</div><div class="l">finished games, with every click recorded</div></div>
+  <div class="stat"><div class="n" data-v="25000" data-p="~">0</div><div class="l">unfinished games (given up or timed out)</div></div>
 </div>
 <p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this page to see whether you are ready to qualify.</p>
 <p>The following questions motivated our desire to carry out the tasks mentioned above:</p>
@@ -168,12 +174,6 @@ title: Welcome
   <div class="kicker">Our coaching · data</div>
   <h2>The games we analysed</h2>
   <p style="max-width:760px">To find those strategies, we studied the games that real people played on Wikispeedia, collected by Robert West and Jure Leskovec.</p>
-  <div class="stats">
-    <div class="stat"><div class="n" data-v="4604" data-p="">0</div><div class="l">Wikipedia articles (a 2007 selection made for schools)</div></div>
-    <div class="stat"><div class="n" data-v="120000" data-p="~">0</div><div class="l">links between those articles</div></div>
-    <div class="stat"><div class="n" data-v="51000" data-p="~">0</div><div class="l">finished games, with every click recorded</div></div>
-    <div class="stat"><div class="n" data-v="25000" data-p="~">0</div><div class="l">unfinished games (given up or timed out)</div></div>
-  </div>
   <p class="note" style="font-size:15.5px">Each recorded game gives the start, the target, the sequence of pages visited, the back-clicks and the time taken. Every article also belongs to one or more topic categories (Science, Geography, People…). We kept the 42,267 games played from February 2011 to January 2014 (before that, only finished games were recorded), on a 2007 version of Wikipedia that is much smaller than today's.</p>
 </div></section>
 

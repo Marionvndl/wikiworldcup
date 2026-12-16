@@ -319,6 +319,7 @@ function update(){const r=story.getBoundingClientRect(),y=Math.max(0,-r.top),p=c
  const mv=Math.min(innerWidth*.6,620);
  document.querySelectorAll('#team .coach').forEach((el,i)=>{const e=sm(cl((p-.36)/.15-i*.05,0,1));const dir=i<3?-1:1;
   el.style.opacity=e;el.style.transform=`translateX(${dir*(1-e)*mv}px)`});
+ dispatchEvent(new Event('storyupdate'));
 }
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});addEventListener('resize',layout);layout();new ResizeObserver(layout).observe(p1);new ResizeObserver(layout).observe(p2);
 })();
@@ -326,9 +327,11 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
 (()=>{const st=document.querySelector('.stats');if(!st)return;const ns=[...st.querySelectorAll('.n')];const fmt=n=>Math.round(n).toLocaleString('en-US');
  const set=(el,v)=>el.textContent=el.dataset.p+fmt(v);ns.forEach(n=>set(n,+n.dataset.v));
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){st.classList.add('in');return}
- const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();st.classList.add('in');const t0=performance.now();
-  (function f(t){const q=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-q,3);ns.forEach((n,i)=>set(n,+n.dataset.v*e));if(q<1)requestAnimationFrame(f)})(t0)}},{threshold:.5});
- ns.forEach(n=>set(n,0));io.observe(st)})();
+ // the numbers sit in the intro panel, which is on the page but invisible at first: count only once it has appeared and they are on screen
+ const p1=document.getElementById('p1');let ran=false;
+ const run=()=>{if(ran)return;const r=st.getBoundingClientRect();if(+p1.style.opacity>.6&&r.top+r.height/2<innerHeight&&r.bottom>0){ran=true;removeEventListener('storyupdate',run);st.classList.add('in');const t0=performance.now();
+  (function f(t){const q=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-q,3);ns.forEach((n,i)=>set(n,+n.dataset.v*e));if(q<1)requestAnimationFrame(f)})(t0)}};
+ ns.forEach(n=>set(n,0));addEventListener('storyupdate',run);run()})();
 
 (()=>{const P=[.766,.631,.558,.370,.226],PCI=[[74.6,78.7],[60.8,65.3],[52.8,58.7],[34.6,39.5],[20.4,24.8]],TCI={all:[2.0,2.6],ends:[15.6,19.1]},NM=['Warm-up','Easy','Medium','Hard','Expert'];let mode='all',busy=false;const tr=document.getElementById('sim2-track'),out=document.getElementById('sim2-out');
  tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win (${Math.round(PCI[i][0])}–${Math.round(PCI[i][1])}%)</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Selected</b><span>pass all 5 levels</span><div class="res"></div></div>';
