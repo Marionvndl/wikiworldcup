@@ -399,10 +399,10 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
 
 /* ===== Step 1: what a famous title looks like (title features -> log PageRank, results_restructured.ipynb) ===== */
 (()=>{const box=$('#chTitle');if(!box)return;
- const R=[[9.14,'A year or a century','19th century, 20th century'],[3.49,'A country','United States, France, Germany'],[2.91,'A language','English language, French language'],
+ const R=[[6.60,'A century','19th century, 20th century'],[3.50,'A country','United States, France, Germany'],[2.90,'A language','English language, French language'],
   [2.39,'Topic: politics and institutions','United Nations, European Union, Democracy'],[1.92,'Topic: economy and money','Currency, Euro, Petroleum'],[1.88,'Topic: religion','Christianity, Islam, Judaism'],
   [1.69,'Topic: geography','Europe, Africa, London'],[1.69,'Topic: mathematics','Mathematics, Geometry, Statistics'],[1.47,'Topic: history','World War II, Roman Empire'],[1.40,'Topic: art','Art, Sculpture, Painting'],
-  [0.79,'Each extra word in the title',''],[0.77,'Parentheses in the title','Ben-Hur (1959 film)'],[0.72,'A digit (not a year)','2005 Lake Tanganyika earthquake, EMD GP30']];
+  [0.79,'Each extra word in the title',''],[0.76,'Parentheses in the title','Ben-Hur (1959 film)'],[0.75,'A year in the title','Hurricane John (2006)'],[0.70,'Another number (not a year)','Apollo 11, EMD GP30']];
  const W=760,L=250,Rr=W-70,rh=40,T=10,H=T+R.length*rh+36,lo=Math.log(.5),hi=Math.log(12),x=v=>L+(Rr-L)*(Math.log(v)-lo)/(hi-lo);let s='';
  [.5,1,2,5,10].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-28}" stroke="${v===1?'#555':'#eee'}" ${v===1?'stroke-dasharray="5 4"':''}/><text x="${x(v)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#888">×${v}</text>`});
  R.forEach(([v,lab,ex],i)=>{const y=T+i*rh,up=v>=1,col=up?C.gold:C.grey,x0=Math.min(x(1),x(v)),w=Math.abs(x(v)-x(1));
