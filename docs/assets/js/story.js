@@ -299,19 +299,28 @@ if(reduce||scrollY>40||location.hash&&location.hash!=='#top')finish();else{(docu
 
 /* ---------- scroll scenes ---------- */
 const story=document.getElementById('story');
-const p0=document.getElementById('p0'),p1=document.getElementById('p1');
+const p0=document.getElementById('p0'),p1=document.getElementById('p1'),p2=document.getElementById('p2'),marker=document.getElementById('intro');
 const sm=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
 const G=[12,49,28],W=[255,255,255];
-function update(){const r=story.getBoundingClientRect(),total=story.offsetHeight-stage.clientHeight;const p=cl(-r.top/total,0,1);
- const bg=sm(cl((p-.22)/.2,0,1));stage.style.background=`rgb(${G.map((g,i)=>Math.round(lerp(g,W[i],bg))).join(',')})`;
+/* Scroll timeline, in px: title page -> intro (U long), the intro slides up by what does not fit on screen (ov1),
+   then the same transition again from T2 -> "what awaits you" page (slides up by ov2 on small screens). */
+let U=1,T1=0,ov1=0,T2=0,ov2=0,T3=0;
+function layout(){const H=stage.clientHeight;U=2.6*(H+nav.offsetHeight)-H;
+ ov1=Math.max(0,p1.offsetHeight-H);ov2=Math.max(0,p2.offsetHeight-H);
+ T1=U*.66;T2=T1+ov1+U*.06;T3=T2+U*.66;
+ story.style.height=Math.round(T3+ov2+U*.14+H)+'px';marker.style.top=Math.round(U*.62)+'px';update()}
+function update(){const r=story.getBoundingClientRect(),y=Math.max(0,-r.top),p=cl(y/U,0,1),q=cl((y-T2)/U,0,1);
+ const bg=sm(cl((p-.22)/.2,0,1))*(1-sm(cl((q-.22)/.2,0,1)));stage.style.background=`rgb(${G.map((g,i)=>Math.round(lerp(g,W[i],bg))).join(',')})`;
  const o0=sm(cl((p-.08)/.2,0,1));p0.style.opacity=1-o0;p0.style.transform=`translateY(${-o0*50}px)`;
- const i1=sm(cl((p-.36)/.2,0,1));p1.style.opacity=i1;p1.style.transform=`translateY(${(1-i1)*40}px)`;p1.style.pointerEvents=i1>.6?'auto':'none';
+ const i1=sm(cl((p-.36)/.2,0,1)),o1=sm(cl((q-.08)/.2,0,1));p1.style.opacity=i1*(1-o1);p1.style.transform=`translateY(${(1-i1)*40-cl(y-T1,0,ov1)-o1*50}px)`;p1.style.pointerEvents=i1>.6&&o1<.4?'auto':'none';
+ const i2=sm(cl((q-.36)/.2,0,1));p2.style.opacity=i2;p2.style.transform=`translateY(${(1-i2)*40-cl(y-T3,0,ov2)}px)`;p2.style.pointerEvents=i2>.6?'auto':'none';
+ nav.classList.toggle('glow',i2>.5&&r.bottom>innerHeight*.45);
  // coaches slide in from the sides, together with the intro text
  const mv=Math.min(innerWidth*.6,620);
  document.querySelectorAll('#team .coach').forEach((el,i)=>{const e=sm(cl((p-.36)/.15-i*.05,0,1));const dir=i<3?-1:1;
   el.style.opacity=e;el.style.transform=`translateX(${dir*(1-e)*mv}px)`});
 }
-let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});addEventListener('resize',update);update();
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});addEventListener('resize',layout);layout();new ResizeObserver(layout).observe(p1);new ResizeObserver(layout).observe(p2);
 })();
 
 (()=>{const st=document.querySelector('.stats');if(!st)return;const ns=[...st.querySelectorAll('.n')];const fmt=n=>Math.round(n).toLocaleString('en-US');
