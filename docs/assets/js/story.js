@@ -11,8 +11,7 @@ const clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
 
 
 
-/* board writing on scroll */
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#board').classList.add('go');o.disconnect()}},{threshold:.3}).observe($('#board'));
+
 
 /* ---------- players, team ---------- */
 (()=>{const skin=['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'],hair=['#2a2230','#6b3b1e','#1d1d1d','#d9b44a','#8b4a22'],num=[8,23,10,6,15];let h='';
