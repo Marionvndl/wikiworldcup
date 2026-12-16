@@ -56,7 +56,7 @@ title: Welcome
 </div></section>
 
 <section id="difficulty"><div class="wide">
-  <div class="kicker">Part 1 · what the player cannot control</div>
+  <div class="kicker">Part 1 · what the player cannot observe</div>
   <h2>How the five levels are built</h2>
   <p>The committee builds the levels from parameters that have a strong influence on the win rate, and over which the player has <b>no control</b>: the <b>PageRank of the target</b> article, and the <b>shortest path</b> between the start and the target articles.</p>
 
@@ -68,24 +68,24 @@ title: Welcome
     <div class="cap">Whiskers: 95% CI. Distance 6 is less certain, with only 111 games (71 without timeouts). Distance 7 is left out because it has too few games (16). Distance alone doesn’t settle difficulty, since games at the same distance still differ.</div>
   </div>
 
-  <h3>② Slide through target fame</h3>
-  <p>Take the 26,019 distinct games and sort them by how famous their <b>target</b> is, into ten groups of equal size. Drag the slider from <i>obscure</i> to <i>famous</i>.</p>
+  <h3>② Slide through target connections</h3>
+  <p>Take the 26,019 distinct games and sort them by how well connected their <b>target</b> is, into ten groups of equal size. Drag the slider from <i>less connected</i> to <i>well connected</i>.</p>
   <div class="fig" id="fameFig">
     <div class="row">
       <div>
-        <svg viewBox="0 0 360 250" id="iceberg" role="img" aria-label="iceberg of target fame"></svg>
+        <svg viewBox="0 0 360 250" id="iceberg" role="img" aria-label="iceberg of how well connected the target is"></svg>
       </div>
       <div style="text-align:center"><svg viewBox="0 0 240 150" id="gauge" style="margin:auto;max-width:280px"></svg><div class="note">expected win rate</div></div>
     </div>
     <input type="range" id="fame" min="1" max="10" value="2" step="1">
-    <div style="display:flex;justify-content:space-between" class="note"><span>← obscure target</span><span>famous target →</span></div>
+    <div style="display:flex;justify-content:space-between" class="note"><span>← less connected target</span><span>well-connected target →</span></div>
     <div id="fameTxt" class="tip" style="margin-top:10px"></div>
     <p class="title" style="margin-top:14px">How long is the shortest path, for each decile?</p>
     <div class="legend"><span><i style="background:#c9dcf0"></i>2 clicks</span><span><i style="background:#8db4de"></i>3 clicks</span><span><i style="background:#4a86c5"></i>4 clicks</span><span><i style="background:#1f4e8c"></i>5+ clicks</span><span><i style="background:none;border:2px solid var(--blue);border-radius:50%"></i>win rate</span></div>
     <div id="chFame"></div>
-    <div class="cap">Targets are split into 10 groups of the same size (deciles) by PageRank, from the most obscure (1) to the most famous (10). Bars: share of start–target pairs at each shortest-path distance. Line: share of games won. Spearman ρ = −0.67 (95% CI −0.68 to −0.67) between target PageRank and path length.</div>
+    <div class="cap">Targets are split into 10 groups of the same size (deciles) by PageRank, from the least connected (1) to the most connected (10). Bars: share of start–target pairs at each shortest-path distance. Line: share of games won. Spearman ρ = −0.67 (95% CI −0.68 to −0.67) between target PageRank and path length.</div>
 </div>
-<p>Both parameters go together: <b>the more famous the target, the closer it is</b>, and the more often players win. Obscure targets are mostly 4 or 5+ clicks away, and only about 1 game in 5 is won. Famous targets are often just 2 clicks away, and about 4 games in 5 are won.</p>
+<p>Both parameters go together: <b>the better connected the target, the closer it is</b>, and the more often players win. Less connected targets are mostly 4 or 5+ clicks away, and only about 1 game in 5 is won. Well-connected targets are often just 2 clicks away, and about 4 games in 5 are won.</p>
 <div style="display:none">
   </div>
 
@@ -179,7 +179,7 @@ title: Welcome
 <section id="strategy"><div class="wide">
   <div class="kicker">Our coaching · results</div>
   <h2>Our results, as advice</h2>
-  <p>Here is what we found, turned into advice. It is all about what the player <i>can</i> control.</p>
+  <p>Here is what we found, turned into advice. It is all about the information the player <i>can</i> access, and how to use it.</p>
 
 
 
@@ -188,14 +188,14 @@ title: Welcome
 <h4 class="step">Step 1: read the PageRank in the title</h4>
   <p>The PageRank of an article, that is how well connected it is, stays hidden during the game. But the title gives part of it away: some kinds of titles have a much higher PageRank than others.</p>
   <div class="fig">
-    <p class="title">What a famous title looks like</p>
+    <p class="title">What the title of a well-connected article looks like</p>
     <div id="chTitle"></div>
     <div class="cap">Linear regression of the PageRank (log scale) of the 4,604 articles on what can be read in their title, and on their Wikispeedia topic. Bar: how many times higher the PageRank is with this feature, all other features being equal. Not shown: People, IT, Everyday life, “List of…”, Language and literature, Science, Music, Design and Technology (×1.0 to ×1.3). The title features explain 26% of the variation in PageRank (cross-validated R²); a language model that reads the whole title explains 59%.</div>
   </div>
-  <div class="tip"><b class="sans">Coach’s tip.</b> Famous titles are short and general: a year or a century, a country, a language, a big institution or concept (<i>United Nations</i>, <i>Euro</i>, <i>Christianity</i>). Long titles, parentheses and digits point to something specific, and usually obscure: <i>Hurricane John (2006)</i>, <i>Pere Marquette 1225</i>, <i>Ben-Hur (1959 film)</i>. To train, read up on the kinds of articles that rank lowest: rare animals and birds, dinosaurs, a single novel or film, an individual storm, an obscure railway engine.</div>
+  <div class="tip"><b class="sans">Coach’s tip.</b> Titles of well-connected articles are short and general: a year or a century, a country, a language, a big institution or concept (<i>United Nations</i>, <i>Euro</i>, <i>Christianity</i>). Long titles, parentheses and digits point to something specific, and usually less connected: <i>Hurricane John (2006)</i>, <i>Pere Marquette 1225</i>, <i>Ben-Hur (1959 film)</i>. To train, read up on the kinds of articles that rank lowest: rare animals and birds, dinosaurs, a single novel or film, an individual storm, an obscure railway engine.</div>
 
 <h4 class="step">Step 2: choose your clicks according to the distance</h4>
-<p>Remember <a href="#difficulty">Part 1</a>: the more famous the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
+<p>Remember <a href="#difficulty">Part 1</a>: the better connected the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
 <p><b>Far from the target</b> (4 clicks or more), what brings you closer most often is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: years and centuries, countries, languages, big institutions. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
   <div class="fig">
     <div class="legend"><span><i style="background:var(--blue)"></i>clicked page is a hub (PageRank, +1 std)</span><span><i style="background:#e3b23c"></i>clicked page is in the target’s topic</span></div>
@@ -204,7 +204,7 @@ title: Welcome
   </div>
   <div class="card maroon">
     <div class="rules2"><div><b class="sans" style="font-size:19px">Target is close (2–3 clicks)</b><p style="margin:6px 0 0">Prioritize a link <b>on the target's topic</b>. It more than doubles your odds of getting closer.</p></div><div><b class="sans" style="font-size:19px">Target is far (4+ clicks)</b><p style="margin:6px 0 0">Nothing related in sight? Go through a <b>hub</b>, then switch to the target's topic as soon as you see it.</p></div></div>
-    <div class="note" style="color:#555">Player-friendly version: from link titles only, “looks famous” and “title sounds like the target” reproduce the same pattern (title similarity OR = 2.7 at d = 2, falling to 1.2 at d ≥ 5; guessable PageRank rising from 1.07 to about 1.5–1.7).</div>
+    <div class="note" style="color:#555">Player-friendly version: from link titles only, “looks well connected” and “title sounds like the target” reproduce the same pattern (title similarity OR = 2.7 at d = 2, falling to 1.2 at d ≥ 5; guessable PageRank rising from 1.07 to about 1.5–1.7).</div>
   </div>
 
   <p>Put it into practice with the quiz in the <a href="#bonus">training</a> part.</p>
@@ -326,7 +326,7 @@ title: Welcome
     <div style="flex:1 1 360px">
       <p style="margin:0">Here is the whole game plan, in four lines:</p>
       <ul class="plan4">
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look at the target: <b>famous means close, obscure means far</b>.</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look at the target: <b>well connected means close, less connected means far</b>.</span></li>
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Close target: <b>stay on its topic</b>. Far target: <b>go through a hub first</b>, then narrow down.</span></li>
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build your general knowledge, so that no target is a mystery.</span></li>
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Skim the whole page</b> before you click: the target link is often further down.</span></li>

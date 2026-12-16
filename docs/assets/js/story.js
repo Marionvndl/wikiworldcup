@@ -54,7 +54,7 @@ function drawFame(d){
    <text x="10" y="22" font-size="11"  fill="#456">▲ the tip: everyone knows it</text><text x="10" y="122" font-size="11"  fill="#456">below the waterline:</text><text x="10" y="135" font-size="11"  fill="#456">things you half-know</text><text x="10" y="232" font-size="11"  fill="#456">deep down: barely anyone</text><text x="10" y="245" font-size="11"  fill="#456">knows what it is</text>`;
   const ey=235-(d-1)*(205/9);
   ib+=`<g class="tgt" style="cursor:help"><circle cx="208" cy="${ey}" r="26" fill="#fff" opacity="0"/><circle cx="208" cy="${ey}" r="12" fill="#135029" stroke="#fff" stroke-width="2"><animate attributeName="r" values="12;15;12" dur="1.4s" repeatCount="indefinite"/></circle><text x="228" y="${ey+4}" font-size="12" font-weight="bold"  fill="#135029">your target</text></g>`;
-  $('#iceberg').innerHTML=ib;tip($('#iceberg .tgt'),`<b>Targets at this fame level</b> (decile ${d}, PageRank ≈ ${prLab[i]}) look like:<br>• ${ex[i][0]}<br>• ${ex[i][1]}`);
+  $('#iceberg').innerHTML=ib;tip($('#iceberg .tgt'),`<b>Targets at this connection level</b> (decile ${d}, PageRank ≈ ${prLab[i]}) look like:<br>• ${ex[i][0]}<br>• ${ex[i][1]}`);
   // gauge
   const a=Math.PI*(1-w/100),cx=120,cy=120,r=95,nx=cx+Math.cos(a)*r*.82,ny=cy-Math.sin(a)*r*.82;
   const P=(an,rr)=>`${cx+Math.cos(an)*rr},${cy-Math.sin(an)*rr}`;let g=`<path d="M${P(Math.PI,r)} A${r},${r} 0 0 1 ${P(0,r)} L${P(0,r-18)} A${r-18},${r-18} 0 0 0 ${P(Math.PI,r-18)}z" fill="#ecebe8"/>`;
@@ -63,7 +63,7 @@ function drawFame(d){
   $('#gauge').innerHTML=g;
   const s=shares[i],lab=['2 clicks','3 clicks','4 clicks','5+ clicks'];
   const best=s.indexOf(Math.max(...s));
-  $('#fameTxt').innerHTML=`<b class="sans">Decile ${d}/10</b> (median PageRank ≈ ${prLab[i]}): the win rate is about <b>${w}%</b>, and most such games are <b>${lab[best]}</b> apart (${s[best]}%). `+'Hover over "your target" on the iceberg to see two example titles. '+(d<=3?'Obscure target: expect a long way. Learn what it is before the game starts!':d>=8?'Famous target: probably only 2–3 clicks away. Go straight for its topic.':'Middle of the pack.');
+  $('#fameTxt').innerHTML=`<b class="sans">Decile ${d}/10</b> (median PageRank ≈ ${prLab[i]}): the win rate is about <b>${w}%</b>, and most such games are <b>${lab[best]}</b> apart (${s[best]}%). `+'Hover over "your target" on the iceberg to see two example titles. '+(d<=3?'Less connected target: expect a long way. Learn what it is before the game starts!':d>=8?'Well-connected target: probably only 2–3 clicks away. Go straight for its topic.':'Middle of the pack.');
   // chart
   const W=760,H=300,L=50,B=H-50,T=15,gw=(W-L-10)/10;let c='';
   for(let v=0;v<=100;v+=20){const y=B-(B-T)*v/100;c+=`<line x1="${L}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#888">${v}%</text>`}
@@ -71,7 +71,7 @@ function drawFame(d){
     c+=`<text x="${x+(gw-12)/2}" y="${B+18}" text-anchor="middle" font-size="12"  fill="${k===i?'#135029':'#777'}" font-weight="${k===i?'bold':'normal'}">${k+1}</text>`});
   const pts=win.map((v,k)=>[L+gw*k+gw/2,B-(B-T)*v/100]);
   c+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#4a6fa5" stroke-width="3"/>`+pts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${k===i?8:5}" fill="#fff" stroke="#4a6fa5" stroke-width="3" data-t="<b>Decile ${k+1}</b><br>win rate ${win[k]}%"/>`).join('');
-  c+=`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#666" >target PageRank decile (1 = least famous → 10 = most famous)</text>`;
+  c+=`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#666" >target PageRank decile (1 = least connected → 10 = most connected)</text>`;
   $('#chFame').innerHTML=svg(W,H,c);bindTips('#chFame');
 }
 $('#fame').oninput=e=>drawFame(+e.target.value);drawFame(2);
@@ -79,9 +79,9 @@ $('#fame').oninput=e=>drawFame(+e.target.value);drawFame(2);
 /* ---------- Part 1: stairs ---------- */
 const lv=[{pr:'7.1e-4',d:2,p:74,t:77,te:84,txt:'Level 1: median distance 2 clicks, predicted win rate ≈ 74%. Targets like <i>Europe</i> or <i>World War II</i>, with start pages not far away.'},
 {pr:'2.6e-4',d:3,p:63,t:63,te:73,txt:'Level 2: median distance 3 clicks, predicted win rate ≈ 63%.'},
-{pr:'1.3e-4',d:3,p:53,t:56,te:66,txt:'Level 3: still 3 clicks in the median, but the targets are less famous: predicted win rate ≈ 53%.'},
-{pr:'6.7e-5',d:3,p:39,t:37,te:48,txt:'Level 4: the median distance is still 3, but the target is rarely famous (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
-{pr:'4.2e-5',d:4,p:25,t:23,te:32,txt:'Level 5: median distance 4 clicks, obscure targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
+{pr:'1.3e-4',d:3,p:53,t:56,te:66,txt:'Level 3: still 3 clicks in the median, but the targets are less connected: predicted win rate ≈ 53%.'},
+{pr:'6.7e-5',d:3,p:39,t:37,te:48,txt:'Level 4: the median distance is still 3, but the target is rarely well connected (median PageRank 6.7e-5). Predicted win rate ≈ 39%.'},
+{pr:'4.2e-5',d:4,p:25,t:23,te:32,txt:'Level 5: median distance 4 clicks, less connected targets, predicted win rate ≈ 25%. Bring your hub-first strategy!'}];
 function drawStairs(sel){
   let s='<rect width="760" height="300" fill="#fff"/>';const hs=[92,122,152,186,220];
   lv.forEach((l,i)=>{const x=40+i*140,h=hs[i],y=270-h;s+=`<g class="stp" data-i="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="130" height="${h}" fill="${i===sel?'#135029':'#fff'}" stroke="#1b1a1f" stroke-width="1"/><text x="${x+65}" y="${y+30}" text-anchor="middle" font-weight="600" font-size="20" fill="${i===sel?'#fff':'#1b1a1f'}">Level ${i+1}</text><text x="${x+65}" y="${y+52}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">dist ~${l.d}</text><text x="${x+65}" y="${y+68}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">PageRank ${l.pr}</text><text x="${x+65}" y="${y+84}" text-anchor="middle" font-size="12" fill="${i===sel?'#fff':'#5f5d66'}">win ≈ ${l.p}%</text></g>`});
@@ -107,7 +107,7 @@ drawStairs(0);
 const Q=[
  {d:'3 clicks from the target',t:'Target: <b>Lemon</b>. You are on <b>Fruit</b>. Links: <i>Citrus</i> · <i>Agriculture</i> · <i>United States</i> · <i>20th century</i>.',ans:0,fb:['Near the target the topic matters most (OR ≈ 2.4 at d = 2–3). <i>Citrus</i> shares the target’s category.','Not now: hubs pay off when you are far away. Close to the target, follow its topic.','A hub is tempting, but with the target this close, stay in its topic.','A big hub, but not the best choice at this distance.']},
  {d:'5+ clicks from the target',t:'Target: <b>Quetzal</b> (a bird). You are on <b>Pottery</b>. Links: <i>Clay</i> · <i>Ancient Greece</i> · <i>Europe</i> · <i>Glaze</i>.',ans:2,fb:['Clay is close to nothing in the target’s world. Zoom out first.','A decent hub, but <i>Europe</i> is better connected.','Far from the target: zoom out to a hub. <i>Europe</i> links to almost everything, then you can go for the bird.','Too specific. You need to get “general” first.']},
- {d:'2 clicks from the target',t:'Target: <b>Piano</b>. You are on <b>Mozart</b>. Links: <i>Austria</i> · <i>Classical music</i> · <i>18th century</i> · <i>Europe</i>.',ans:1,fb:['A hub, but you’re already near. Stay on topic.','Same topic as the target, one step from <i>Piano</i>.','Famous, but far from the target’s topic.','Same: hub-first is for far targets only.']}];
+ {d:'2 clicks from the target',t:'Target: <b>Piano</b>. You are on <b>Mozart</b>. Links: <i>Austria</i> · <i>Classical music</i> · <i>18th century</i> · <i>Europe</i>.',ans:1,fb:['A hub, but you’re already near. Stay on topic.','Same topic as the target, one step from <i>Piano</i>.','Well connected, but far from the target’s topic.','Same: hub-first is for far targets only.']}];
 (()=>{let h='',i=0;const root=$('#quiz');
  function draw(){const q=Q[i];root.innerHTML=`<p class="title">Quiz ${i+1}/${Q.length} · ${q.d}</p><p>${q.t}</p><div id="opts"></div><div class="fb" id="fb"></div><button class="chip" id="nxt" style="display:none">Next →</button>`;
   const names=[...q.t.matchAll(/<i>(.*?)<\/i>/g)].map(m=>m[1]);
@@ -118,7 +118,7 @@ const Q=[
 /* ---------- Part 2: profile ---------- */
 const prof={1:[3.25,5.0,5.1,5.15,5.1,4.6],2:[3.05,4.87,4.9,4.8,4.55,3.62],3:[3.05,5.22,5.07,4.87,4.45,2.75],4:[2.9,5.1,4.9,4.6,4.07,1.98],5:[2.78,5.1,4.92,4.5,3.38,1.27]};
 const lcol=['#b5cde9','#86addb','#5589c6','#2a62a8','#1b1a1f'];let curL=5;
-const profTxt={1:'Level 1: a quick hop to the hubs, then you stay high until the very end: the target is itself well-connected.',2:'Level 2: you stay on hubs for most of the route, then dive.',3:'Level 3: zoom out, glide through hubs, then a steeper dive towards a less-known target.',4:'Level 4: the dive starts earlier: the target is obscure.',5:'Level 5: the classic “zoom out → zoom in”. You must reach a hub within the first couple of clicks, then narrow down sharply to a very obscure target.'};
+const profTxt={1:'Level 1: a quick hop to the hubs, then you stay high until the very end: the target is itself well-connected.',2:'Level 2: you stay on hubs for most of the route, then dive.',3:'Level 3: zoom out, glide through hubs, then a steeper dive towards a less connected target.',4:'Level 4: the dive starts earlier: the target is even less connected.',5:'Level 5: the classic “zoom out → zoom in”. You must reach a hub within the first couple of clicks, then narrow down sharply to a much less connected target.'};
 function drawProf(){const W=760,H=320,L=50,B=H-45,T=15,xs=i=>L+(W-L-30)*i/5,y=v=>B-(B-T)*(v-1)/(5.6-1);let s='';
  [1.5,2.5,3.5,4.5,5.5].forEach(v=>s+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#888">${v}</text>`);
  ['start','20%','40%','60%','80%','target'].forEach((l,i)=>s+=`<text x="${xs(i)}" y="${B+22}" text-anchor="middle" font-size="13" >${l}</text>`);
@@ -402,5 +402,5 @@ barChart('#chCalmObs',{labels:['0 such moves','1','2','3 or more'],series:[[72.6
  R.forEach(([v,lab,ex],i)=>{const y=T+i*rh,up=v>=1,col=up?C.gold:C.grey,x0=Math.min(x(1),x(v)),w=Math.abs(x(v)-x(1));
   s+=`<text x="${L-12}" y="${y+(ex?15:22)}" text-anchor="end" font-size="13.5" font-weight="600" fill="#1b1a1f">${lab}</text>`+(ex?`<text x="${L-12}" y="${y+31}" text-anchor="end" font-size="11.5" fill="#777">${ex}</text>`:'');
   s+=`<rect x="${x0}" y="${y+8}" width="${w}" height="22" rx="3" fill="${col}" data-t="<b>${lab}</b><br>PageRank ×${v.toFixed(2)}${ex?'<br>e.g. '+ex:''}"/><text x="${up?x(v)+8:x(v)-8}" y="${y+24}" text-anchor="${up?'start':'end'}" font-size="12.5" font-weight="bold" fill="${up?'#8a6410':'#666'}">×${v.toFixed(1)}</text>`});
- s+=`<text x="${x(1)+6}" y="${H-30}" font-size="11" fill="#888">more famous →</text><text x="${x(1)-6}" y="${H-30}" font-size="11" fill="#888" text-anchor="end">← less famous</text>`;
+ s+=`<text x="${x(1)+6}" y="${H-30}" font-size="11" fill="#888">more connected →</text><text x="${x(1)-6}" y="${H-30}" font-size="11" fill="#888" text-anchor="end">← less connected</text>`;
  box.innerHTML=svg(W,H,s);bindTips('#chTitle')})();
