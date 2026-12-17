@@ -918,3 +918,13 @@ body .wide .pullquote{margin:64px auto;text-align:center;font:italic clamp(22px,
 #signals aside{top:max(58px,calc(50svh - 330px))}
 #signals .visual{max-width:min(100%,66svh)}
 @media(max-width:820px){#oddLevels{gap:3px;margin-bottom:6px}#oddLevels button{font-size:clamp(11px,3vw,14px);padding:6px 4px}#signals .visual{max-width:min(100%,50svh)}#signals aside{top:56px}}
+#signals .narrative{padding-block:12svh}
+#signals article{min-height:42svh}
+#signals.one-level{align-items:center}
+#signals.one-level aside{position:static}
+#signals.one-level .narrative{padding-block:0;display:grid;gap:26px}
+#signals.one-level article{min-height:0;font-size:18px;border-left:2px solid #69887b;padding-left:20px;transition:border-color .2s}
+#signals.one-level article:hover{border-color:var(--gold)}
+#signals.one-level article h4{font-size:clamp(25px,2.1vw,34px);margin-bottom:8px}
+#signals.one-level article p{margin:0}
+@media(max-width:820px){#signals .narrative{padding-block:0}#signals.one-level .narrative{padding:18px 4px;gap:20px}}

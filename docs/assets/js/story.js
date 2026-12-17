@@ -402,7 +402,8 @@ const series=[
 const controls=[...document.querySelectorAll('#oddLevels button')]
 const notes=[...document.querySelectorAll('#signals article')]
 const initial=notes.map(a=>a.innerHTML)
-let selected=0,position=0
+let selected=0,position=0,active=null // active: distance highlighted while pointing at a text (one level selected)
+const signalScene=chart('signals'),signalAside=signalScene.querySelector('aside')
 const summaries=['','At three clicks, PageRank still has the larger estimate. The topic takes over at two.','At three clicks the estimates are close. At two, the target’s topic stands out.','Shared topic has the larger estimate at both three and two clicks.','PageRank leads at four clicks. From three clicks, the topic leads.','At five and four clicks there is no clear winner. At two clicks, higher PageRank is associated with lower odds of progress.']
 controls.forEach((btn,l)=>btn.onclick=()=>{
  selected=l
@@ -410,18 +411,28 @@ controls.forEach((btn,l)=>btn.onclick=()=>{
  const rows=series[l],first=rows.findIndex(Boolean)
  const compare=i=>'At '+(i===4?'two':'three')+' clicks, the odds ratios are <b>'+rows[i][0][0].toFixed(2)+'×</b> for higher PageRank and <b>'+rows[i][1][0].toFixed(2)+'×</b> for a shared topic.'
  const copy=[['Level '+l,summaries[l]+(first?' At longer distances there were too few on-topic clicks to compare.':'')],['Three clicks away',compare(3)],['Two clicks away',compare(4)]]
+ // one level: the three texts sit together next to the chart, which stays where it is on the screen
+ const top=signalAside.getBoundingClientRect().top
+ signalScene.classList.toggle('one-level',l>0)
  notes.forEach((el,i)=>el.innerHTML=l?'<h4>'+copy[i][0]+'</h4><p>'+copy[i][1]+'</p>':initial[i])
+ scrollBy({top:signalAside.getBoundingClientRect().top-top,behavior:'instant'})
+ active=null
  signals(position)
+ scenes.forEach(sc=>sc.last=-1);queue()
 })
-/* Odds ratio bars with 95% intervals, drawn from x1, above the road. Stops: distance shown next to each of the three texts. */
+notes.forEach((el,i)=>{
+ el.onmouseenter=()=>{if(selected&&i){active=i+2;signals(position)}}
+ el.onmouseleave=()=>{if(selected){active=null;signals(position)}}
+})
+/* Odds ratio bars with 95% intervals, drawn from x1, above the road. All levels: follows the scroll. One level: shows everything at once. */
 function signals(t){
  position=t
- const rows=series[selected],first=rows.findIndex(Boolean),stops=selected?[first,3,4]:[0,2,4],k=Math.min(1,Math.floor(t)),p=stops[k]+(stops[k+1]-stops[k])*ease(t-k),near=Math.round(p)
+ const rows=series[selected],p=selected?active??4:4*ease(t/2),here=!selected||active!==null,near=here?Math.round(p):-1
  odds.setAttribute('viewBox','0 0 760 600')
  odds.setAttribute('aria-label',controls[selected].textContent+' · Odds of getting closer with 95% confidence intervals')
  const x=i=>124+i*128,y=v=>408-(v-.4)*138
  const roadY=i=>492+30*Math.sin(i*Math.PI/2)
- let s='<rect x="'+(x(p)-59)+'" y="14" width="118" height="566" rx="14" fill="#ffffff" opacity=".07"/>'
+ let s=here?'<rect x="'+(x(p)-59)+'" y="14" width="118" height="566" rx="14" fill="#ffffff" opacity=".07"/>':''
  for(let v=.5;v<=3.01;v+=.5)s+=line(56,y(v),690,y(v),v===1?white:grid,v===1?1.8:1.2,v===1?'7 7':'')+text(44,y(v)+7,'×'+v,v===1?white:dim,20,'end')
  const ok=rows.map((r,i)=>r?i:-1).filter(i=>i>=0)
  ok.forEach(i=>{
@@ -438,12 +449,12 @@ function signals(t){
  if(ok[0]>0){const m=(64+x(ok[0])-50)/2;s+=text(m,y(1.8),'Too few on-topic',dim,20)+text(m,y(1.8)+25,'clicks to compare',dim,20)}
  let path=''
  for(let i=0;i<=100;i++)path+=(i?'L':'M')+x(i/25)+' '+roadY(i/25)
- s+='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(1-p/4)+'" stroke-width="5" fill="none"/>'
+ s+='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(selected?0:1-p/4)+'" stroke-width="5" fill="none"/>'
  rows.forEach((r,i)=>{
   s+=r?dot(x(i),roadY(i),13,r[2]===1?mint:r[2]===2?iris:'#80958c'):'<circle cx="'+x(i)+'" cy="'+roadY(i)+'" r="13" fill="#123c34" stroke="#80958c" stroke-width="2"/>'
   s+=text(x(i),562,['6+','5','4','3','2'][i]+' clicks',i===near?mint:white,21)
  })
- s+='<circle cx="'+x(p)+'" cy="'+roadY(p)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>'
+ if(here)s+='<circle cx="'+x(p)+'" cy="'+roadY(p)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>'
  s+=line(712,505,712,452,white,3)+'<path d="M713 452h36l-10 12 10 12h-36z" fill="'+iris+'"/>'+text(726,562,'target',iris,21)
  odds.innerHTML=s
 }
