@@ -1,6 +1,6 @@
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const C={maroon:'#135029',gold:'#e3b23c',blue:'#2a62a8',orange:'#135029',green:'#2f8f6b',grey:'#8a8590'};
+const C={maroon:'#75e3ae',gold:'#ffdc83',blue:'#7bc8f5',orange:'#75e3ae',green:'#2f8f6b',grey:'#8a8590'};
 const RAMP=['#c9dcf0','#8db4de','#4a86c5','#1f4e8c'];
 const tt=$('#tt');
 function tip(el,html){el.addEventListener('mousemove',e=>{tt.style.display='block';tt.innerHTML=html;tt.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tt.style.top=e.clientY+14+'px'});el.addEventListener('mouseleave',()=>tt.style.display='none')}
@@ -15,11 +15,6 @@ const NEW={"transit":[["Geography",20.7,28.0],["Science",22.5,19.2],["Countries"
 
 
 
-/* ---------- players, team ---------- */
-(()=>{const skin=['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'],hair=['#2a2230','#6b3b1e','#1d1d1d','#d9b44a','#8b4a22'],num=[8,23,10,6,15];let h='';
- num.forEach((n,i)=>{const x=210+i*84;h+=`<g class="pl" data-t="Player #${n}: ready!"><circle cx="${x}" cy="225" r="21" fill="${skin[i]}"/><path d="M${x-21} 222c3-22 39-22 42 0-8-8-34-8-42 0z" fill="${hair[i]}"/><circle cx="${x-7}" cy="228" r="2" fill="#222"/><circle cx="${x+7}" cy="228" r="2" fill="#222"/><path d="M${x-6} 236q6 5 12 0" stroke="#222" fill="none"/><rect x="${x-24}" y="246" width="48" height="40" rx="9" fill="#135029"/><text x="${x}" y="274" text-anchor="middle" font-size="20" fill="#fff"  font-weight="bold">${n}</text><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="${2+i*.3}s" repeatCount="indefinite"/></g>`});
- $('#players').innerHTML=h;bindTips('#players')})();
-
 /* ---------- generic bar chart ---------- */
 function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,ci}){
   const L=50,B=h-50,T=20,R=w-10,n=labels.length,gw=(R-L)/n,k=series.length,bw=Math.min(70,gw*.8/k);
@@ -31,55 +26,13 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
   $(sel).innerHTML=svg(w,h,s)+(names&&k>1?`<div class="legend">${names.map((n,j)=>`<span><i style="background:${colors[j]}"></i>${n}</span>`).join('')}</div>`:'');bindTips(sel)}
 
 /* difficulty ratings given by players after a finished game (counts of the "rating" column of paths_finished.tsv; 22,817 finished games have no rating) */
-(()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']];
+(()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']],tot=D.reduce((a,d)=>a+d[2],0);
  const small=innerWidth<600,W=small?360:720,bw=small?54:92,gap=small?14:40,x0=(W-5*bw-4*gap)/2,top=34,base=284;let s=`<clipPath id="rateClip"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath>`;
  D.forEach(([r,l,n,c],i)=>{const x=x0+i*(bw+gap),h=(base-top)*n/8792,y=base-h,t=n.toLocaleString('en-US');
-  s+=`<g clip-path="url(#rateClip)"><rect x="${x}" y="${y}" width="${bw}" height="${h+8}" rx="5" fill="${c}"/></g><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b1a1f">${t}</text><text x="${x+bw/2}" y="${base+26}" text-anchor="middle" font-size="19" font-weight="500" fill="#1b1a1f">${r}</text>`;
+  s+=`<g clip-path="url(#rateClip)"><rect x="${x}" y="${y}" width="${bw}" height="${h+8}" rx="5" fill="${c}" data-t="<b>Rating ${r}${l?` (${l})`:''}</b><br>${t} ratings, ${Math.round(100*n/tot)}% of all ratings"/></g><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b1a1f">${t}</text><text x="${x+bw/2}" y="${base+26}" text-anchor="middle" font-size="19" font-weight="500" fill="#1b1a1f">${r}</text>`;
   if(l)s+=`<text x="${x+bw/2}" y="${base+46}" text-anchor="middle" font-size="14" fill="#5f5d66">${l}</text>`});
  s+=`<line x1="${x0-12}" x2="${W-x0+12}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
- $('#chRate').innerHTML=svg(W,338,s);
- // pop-up: opens from "Different ratings"; closes with the cross, Escape or a click outside
- const dlg=$('#rateDlg');$('#rateOpen').onclick=()=>dlg.showModal();dlg.querySelector('.pop-x').onclick=()=>dlg.close();
- dlg.onclick=e=>{const b=dlg.getBoundingClientRect();if(e.target===dlg&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dlg.close()}})();
-/* ---------- Part 2: mini players ---------- */
-(()=>{let h='';[0,1,2,3,4].forEach(i=>{const x=270+i*88;h+=`<circle cx="${x}" cy="150" r="15" fill="${['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'][i]}"/><rect x="${x-15}" y="164" width="30" height="24" rx="6" fill="#135029"/><text x="${x}" y="182" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">${[8,23,10,6,15][i]}</text>`});
- h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';if($('#mini'))$('#mini').innerHTML=h})();
-
-/* ---------- Step 2: hub or topic, by distance to the target and by level ---------- */
-(()=>{const box=document.getElementById('odds');if(!box)return;
- /* for each view, from far to close: [hub OR, CI low, CI high], [topic OR, CI low, CI high], what helps most (1 hub, 2 topic, 0 too close to tell); null: too few on-topic clicks to compare hub and topic */
- const DS=['6+','5','4','3','2'],COL=['#1b1a1f','#135029','#379c89','#dfaa24','#e27845','#8e385e'],HUB='#2a62a8',TOPIC='#135029',ink='#1b1a1f',mu='#5f5d66';
- const V=[
-  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.48,1.36,1.61],[1.16,.93,1.43],1],[[1.71,1.66,1.77],[1.46,1.35,1.58],1],[[1.70,1.68,1.73],[2.35,2.27,2.44],2],[[1.16,1.14,1.18],[2.40,2.33,2.48],2]],
-  [null,null,null,[[2.14,2.03,2.26],[1.69,1.51,1.90],1],[[1.50,1.46,1.55],[2.28,2.15,2.41],2]],
-  [null,null,null,[[1.98,1.91,2.05],[2.20,2.03,2.39],2],[[1.09,1.05,1.12],[2.34,2.20,2.49],2]],
-  [null,null,null,[[1.78,1.73,1.83],[2.73,2.56,2.90],2],[[1.22,1.18,1.26],[2.84,2.64,3.05],2]],
-  [null,null,[[1.81,1.70,1.92],[1.22,1.03,1.46],1],[[1.59,1.53,1.64],[2.27,2.11,2.44],2],[[.90,.86,.95],[2.16,1.96,2.39],2]],
-  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.47,1.35,1.61],[1.18,.95,1.46],0],[[1.71,1.64,1.78],[1.57,1.43,1.71],0],[[1.39,1.33,1.46],[2.34,2.13,2.56],2],[[.51,.47,.55],[1.92,1.65,2.23],2]]];
- const TXT=[['All levels: hub first, then topic.','Far from the target, a hub helps most. From 3 clicks, switch to the target’s topic.'],
-  ['Level 1: switch late.','At 3 clicks, a hub still helps most. At 2 clicks, go for the topic.'],
-  ['Level 2: topic, with hubs close behind.','At 3 clicks, the topic is just ahead of hubs. At 2 clicks, it is far ahead.'],
-  ['Level 3: go for the topic.','From 3 clicks, the topic is clearly ahead of hubs.'],
-  ['Level 4: hub at 4 clicks, topic from 3.','At 2 clicks, hubs no longer help (×0.90): stay on the topic.'],
-  ['Level 5: drop the hubs near the end.','Hubs help far from the target, but at 2 clicks they go with much lower odds of getting closer (×0.51): stay on the topic.']];
- const W=760,H=366,B=220,U=92,ry=318,Y=v=>B-(v-1)*U,X=i=>92+i*132,lev=box.querySelector('.levels');let L=0;
- const t=(x,y,s,z,c,w,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${z}" ${w?'font-weight="600"':''} fill="${c}">${s}</text>`;
- lev.innerHTML=COL.map((c,l)=>`<button data-l="${l}" aria-pressed="${!l}"><i style="background:${c}"></i>${l?'Level '+l:'All levels'}</button>`).join('');
- lev.querySelectorAll('button').forEach(b=>b.onclick=()=>{L=+b.dataset.l;draw()});
- function draw(){lev.querySelectorAll('button').forEach((b,l)=>b.setAttribute('aria-pressed',l===L));
-  let s='',road='',top='';
-  V[L].forEach((v,i)=>{const x=X(i),x0=i?X(i)-66:28,x1=i===4?732:X(i)+66,col=v&&v[2]?[0,HUB,TOPIC][v[2]]:'#c9c8ce';
-   road+=`<rect x="${x0}" y="${ry-9}" width="${x1-x0+(i<4?.5:0)}" height="18" fill="${col}"/>`;
-   top+=`<circle cx="${x}" cy="${ry}" r="9" fill="${v?'#fff':'#e9e8ec'}" stroke="${v?ink:'#a9a6b0'}" stroke-width="3"/>`+t(x,ry+36,DS[i]+' clicks',14,v?ink:'#a9a6b0',v);
-   if(!v){s+=t(x,B-10,'too few clicks',12.5,'#a9a6b0');return}
-   [['hub','Hub (PageRank)',HUB],['topic','Same topic as the target',TOPIC]].forEach(([lab,nm,c],j)=>{const q=v[j],cx=x+(j?22:-22),best=v[2]===j+1,ns=q[1]<1&&q[2]>1;
-    s+=`<g data-t="<b>${nm}</b>, ${DS[i]} clicks away<br>OR = ${q[0].toFixed(2)} (95% CI ${q[1].toFixed(2)}–${q[2].toFixed(2)})${ns?'<br>Not significant':''}"><rect x="${cx-18}" y="${Math.min(B,Y(q[0]))}" width="36" height="${Math.abs(B-Y(q[0]))}" fill="${c}" opacity="${best?1:v[2]?.38:.7}"/>`
-     +[[cx,cx,Y(q[2]),Y(q[1])],[cx-5,cx+5,Y(q[2]),Y(q[2])],[cx-5,cx+5,Y(q[1]),Y(q[1])]].map(([a,b,d,e])=>`<line x1="${a}" x2="${b}" y1="${d}" y2="${e}" stroke="${ink}" stroke-width="1.5"/>`).join('')
-     +t(cx,Math.min(Y(q[2]),B)-7,'×'+q[0].toFixed(2),13.5,best?ink:mu,best)+'</g>'+t(cx,ry-19,lab,12.5,best?c:mu,best)})});
-  box.querySelector('#chOdds').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Odds of getting closer after a click on a hub or on the target’s topic, ${L?'level '+L:'all levels'}"><defs><clipPath id="roadClip"><rect x="28" y="${ry-9}" width="704" height="18" rx="9"/></clipPath></defs><line x1="36" x2="690" y1="${B}" y2="${B}" stroke="#555" stroke-dasharray="5 4"/>${t(28,B+4,'×1',12.5,mu,0,'end')}<g class="in"><g clip-path="url(#roadClip)">${road}</g></g><line x1="40" x2="720" y1="${ry}" y2="${ry}" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/><g class="in">${s}${top}</g><line x1="706" x2="706" y1="${ry}" y2="${ry-60}" stroke="${ink}" stroke-width="3"/><path d="M707 ${ry-60}h34l-9 11 9 11h-34z" fill="${TOPIC}"/>${t(708,ry+36,'target',14,TOPIC,1)}</svg>`;
-  box.querySelector('.info').innerHTML=`<b>${TXT[L][0]}</b>${TXT[L][1]}`;bindTips('#chOdds')}
- draw()})();
-
+ $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
 /* ---------- Part 2: quiz ---------- */
 const Q=[
  {d:'3 clicks from the target',t:'Target: <b>Lemon</b>. You are on <b>Fruit</b>. Links: <i>Citrus</i> · <i>Agriculture</i> · <i>United States</i> · <i>20th century</i>.',ans:0,fb:['Near the target the topic matters most (OR ≈ 2.4 at d = 2–3). <i>Citrus</i> shares the target’s category.','Not now: hubs pay off when you are far away. Close to the target, follow its topic.','A hub is tempting, but with the target this close, stay in its topic.','A big hub, but not the best choice at this distance.']},
@@ -92,9 +45,8 @@ const Q=[
   $('#nxt').onclick=()=>{i=(i+1)%Q.length;draw()}}
  draw()})();
 
-/* ---------- Step 3: real winning routes per level (route browser, same look as the difficulty landscape) ---------- */
 (()=>{const box=document.getElementById('rtb');if(!box)return;
- const COL=['#135029','#379c89','#dfaa24','#e27845','#8e385e'];
+ const COL=['#85daba','#7dcbd3','#ffdc83','#efaf71','#f5a999'];
  const profTxt={1:'Level 1: a quick hop to the hubs, then you stay high until the very end: the target is itself well-connected.',2:'Level 2: you stay on hubs for most of the route, then dive.',3:'Level 3: zoom out, glide through hubs, then a steeper dive towards a less connected target.',4:'Level 4: the dive starts earlier: the target is even less connected.',5:'Level 5: the classic “zoom out → zoom in”. You must reach a hub within the first couple of clicks, then narrow down sharply to a much less connected target.'};
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  let L=5,R=0;
@@ -113,44 +65,35 @@ const Q=[
   const pts=rt.map(([a,k],j)=>[xs(j/(n-1)),y(Math.log1p(k)),a,k]);
   const peak=pts.reduce((m,p,i)=>p[3]>pts[m][3]?i:m,0);
   let s='';
-  [0,1,2,3,4,5,6,7].forEach(v=>s+=`<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#eee':'#d8d5da'}"/><text x="${X0-30}" y="${y(v)+4}" text-anchor="end" font-size="12.5" fill="#77747c">${v}</text>`);
-  s+=`<text transform="translate(${X0-84},${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#77747c">log in-degree</text>`;
-  s+=`<text x="${xs(0)}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="#77747c">start</text><text x="${xs(1)}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="#77747c">target</text>`;
-  s+=`<path d="${smooth(avg)}" fill="none" stroke="#a9a6ad" stroke-width="2" stroke-dasharray="5 6"/>`;
-  s+=`<g font-size="12.5" fill="#77747c"><line x1="${X1-262}" x2="${X1-236}" y1="14" y2="14" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><text x="${X1-228}" y="18">this route</text><line x1="${X1-150}" x2="${X1-124}" y1="14" y2="14" stroke="#a9a6ad" stroke-width="2" stroke-dasharray="5 6"/><text x="${X1-116}" y="18">average route, level ${L}</text></g>`;
+  [0,1,2,3,4,5,6,7].forEach(v=>s+=`<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#345849':'#598073'}"/><text x="${X0-30}" y="${y(v)+4}" text-anchor="end" font-size="12.5" fill="#bad1c6">${v}</text>`);
+  s+=`<text transform="translate(${X0-84},${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#bad1c6">log in-degree</text>`;
+  s+=`<text x="${xs(0)}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="#bad1c6">start</text><text x="${xs(1)}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="#bad1c6">target</text>`;
+  s+=`<path d="${smooth(avg)}" fill="none" stroke="#d4decb" stroke-width="2" stroke-dasharray="5 6"/>`;
+  s+=`<g font-size="12.5" fill="#bad1c6"><line x1="${X1-262}" x2="${X1-236}" y1="14" y2="14" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><text x="${X1-228}" y="18">this route</text><line x1="${X1-150}" x2="${X1-124}" y1="14" y2="14" stroke="#d4decb" stroke-width="2" stroke-dasharray="5 6"/><text x="${X1-116}" y="18">average route, level ${L}</text></g>`;
   s+=`<path class="rt-line" d="${smooth(pts)}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
   pts.forEach(([x,yy,a,k],j)=>{const end=j===0||j===n-1,above=j===peak||(!end&&Math.log1p(k)>=at(j/(n-1))),anc=j===0?'start':j===n-1?'end':'middle',dx=j===0?-10:j===n-1?10:0;
    s+=`<g class="rt-node" style="--d:${(j/(n-1))*.75}s"><circle cx="${x}" cy="${yy}" r="${end?8:j===peak?7.5:6}" fill="${end?c:'#fff'}" stroke="${c}" stroke-width="2.5" data-t="<b>${a}</b><br>in-degree ${fmt(k)} (log in-degree ${Math.log1p(k).toFixed(1)})"/>`;
    const ly=above?yy-26:yy+24;
-   s+=`<text x="${x+dx}" y="${ly}" text-anchor="${anc}" font-size="13.5" font-weight="600" fill="#1b1a1f">${a}</text><text x="${x+dx}" y="${ly+15}" text-anchor="${anc}" font-size="11.5" fill="#77747c">in-degree ${fmt(k)}</text></g>`});
+   s+=`<text x="${x+dx}" y="${ly}" text-anchor="${anc}" font-size="13.5" font-weight="600" fill="#fff8db">${a}</text><text x="${x+dx}" y="${ly+15}" text-anchor="${anc}" font-size="11.5" fill="#bad1c6">in-degree ${fmt(k)}</text></g>`});
   box.querySelector('svg').innerHTML=s;bindTips('#rtb svg');
   lev.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.l===L)));
-  dots.innerHTML=NEW.show[L].map((_,i)=>`<i style="background:${i===R?c:'#d8d5da'}"></i>`).join('');
+  dots.innerHTML=NEW.show[L].map((_,i)=>`<i style="background:${i===R?c:'#598073'}"></i>`).join('');
   const hub=pts[peak],tg=pts[n-1];
-  box.querySelector('#rtInfo').innerHTML=`<b>Level ${L} · route ${R+1} of ${NEW.show[L].length} · ${n-1} clicks</b>${rt.map(r=>r[0]).join(' → ')}. It climbs to <i>${hub[2]}</i> (${fmt(hub[3])} pages link to it), ${tg[3]>=50?`and stays high: the target, <i>${tg[2]}</i>, has ${fmt(tg[3])} pages linking to it.`:`then comes down to <i>${tg[2]}</i> (${fmt(tg[3])}).`}<br><span class="note">${profTxt[L]}</span>`;
+  box.querySelector('#rtInfo').innerHTML=`<b>Level ${L} · Route ${R+1} of ${NEW.show[L].length} · ${n-1} clicks</b> ${rt.map(r=>r[0]).join(' → ')}`;
   if(anim&&!reduce){const p=box.querySelector('.rt-line'),len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .8s ease-out';p.style.strokeDashoffset=0;box.classList.remove('go');void box.offsetWidth;box.classList.add('go')}
  }
  draw(false);
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){draw(true);o.disconnect()}},{threshold:.35}).observe(box);
 })();
-
-/* ---------- first click chart ---------- */
-
-/* ---------- Part 3 ---------- */
-function stackBar(sel,rows,cols,W=700,labW=130){const rh=48;let s='';
- rows.forEach((r,i)=>{let x=labW;const y=10+i*(rh+10),tot=r.v.reduce((a,b)=>a+b,0);
-  s+=`<text x="${labW-8}" y="${y+rh/2+4}" text-anchor="end" font-size="13" >${r.l}</text>`;
-  r.v.forEach((v,j)=>{const w=(W-labW-10)*v/tot;s+=`<rect x="${x}" y="${y}" width="${w}" height="${rh}" fill="${cols[j]}" data-t="${r.l}<br>${r.n[j]}: ${v}%"><animate attributeName="width" from="0" to="${w}" dur=".7s"/></rect>`+(w>34?`<text x="${x+w/2}" y="${y+rh/2+4}" text-anchor="middle" font-size="13" fill="${['#efe445','#a8da6c','#c9dcef'].includes(cols[j])?'#222':'#fff'}" >${v}%</text>`:'');x+=w})});
- $(sel).innerHTML=svg(W,rows.length*(rh+10)+10,s);bindTips(sel)}
 // find-the-link game on the real Plant article
-(()=>{const PL=[{"h":"Plant","p":[[12,14,"Life",18,"Organism",7,"Tree",4,"Flower",8,"Fern",5,"Moss",7,15,26,19,"Fern",8,17,22,21,16,14,27,22,10,33,27,17,14,23,20,"Photosynthesis",17,16,10],[43,21,17,26,5]]},{"h":"Classification","p":[["Aristotle",25,15,22,9,11,"Carolus Linnaeus",22,24,19,"Animal",20,21,38,33,"Fungus",18,13,24,24,16,9,14,28,21,24,18,23,16,19,33,9],[24,21,12,20,32,23,16,4],[11,11,17,9],[18,8,41,20,28,24],[18,8,29,18,27,28,12,27,28,30,19],[38,18,20,14,26,6]]},{"h":"Embryophytes","p":[[17,30,37,23,20,14,20,9,29,24,8,"Moss",22,12],[6,17,"Eukaryote",15,32,17,14,"Photosynthesis",7,"Light",4,"Carbon dioxide",13,17,21,6,36,16,33,18,12,22,33,15,27,16,31,45],[36,31,13,21,38,38,20,41,16,38,21,16,5,25,29,23,16,19],[37,4,"Silurian",14,4,"Devonian",15,20,14,32,14,29,34,13,35,20,21,27,24,31,30],[32,26,26,24,33,39,17,4,"Permian",4,"Triassic",11,30,23,26,9,18,"Seed",25,26,32,38,14,12,15,11,11,25,11,31,11],[17,12,17,17,18,28,34,14,11,11,14,42,23,8,"Tree",10,35,13,12,20,20,13,10,22,"Jurassic",35,"Cretaceous",14,16,38,13,24,30,7,17,8,21]]},{"h":"Importance","p":[[12,20,28,32,29,24,17,43,33,9,29,14,4,"Agriculture",14,34,40,16,9]]},{"h":"Food","p":[[13,31,31,23,7,6,"Herbivore",25,19,10,"Corn",4,"Wheat",4,"Rice",15,10,4,"Potato",14,14,15,39,24,18,19,"Coffee",4,"Tea",4,"Wine",4,"Beer",4,"Alcohol",4,"Sugar",11,11,14,"Sugar beet",9,23,10,"Soybean",4,"Canola",4,"Safflower",4,"Sunflower",7,26,11,17,27,7]]},{"h":"Aesthetic uses","p":[[30,26,17,10,10,45,20,11,21,10,26,16,27,18,17,14,28,26,9,9,7,38,18,24,18,18,26,29,40,25,15,14,31,31,15,33,33,29,"Forest",31,27,24,19,18,27,13]]},{"h":"Scientific and cultural uses","p":[[17,26,26,26,29,15,20,19,9,"Gregor Mendel",7,30,22,18,17,18,12,24,11,18,25,12,34,7,24,7,28,22,18,12,23,14,19,25,28,17,14,17,18,10,22,7,"Gardening",6,29,19,27,21,25,18]]},{"h":"Growth","p":[[7,30,12,13,8,10,9,12,16,22,33,8,"Photosynthesis",16,9,"Sunlight",17,16,36,23,24,29,6,26,19,33,6,"Nitrogen",4,"Phosphorus",17,20,19,27,9,14,34,12,10,19,17,24,14,12,26,11],[18,14,10,21,21,28,13,37,15],[26,18,7],[22,34,15],[15,16,30,12],[37,33,12,10,19,17,16,13,"Temperate",10,29,12,10,21,17,21,7],[18,34,21,17,33,27,9,12,21,30,7,5],[30,28,15,29,23,12,48,10,24,19,16,21,13]]},{"h":"Ecological relationships","p":[[4,"Photosynthesis",12,11,9,22,30,9,15,36,18,25,8,8,6,19,28,19,13,15,27,34,21,7,22,8,12,8,24,27,19,19],[15,21,29,27,26,"Nitrogen fixation",23,24,"Nitrogen cycle",7,13,17,"Soil",34,27,13,22,18,25,7],[31,17,17,"Flower",20,14,22,23,15,"Fruit",11,12,30,16,14,"Ant",22,9,23,8,13,11,9,4,"Herbivore",23,18,15,"Fertilizer",4],[29,18,30,22,30,14,18,11,9,22,9,25,19,43,14,33,9,18,28,40,33,24,9,22,8],[13,29,20,38,27,24,18,30,23,12,39,21,15,15,12,38,18,13,18,13],[34,18,43,30,24,34,25,18,19,30,11,25,"Fern",4,"Moss",24,30,13,35,18],[5,28,6,17,"Sundew",11,29,17,31]]},{"h":"Internal Distribution","p":[[23,15,20,30,21,10,"Photosynthesis",6,20,6,"Photosynthesis",21,21,15,16,8]]}],TG='Sunlight';const box=$('#plantBox'),ck=$('#clicks');let n=0,done=false;
- let h='';PL.forEach((sec,si)=>{h+=`<h4${si?'':' class="first"'}>${sec.h}</h4>`;
+(()=>{const PL=[{"h":"Plant","p":[[12,14,"Life",18,"Organism",7,"Tree",4,"Flower",8,"Fern",5,"Moss",7,15,26,19,"Fern",8,17,22,21,16,14,27,22,10,33,27,17,14,23,20,"Photosynthesis",17,16,10],[43,21,17,26,5]]},{"h":"Classification","p":[["Aristotle",25,15,22,9,11,"Carolus Linnaeus",22,24,19,"Animal",20,21,38,33,"Fungus",18,13,24,24,16,9,14,28,21,24,18,23,16,19,33,9],[24,21,12,20,32,23,16,4],[11,11,17,9],[18,8,41,20,28,24],[18,8,29,18,27,28,12,27,28,30,19],[38,18,20,14,26,6]]},{"h":"Embryophytes","p":[[17,30,37,23,20,14,20,9,29,24,8,"Moss",22,12],[6,17,"Eukaryote",15,32,17,14,"Photosynthesis",7,"Light",4,"Carbon dioxide",13,17,21,6,36,16,33,18,12,22,33,15,27,16,31,45],[36,31,13,21,38,38,20,41,16,38,21,16,5,25,29,23,16,19],[37,4,"Silurian",14,4,"Devonian",15,20,14,32,14,29,34,13,35,20,21,27,24,31,30],[32,26,26,24,33,39,17,4,"Permian",4,"Triassic",11,30,23,26,9,18,"Seed",25,26,32,38,14,12,15,11,11,25,11,31,11],[17,12,17,17,18,28,34,14,11,11,14,42,23,8,"Tree",10,35,13,12,20,20,13,10,22,"Jurassic",35,"Cretaceous",14,16,38,13,24,30,7,17,8,21]]},{"h":"Algae and fungi","p":[[36,32,44,7,21,26,29,43,10,20,27,20,15,18,22,45],[31,20,10,24,6,30,11,10,24,33,16,16,24,30,38,10,13,8,10,27,38,"Mitochondrion",18],[32,32,40,32,15,18,18,21,25,19,20,23,18,23,18,28,9,22,37,13,6],[30,"Fungus",27,26,21,13,22,10,25,17,17,10,25,18,16,16,32,27,18,21,26,26,"Animal",16,14,21]]},{"h":"Importance","p":[[12,20,28,32,29,24,17,43,33,9,29,14,4,"Agriculture",14,34,40,16,9]]},{"h":"Food","p":[[13,31,31,23,7,6,"Herbivore",25,19,10,"Corn",4,"Wheat",4,"Rice",15,10,4,"Potato",14,14,15,39,24,18,19,"Coffee",4,"Tea",4,"Wine",4,"Beer",4,"Alcohol",4,"Sugar",11,11,14,"Sugar beet",9,23,10,"Soybean",4,"Canola",4,"Safflower",4,"Sunflower",7,26,11,17,27,7]]},{"h":"Nonfood products","p":[["Wood",11,39,41,8,15,"Cotton",9,24,23,34,29,19,"Biofuel",4,"Coal",4,"Petroleum",29,17,36,6,"Morphine",33,13,31,21,7,28,9,12,23,24,20,34,21,35,33,22,14,21,10,38,29,26,36,14,30,40,33,25,18,9,19,27,6,8,18]]},{"h":"Aesthetic uses","p":[[30,26,17,10,10,45,20,11,21,10,26,16,27,18,17,14,28,26,9,9,7,38,18,24,18,18,26,29,40,25,15,14,31,31,15,33,33,29,"Forest",31,27,24,19,18,27,13]]},{"h":"Scientific and cultural uses","p":[[17,26,26,26,29,15,20,19,9,"Gregor Mendel",7,30,22,18,17,18,12,24,11,18,25,12,34,7,24,7,28,22,18,12,23,14,19,25,28,17,14,17,18,10,22,7,"Gardening",6,29,19,27,21,25,18]]},{"h":"Negative effects","p":[["Weed",10,9,15,8,18,28,11,21,17,32,21,"Invasive species",23,27,22,26,29,20,11,15,15,24,17,29,22,31,11,"Tobacco",20,30,4,"Lung cancer",9,8]]},{"h":"Growth","p":[[7,30,12,13,8,10,9,12,16,22,33,8,"Photosynthesis",16,9,"Sunlight",17,16,36,23,24,29,6,26,19,33,6,"Nitrogen",4,"Phosphorus",17,20,19,27,9,14,34,12,10,19,17,24,14,12,26,11],[18,14,10,21,21,28,13,37,15],[26,18,7],[22,34,15],[15,16,30,12],[37,33,12,10,19,17,16,13,"Temperate",10,29,12,10,21,17,21,7],[18,34,21,17,33,27,9,12,21,30,7,5],[30,28,15,29,23,12,48,10,24,19,16,21,13]]},{"h":"Ecological relationships","p":[[4,"Photosynthesis",12,11,9,22,30,9,15,36,18,25,8,8,6,19,28,19,13,15,27,34,21,7,22,8,12,8,24,27,19,19],[15,21,29,27,26,"Nitrogen fixation",23,24,"Nitrogen cycle",7,13,17,"Soil",34,27,13,22,18,25,7],[31,17,17,"Flower",20,14,22,23,15,"Fruit",11,12,30,16,14,"Ant",22,9,23,8,13,11,9,4,"Herbivore",23,18,15,"Fertilizer",4],[29,18,30,22,30,14,18,11,9,22,9,25,19,43,14,33,9,18,28,40,33,24,9,22,8],[13,29,20,38,27,24,18,30,23,12,39,21,15,15,12,38,18,13,18,13],[34,18,43,30,24,34,25,18,19,30,11,25,"Fern",4,"Moss",24,30,13,35,18],[5,28,6,17,"Sundew",11,29,17,31]]},{"h":"Fossils","p":[[5,"Fossil",35,38,"Amber",15,31,11,35,33,36,27,20,22,27,20,13,27,34,15,10],[30,32,24,12,29,20,9,18,19,31,21,10,12,9],[17,18,19,25,22,23,13,18,9,8,"Coal",9,33,17,13,16,26,10,18,7,"Glasgow",4,"Scotland",5,23,15,17,17],[33,27,19,24,34,16,27,11,18,"Arecaceae",16],[14,9,16,10,28,7,15,11,12,34,32,28,17,7,21,31,25,38,14,17,15,6,11],[26,38,36,27,27,21,35]]},{"h":"Internal Distribution","p":[[23,15,20,30,21,10,"Photosynthesis",6,20,6,"Photosynthesis",21,21,15,16,8]]}],TG='Sunlight';const box=$('#plantBox'),ck=$('#clicks');let n=0,done=false;
+ let h='';PL.forEach((sec,si)=>{h+=`<h4${si?'':' class="first"'}>${sec.h}</h4>`;if(!si)h+='<div class="note">↖ most players click here</div>';
   sec.p.forEach(pa=>{h+='<p class="fl">'+pa.map(it=>typeof it==='number'?`<span class="bar" style="width:${Math.round(it*6.4)}px"></span>`:`<button class="lk" data-t="${it}">${it}</button>`).join('')+'</p>'})});
  box.innerHTML=h;
  box.onclick=e=>{const b=e.target.closest('.lk');if(!b||done||b.classList.contains('wrong'))return;n++;
-  if(b.dataset.t===TG){b.classList.add('right');done=true;ck.textContent='found! in '+n+' click'+(n>1?'s':'');ck.classList.add('found');confetti(b)}
+  if(b.dataset.t===TG){b.classList.add('right');done=true;ck.textContent='found! in '+n+' click'+(n>1?'s':'');ck.classList.add('found')}
   else{b.classList.add('wrong');ck.textContent='clicks: '+n}};
- $('#findRestart').onclick=()=>{n=0;done=false;box.querySelectorAll('.lk').forEach(b=>b.classList.remove('wrong','right'));ck.textContent='clicks: 0';ck.classList.remove('found');box.scrollTop=0}})();
+ $('#skimMode').onchange=e=>box.classList.toggle('skim',e.target.checked)})();
 
 /* ---------- Bonus: race the coach bot on real games (data: assets/data/race.json) ---------- */
 (()=>{const box=document.getElementById('race');if(!box)return;
@@ -166,12 +109,12 @@ function stackBar(sel,rows,cols,W=700,labW=130){const rh=48;let s='';
   cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`Your coach: the target is ${g.d} clicks away at best. ${R>=4?'A hard level: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
  const tag=i=>(HUB.has(i)?'hub · ':'')+(RG.cats[i]>=0?TOP[RG.cats[i]]:'');
  const dd=i=>D[i]<0?'∞':D[i];
- function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b style="color:#135029">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
+ function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b style="color:#75e3ae">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
   const n=p.length-1;return `<b class="sans">Coach bot: ${ok?n+' clicks':'did not make it in 20 clicks'}</b><br>${h.join(' → ')}`}
  function shortest(){const r=[G.s];let c=G.s;while(c!==G.t){c=A[c].find(x=>D[x]===D[c]-1);if(c===undefined)break;r.push(c)}return r.map(x=>NM[x]).join(' → ')}
  function draw(){const t=G.t,links=A[cur];
   const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Level ${r}</button>`).join('')}<button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button></div>
-  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#135029">${NM[t]}</b> · You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
+  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#75e3ae">${NM[t]}</b> · You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
   <div class="pathbar">${path.map(x=>x==='<'?'<span>↩</span>':`<span>${NM[x]}</span>`).join(' → ')}</div>`;
   let body;
   if(done||gaveUp){const you=path.length-1,bp=G.coach,bok=G.cok,bot=bp.length-1;let verdict;
@@ -198,183 +141,7 @@ function stackBar(sel,rows,cols,W=700,labW=130){const rh=48;let s='';
 
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;f.querySelectorAll('svg path[fill="none"]').forEach(x=>x.setAttribute('pathLength','1'));f.classList.add('play');setTimeout(()=>f.classList.remove('play'),1800);io.unobserve(f)}}),{threshold:.25});
 document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
-/* ===== Wikispeedia globe: tiles, intro animation, scroll scenes ===== */
-(()=>{
-const D=Math.PI/180, GL=['W','Ω','Я','世','ع','क','α','ñ','ß','ת','한','ก','Ж','ψ'];
-const tiles=[];{let n=0;for(let b=0;b<5;b++){const la0=-90+36*b,off=(b%2)*.5;for(let k=0;k<10;k++){if(b===3&&k===2){n++;continue}tiles.push({la0,la1:la0+36,lo0:(k+off)*36,lo1:(k+off+1)*36,g:(n%2===0)?GL[(n>>1)%GL.length]:'',r1:Math.random(),r2:Math.random(),r3:Math.random()});n++}}}
-tiles.forEach(t=>{const lm=(t.la0+t.la1)/2,dl=2.6/Math.max(.4,Math.cos(lm*D)),dp=2.2,pts=[],e=(a0,a1,o0,o1,n)=>{for(let i=0;i<n;i++){const f=i/n;pts.push([a0+(a1-a0)*f,o0+(o1-o0)*f])}};
- const A=t.la0+dp,B=t.la1-dp,L0=t.lo0+dl,L1=t.lo1-dl;
- for(let i=0;i<4;i++)pts.push([A,L0+(L1-L0)*i/4]);for(let i=0;i<3;i++)pts.push([A+(B-A)*i/3,L1]);for(let i=0;i<4;i++)pts.push([B,L1-(L1-L0)*i/4]);for(let i=0;i<3;i++)pts.push([B-(B-A)*i/3,L0]);
- t.v=pts.map(([la,lo])=>[Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D),Math.cos(la*D)*Math.cos(lo*D)]);
- const lc=lm,oc=(t.lo0+t.lo1)/2;t.c=[Math.cos(lc*D)*Math.sin(oc*D),Math.sin(lc*D),Math.cos(lc*D)*Math.cos(oc*D)];});
-const TILT=.38,ct=Math.cos(TILT),st=Math.sin(TILT),Lg=[-.4,.5,.75];
-function rot(v,th){const c=Math.cos(th),s=Math.sin(th);let x=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c,y=v[1];return[x,y*ct-z*st,y*st+z*ct]}
-function shade(z,n,back){const l=Math.max(0,n[0]*Lg[0]+n[1]*Lg[1]+n[2]*Lg[2]);let v=118+127*(.15+.85*l);if(back)v*=.62;v=Math.round(v);return`rgb(${v},${v+3},${v-1})`}
-function drawTile(ctx,t,pts,cx,cy,col,glyph,fs,gx,gy){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=col;ctx.fill();
- if(glyph){ctx.fillStyle='rgba(19,80,41,.85)';ctx.font=`600 ${fs}px "WikiSerif","Libertinus Serif",serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(glyph,gx,gy)}}
-/* render globe at rotation th, explode e in [0,1]; returns tile records */
-function globe(ctx,cx,cy,R,th,e,alpha,snapshot){
- const recs=[];
- tiles.forEach(t=>{const rc=rot(t.c,th);const s=1+e*(.3+.5*t.r1);const dx=rc[0]*R*(s-1)*1.0,dy=-rc[1]*R*(s-1)*1.0,dz=rc[2]+(s-1)*rc[2];
-  const back=rc[2]<-.28;if(back&&e<.02)return;
-  const pts=t.v.map(v=>{const r=rot(v,th);return[cx+r[0]*R+dx,cy-r[1]*R+dy]});
-  let mx=0,my=0;pts.forEach(p=>{mx+=p[0];my+=p[1]});mx/=pts.length;my/=pts.length;
-  const sp=e*e*(t.r2*2-1)*2.4,cs=Math.cos(sp),sn=Math.sin(sp);
-  const rel=pts.map(p=>{const x=p[0]-mx,y=p[1]-my;return[x*cs-y*sn,x*sn+y*cs]});
-  recs.push({t,z:dz,mx,my,rel,col:shade(rc[2],rc,back),back,sp,g:t.g,vis:Math.max(.0001,rc[2])});});
- recs.sort((a,b)=>a.z-b.z);
- if(!snapshot)recs.forEach(r=>{ctx.globalAlpha=alpha*(r.back?Math.min(1,e*3):1);const pts=r.rel.map(p=>[p[0]+r.mx,p[1]+r.my]);drawTile(ctx,r.t,pts,0,0,r.col,r.g&&!r.back?r.g:'',R*.17*(.4+.6*r.vis),r.mx,r.my);});
- ctx.globalAlpha=1;return recs}
-window.__globe={globe,tiles,rot};
-
-/* nav logo: static globe */
-(()=>{const c=document.createElement('canvas'),S=30;c.width=c.height=S*3;c.style.cssText=`width:${S}px;height:${S}px;display:block`;const x=c.getContext('2d');x.scale(3,3);
- const g=globe;
- // small version: no glyphs except W on a few
- const R=S/2-1.5;x.fillStyle='#135029';x.beginPath();x.arc(S/2,S/2,S/2,0,7);x.fill();
- globe(x,S/2,S/2,R,.75,0,1);document.getElementById('navLogo').appendChild(c);document.getElementById('navLogo').style.cssText='display:flex;margin-right:10px'})();
-
-/* ---------- layout vars ---------- */
-const nav=document.querySelector('nav');const setNav=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setNav();addEventListener('resize',setNav);
-
-/* ---------- title letters ---------- */
-const title=document.getElementById('title');
-function mk(txt,cls){const w=document.createElement('span');if(cls)w.className=cls;w.style.display='block';
- txt.split(' ').forEach((word,wi,arr)=>{const ww=document.createElement('span');ww.style.cssText='display:inline-block;white-space:nowrap';[...word].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch'+(i===0?' c':'');s.textContent=ch;ww.appendChild(s)});w.appendChild(ww);if(wi<arr.length-1)w.appendChild(document.createTextNode(' '))});return w}
-title.appendChild(mk('Wikispeedia'));title.appendChild(mk('World Cup','l2'));
-const chars=[...title.querySelectorAll('.ch')];
-
-/* ---------- intro animation ---------- */
-const cv=document.getElementById('gc'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(a,b,c)=>Math.max(b,Math.min(c,a));
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function finish(){chars.forEach(c=>c.classList.add('on'));cv.style.display='none';document.documentElement.style.overflow='';nav.classList.remove('hid');document.body.classList.remove('pre');}
-function intro(){
- const dpr=Math.min(2,devicePixelRatio||1),W=stage.clientWidth,H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- const cx=W/2,cy=H*.46,R=Math.min(W,H)*.40;
- const T_ROT=1300,T_EXP=750,T_END=T_ROT+T_EXP,T_FLY=1500;
- const thetaAt=t=>{const q=Math.min(t,T_END)/1000;return .4+1.0*q+1.9*q*q};
- const eAt=t=>t<T_ROT?0:Math.pow(cl((t-T_ROT)/T_EXP,0,1),2);
- let recs=null,t0=null,navShown=false;
- document.documentElement.style.overflow='hidden';
- const snap=t=>globe(ctx,cx,cy,R,thetaAt(t),eAt(t),1,true);
- function showNav(){if(navShown)return;navShown=true;nav.classList.remove('hid');document.body.classList.remove('pre');
-  const kf=[];for(let i=0;i<=40;i++){const q=i/40;kf.push({transform:`translateY(${(-110*Math.exp(-4.2*q)*Math.cos(q*Math.PI*3.2)).toFixed(2)}%)`})}
-  nav.animate(kf,{duration:1300,easing:'linear'})}
- window.__showNav=showNav;
- function frame(ts){if(t0===null)t0=ts;const t=ts-t0;ctx.clearRect(0,0,W,H);
-  if(t<T_END){
-   const e=eAt(t),fade=cl(t/500,0,1);
-   ctx.globalAlpha=.18*fade;const g=ctx.createRadialGradient(cx,cy,R*.6,cx,cy,R*1.5);g.addColorStop(0,'#e8c15a');g.addColorStop(1,'rgba(232,193,90,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
-   if(e<.35){ctx.globalAlpha=fade*(1-e/.35);ctx.fillStyle='#0f3d21';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.globalAlpha=1}
-   globe(ctx,cx,cy,R,thetaAt(t),e,fade);
-   requestAnimationFrame(frame);return}
-  if(!recs){recs=snap(T_END);const prev=new Map();snap(T_END-16).forEach(r=>prev.set(r.t,r));
-   recs.forEach(r=>{const q=prev.get(r.t)||r;r.vx=(r.mx-q.mx)/16;r.vy=(r.my-q.my)/16;
-    let dx=r.mx-cx,dy=r.my-cy;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
-    const dist=Math.max(W,H)*(.7+Math.random()*.6);r.ax=dx*2*dist/(T_FLY*T_FLY);r.ay=dy*2*dist/(T_FLY*T_FLY);
-    r.w0=2*(r.t.r2*2-1)*2.4*(2/T_EXP);r.life=T_FLY*(.85+Math.random()*.3);r.sT=1+Math.random()*.9});
-   chars.forEach((c,i)=>setTimeout(()=>c.classList.add('on'),500+i*45));}
-  const tf=t-T_END;let done=true;
-  recs.forEach(r=>{const q=tf/r.life;if(q<1)done=false;
-   const x=r.mx+r.vx*tf+.5*r.ax*tf*tf,y=r.my+r.vy*tf+.5*r.ay*tf*tf;const sc=1+(r.sT-1)*cl(q,0,1),a=q<.55?1:1-(q-.55)/.45,rt=r.w0*tf;
-   if(a<=0)return;ctx.globalAlpha=a;const cs=Math.cos(rt)*sc,sn=Math.sin(rt)*sc;
-   const pts=r.rel.map(p=>[x+p[0]*cs-p[1]*sn,y+p[0]*sn+p[1]*cs]);
-   drawTile(ctx,r.t,pts,0,0,r.col,r.g&&!r.back&&q<.3?r.g:'',R*.17*sc,x,y)});
-  ctx.globalAlpha=1;
-  if(tf>250)showNav();
-  
-  if(done){setTimeout(finish,300);return}
-  requestAnimationFrame(frame)}
- requestAnimationFrame(frame)}
-if(reduce||scrollY>40||location.hash&&location.hash!=='#top')finish();else{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(intro,250))}
-
-/* ---------- scroll scenes ---------- */
-const story=document.getElementById('story');
-const p0=document.getElementById('p0'),p1=document.getElementById('p1'),p2=document.getElementById('p2'),marker=document.getElementById('intro');
-const sm=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
-const G=[12,49,28],W=[255,255,255];
-/* Scroll timeline, in px: title page -> intro (U long), the intro slides up by what does not fit on screen (ov1),
-   then the same transition again from T2 -> "what awaits you" page (slides up by ov2 on small screens). */
-let U=1,T1=0,ov1=0,T2=0,ov2=0,T3=0;
-function layout(){const H=stage.clientHeight;U=2.6*(H+nav.offsetHeight)-H;
- ov1=Math.max(0,p1.offsetHeight-H);ov2=Math.max(0,p2.offsetHeight-H);
- T1=U*.66;T2=T1+ov1+U*.06;T3=T2+U*.66;
- story.style.height=Math.round(T3+ov2+U*.14+H)+'px';marker.style.top=Math.round(U*.62)+'px';update()}
-function update(){const r=story.getBoundingClientRect(),y=Math.max(0,-r.top),p=cl(y/U,0,1),q=cl((y-T2)/U,0,1);
- const bg=sm(cl((p-.22)/.2,0,1))*(1-sm(cl((q-.22)/.2,0,1)));stage.style.background=`rgb(${G.map((g,i)=>Math.round(lerp(g,W[i],bg))).join(',')})`;
- const o0=sm(cl((p-.08)/.2,0,1));p0.style.opacity=1-o0;p0.style.transform=`translateY(${-o0*50}px)`;
- const i1=sm(cl((p-.36)/.2,0,1)),o1=sm(cl((q-.08)/.2,0,1));p1.style.opacity=i1*(1-o1);p1.style.transform=`translateY(${(1-i1)*40-cl(y-T1,0,ov1)-o1*50}px)`;p1.style.pointerEvents=i1>.6&&o1<.4?'auto':'none';
- const i2=sm(cl((q-.36)/.2,0,1));p2.style.opacity=i2;p2.style.transform=`translateY(${(1-i2)*40-cl(y-T3,0,ov2)}px)`;p2.style.pointerEvents=i2>.6?'auto':'none';
- nav.classList.toggle('glow',i2>.5&&r.bottom>innerHeight*.45);
- // coaches slide in from the sides, together with the intro text
- const mv=Math.min(innerWidth*.6,620);
- document.querySelectorAll('#team .coach').forEach((el,i)=>{const e=sm(cl((p-.36)/.15-i*.05,0,1));const dir=i<3?-1:1;
-  el.style.opacity=e;el.style.transform=`translateX(${dir*(1-e)*mv}px)`});
- dispatchEvent(new Event('storyupdate'));
-}
-let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});addEventListener('resize',layout);layout();new ResizeObserver(layout).observe(p1);new ResizeObserver(layout).observe(p2);
-})();
-
-(()=>{const st=document.querySelector('.stats');if(!st)return;const ns=[...st.querySelectorAll('.n')];const fmt=n=>Math.round(n).toLocaleString('en-US');
- const set=(el,v)=>el.textContent=el.dataset.p+fmt(v);ns.forEach(n=>set(n,+n.dataset.v));
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){st.classList.add('in');return}
- // the numbers sit in the intro panel, which is on the page but invisible at first: count only once it has appeared and they are on screen
- const p1=document.getElementById('p1');let ran=false;
- const run=()=>{if(ran)return;const r=st.getBoundingClientRect();if(+p1.style.opacity>.6&&r.top+r.height/2<innerHeight&&r.bottom>0){ran=true;removeEventListener('storyupdate',run);st.classList.add('in');const t0=performance.now();
-  (function f(t){const q=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-q,3);ns.forEach((n,i)=>set(n,+n.dataset.v*e));if(q<1)requestAnimationFrame(f)})(t0)}};
- ns.forEach(n=>set(n,0));addEventListener('storyupdate',run);run()})();
-
-(()=>{const P=[.766,.631,.558,.370,.226],PCI=[[74.6,78.7],[60.8,65.3],[52.8,58.7],[34.6,39.5],[20.4,24.8]],TCI={all:[2.0,2.6],ends:[15.6,19.1]},NM=['Warm-up','Easy','Medium','Hard','Expert'];let mode='all',busy=false;const tr=document.getElementById('sim2-track'),out=document.getElementById('sim2-out');
- tr.innerHTML=P.map((p,i)=>`<div class="round" data-k="${i}"><b>Level ${i+1}</b><span>${NM[i]} · ${Math.round(p*100)}% win (${Math.round(PCI[i][0])}–${Math.round(PCI[i][1])}%)</span><div class="res"></div></div>`).join('')+'<div class="round final"><b>Selected</b><span>pass all 5 levels</span><div class="res"></div></div>';
- const cells=[...tr.children],act=()=>mode==='all'?[0,1,2,3,4]:[0,4];
- function reset(){cells.forEach((c,i)=>{c.className='round'+(i<5&&!act().includes(i)?' dim':'');c.querySelector('.res').textContent=''})}
- function readout(){const pr=act().reduce((a,k)=>a*P[k],1);out.innerHTML=`Chance of passing every level: <b>${(pr*100).toFixed(1)}%</b> (95% CI ${TCI[mode][0].toFixed(1)}–${TCI[mode][1].toFixed(1)}%), about 1 player in ${Math.round(1/pr)}.`}
- reset();readout();
- document.querySelectorAll('#sim2 [data-mode]').forEach(b=>b.onclick=()=>{if(busy)return;mode=b.dataset.mode;document.querySelectorAll('#sim2 [data-mode]').forEach(x=>x.classList.toggle('on',x===b));reset();readout()});
- document.getElementById('sim2-play').onclick=async()=>{if(busy)return;busy=true;reset();let alive=true;
-  for(const k of act()){await new Promise(r=>setTimeout(r,650));const w=Math.random()<P[k];cells[k].classList.add(w?'won':'lost');cells[k].querySelector('.res').textContent=w?'win':'lose';if(!w){alive=false;break}}
-  if(alive){await new Promise(r=>setTimeout(r,500));cells[5].classList.add('won');cells[5].querySelector('.res').textContent='Selected!';out.innerHTML='<b>You are selected for the Swiss team!</b>'}else out.innerHTML='Eliminated. Only '+(P.length&&(act().reduce((a,k)=>a*P[k],1)*100).toFixed(1))+'% of candidates pass every level.';
-  busy=false};
- document.getElementById('sim2-many').onclick=()=>{if(busy)return;reset();let n=1000;const N=1000;act().forEach(k=>{let w=0;for(let i=0;i<n;i++)if(Math.random()<P[k])w++;n=w;cells[k].classList.add('won');cells[k].querySelector('.res').textContent=n+' left'});
-  cells[5].classList.add(n?'won':'lost');cells[5].querySelector('.res').textContent=n+' of '+N;out.innerHTML=`Out of 1,000 candidates, <b>${n}</b> qualified.`}})();
-
 /* C2: a calm start you can see (win rate by number of early moves to a less related title, averaged over levels) */
-
-/* ===== texture: the gold title catches the light under the pointer ===== */
-(()=>{const l2=document.querySelector('.p0 h1.wiki .l2'),stage=document.getElementById('stage');
- if(!l2||!stage||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- stage.addEventListener('pointermove',e=>{l2.classList.add('foil');l2.querySelectorAll('.ch').forEach(c=>{const r=c.getBoundingClientRect();c.style.setProperty('--fx',(e.clientX-r.left)+'px');c.style.setProperty('--fy',(e.clientY-r.top)+'px')})},{passive:true});
- stage.addEventListener('pointerleave',()=>l2.classList.remove('foil'))})();
-
-/* ===== gold threads: 2,500 real winning routes (data: assets/data/threads.json) ===== */
-(()=>{const box=document.getElementById('threads');if(!box)return;
- const cv=document.getElementById('threadsCv'),ctx=cv.getContext('2d'),S=cv.width,C=S/2,R=S*0.36,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- fetch(box.dataset.src).then(r=>r.json()).then(T=>{
-  const xy=T.xy.map(([x,y])=>{const r=Math.hypot(x,y),a=Math.atan2(y,x),r2=0.16+0.84*Math.pow(r,0.8);return[C+Math.cos(a)*r2*R,C+Math.sin(a)*r2*R]});
-  const cap=document.getElementById('threadsCap');if(cap)cap.textContent=`${T.n_games.toLocaleString('en-US')} real winning games, drawn at random from the dataset. Labels: the hubs with the highest PageRank.`;
-  function thread(p){if(p.length<2)return;ctx.beginPath();ctx.moveTo(...xy[p[0]]);
-   for(let i=1;i<p.length;i++){const [x0,y0]=xy[p[i-1]],[x1,y1]=xy[p[i]],mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0;ctx.quadraticCurveTo(mx-dy*.18,my+dx*.18,x1,y1)}ctx.stroke()}
-  function labels(){const small=cv.clientWidth<600,fs=small?Math.round(15*S/Math.max(1,cv.clientWidth)):38;
-   ctx.globalCompositeOperation='source-over';ctx.font='500 '+fs+'px Hanken, Arial, sans-serif';const used=[];
-   T.hubs.slice(0,small?4:6).forEach(([i,n,c])=>{const [x,y]=xy[i];let a={'United Kingdom':0.35,'Germany':0.82}[n]??Math.atan2(y-C,x-C); /* these two labels go on the right: on the left their lines cross Europe's cluster */
-    while(used.some(u=>Math.abs(((a-u+Math.PI*3)%(Math.PI*2))-Math.PI)<0.42))a+=0.45;used.push(a);
-    const lx=C+Math.cos(a)*R*1.02,ly=C+Math.sin(a)*R*1.02;
-    /* leader line ending in a dot on the hub: dark outline first so it stays readable over the bright threads (u = 1 CSS pixel) */
-    const u=S/Math.max(1,cv.clientWidth);ctx.lineCap='round';
-    [['rgba(12,49,28,.75)',4,4],['#fff',1.75,3]].forEach(([col,w,r])=>{ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=w*u;
-     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*u,0,7);ctx.fill()});
-    const txt=n,w=ctx.measureText(txt).width;let tx=Math.cos(a)>=0?lx+10:lx-10-w;tx=Math.max(12,Math.min(S-12-w,tx));
-    ctx.textAlign='left';ctx.fillStyle='rgba(255,246,214,.95)';ctx.fillText(txt,tx,ly+(Math.sin(a)>0?fs*0.8:-8))})}
-  let raf;function draw(){cancelAnimationFrame(raf);ctx.clearRect(0,0,S,S);ctx.lineWidth=1.3;ctx.strokeStyle='rgba(240,200,110,0.035)';ctx.globalCompositeOperation='lighter';
-   const P=T.paths.slice().sort(()=>Math.random()-.5);
-   if(reduce){P.forEach(thread);labels();return}
-   let k=0;const per=Math.ceil(P.length/150);
-   const step=()=>{for(let j=0;j<per&&k<P.length;j++,k++)thread(P[k]);if(k<P.length)raf=requestAnimationFrame(step);else labels()};step()}
-  const go=()=>(document.fonts&&document.fonts.load?document.fonts.load('500 38px Hanken'):Promise.resolve()).then(draw,draw);
-  let done=false;const start=()=>document.body.classList.contains('pre')?setTimeout(start,200):go();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;start()}}),{threshold:.25}).observe(cv);
-  const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();
-
 
 /* ===== Step 1: what a hub looks like (share of hubs for each kind of title, results_restructured.ipynb, part 4.2) ===== */
 (()=>{const box=$('#chHub');if(!box)return;
@@ -383,7 +150,7 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
   ['Century','19th century',17,22,'#68aab3'],['World religion','Islam, Christianity',6,10,'#79aeca'],['Empire, ancient civilization','Roman Empire',9,15,'#5e96c0'],['Field of study','Physics, Economics',16,37,'#437eb6'],
   ['Capital city','Madrid, Oslo',13,101],['Person','Marie Curie',16,676],['Animal, plant','Lion, Lemon',12,514],['Lake, river, mountain, island','Mount Everest',0,70],['Anything else','Water, Apollo 11',278,3038]];
  const W=930,x1=300,x2=770,nw=14,top=6,rh=37,gap=9,hg=56,ink='#1b1a1f',mu='#5f5d66',H=R.length*(rh+gap)-gap,f=n=>n.toLocaleString('en-US');
- const D=R.map(([name,ex,h,n,col],i)=>({name,ex,h,n,i,col:col||'#55525c',strong:!!col,g:h/n*rh,y:top+i*(rh+gap)}));   /* every kind has the same height rh; g = its share of hubs */
+ const D=R.map(([name,ex,h,n,col],i)=>({name,ex,h,n,i,col:col||'#ffcd79',strong:!!col,g:h/n*rh,y:top+i*(rh+gap)}));   /* every kind has the same height rh; g = its share of hubs */
  const G=D.reduce((s,d)=>s+d.g,0),N=R.length*rh-G,y0=top+(H-G-N-hg)/2,y1=y0+G+hg,m=(x1+nw+x2)/2,tx=x2+nw+12;
  const band=(a,b,h,col,op,d)=>h>0?`<path class="k${d.i}" d="M${x1+nw} ${a.toFixed(1)}C${m} ${a.toFixed(1)} ${m} ${b.toFixed(1)} ${x2} ${b.toFixed(1)}V${(b+h).toFixed(1)}C${m} ${(b+h).toFixed(1)} ${m} ${(a+h).toFixed(1)} ${x1+nw} ${(a+h).toFixed(1)}Z" fill="${col}" opacity="${op}" data-t="${d.t}"/>`:'';
  let q0=y0,q1=y1,grey='',hubs='',lab='';
@@ -404,9 +171,9 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
   return `<div class="fd-card"><div class="fd-top"><span class="fd-name">${p.page}</span>${p.opened<30?'<span class="fd-tag" title="fewer than 30 games opened this page: read it as a hint">few games</span>':''}</div>
    <div class="fd-bar" aria-hidden="true"><i style="width:${p.lists}%"></i></div>
    <p class="fd-lists">links to <b>${p.lists}%</b> of the targets in this group</p>
-   <div class="fd-gain"><b>${p.gap>0?'+':''}${Math.round(p.gap)}</b><span>points won<br>vs expected</span></div><p class="fd-ci">95% CI ${Math.round(p.lo)} to ${Math.round(p.hi)} · n = ${p.opened}/${c.games.toLocaleString("en-US")}</p>${how}</div>`};
+   <div class="fd-gain"><b>${p.gap>0?'+':''}${Math.round(p.gap)}</b><span>percentage points<br>vs predicted</span></div><p class="fd-ci">95% CI ${Math.round(p.lo)} to ${Math.round(p.hi)} · n = ${p.opened}/${c.games.toLocaleString("en-US")}</p>${how}</div>`};
  function draw(i){const c=K[+i];
-  $('#fdCard').innerHTML=`<p class="fd-head">${c.pages.length>1?`<b>${c.pages.length} pages</b> work`:'<b>One page</b> works'} for ${c.k}</p><div class="fd-grid">${c.pages.map(p=>one(c,p)).join('')}</div>`}
+  $('#fdCard').innerHTML=`<p class="fd-head">${c.pages.length>1?`<b>${c.pages.length} pages</b> suggested`:'<b>One page</b> suggested'} for ${c.k}</p><div class="fd-grid">${c.pages.map(p=>one(c,p)).join('')}</div>`}
  draw(0);chips('#finder',draw);
  barChart('#chListed',{labels:['Level 1','Level 2','Level 3','Level 4','Level 5'],series:[NEW.listed],colors:[C.blue],h:200})})();
 
@@ -419,9 +186,9 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
  const pos={};names.forEach(n=>{const [x,y]=TM[n].xy,d=Math.hypot(x,y);pos[n]=[cx+x,cy+y,d?Math.atan2(y,x):Math.PI/2,d]});
  const prRank=n=>1+names.filter(m=>TM[m].pr>TM[n].pr).length;
  const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i+1,2),16)*(1-t)+parseInt(b.substr(i+1,2),16)*t).toString(16).padStart(2,'0')).join('');
- const G0=Math.min(...names.map(n=>TM[n].gap[0])),G1=Math.max(...names.map(n=>TM[n].gap[0])),LO='#eaf2ec',HI='#135029';
- const PAL={"Geography": "#135029", "Countries": "#c8553d", "History": "#8c5a2b", "Science": "#2a62a8", "People": "#b5838d", "Citizenship": "#6d597a", "Everyday life": "#e3b23c", "Language and literature": "#9a3c5a", "Religion": "#5e7c8a", "Business Studies": "#3f8f5f", "Design and Technology": "#d08c2f", "Music": "#7a4e7e", "Art": "#b8442f", "IT": "#3c8dbc", "Mathematics": "#7a8f2a"};
- const col=n=>{if(!colour)return PAL[n];return mix(LO,HI,(TM[n].gap[0]-G0)/(G1-G0))};
+ const G0=Math.min(...names.map(n=>TM[n].gap[0])),G1=Math.max(...names.map(n=>TM[n].gap[0])),LO='#935223',HI='#fff3af';
+ const PAL={"Geography": "#75e3ae", "Countries": "#c8553d", "History": "#8c5a2b", "Science": "#7bc8f5", "People": "#b5838d", "Citizenship": "#6d597a", "Everyday life": "#ffdc83", "Language and literature": "#9a3c5a", "Religion": "#5e7c8a", "Business Studies": "#3f8f5f", "Design and Technology": "#d08c2f", "Music": "#7a4e7e", "Art": "#b8442f", "IT": "#3c8dbc", "Mathematics": "#7a8f2a"};
+ const col=n=>{if(!colour)return PAL[n];const v=TM[n].gap[0];return mix(LO,HI,(v-G0)/(G1-G0))};
  const ecol=n=>colour?C.blue:PAL[n];
  const fmt=v=>(v>0?'+':'')+v.toFixed(1);
  const arrows=()=>{const E=[];names.forEach(n=>{if(mode==='out')TM[n].oall.forEach(([b,w])=>E.push([n,b,w]));else TM[n].iall.forEach(([a,w])=>E.push([a,n,w]))});return E};
@@ -446,7 +213,7 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
   E.filter(([a,b])=>(mode==='out'?a:b)!==cur).sort((p,q)=>p[2]-q[2]).forEach(([a,b,w])=>s+=back(a,b,w,none));
   mine.sort((p,q)=>p[2]-q[2]).forEach(e=>s+=front(...e));
   names.forEach(n=>{const [x,y,a,dc]=pos[n],r=rad(n),on=n===cur,dim=!near.has(n),mid=!dc,lx=mid?x:x+(r+10)*Math.cos(a),ly=mid?y-5:y+(r+10)*Math.sin(a),anc=mid?'middle':Math.cos(a)>.25?'start':Math.cos(a)<-.25?'end':'middle';
-   s+=`<g class="tm-node" data-n="${n}" style="cursor:pointer;opacity:${dim?.35:1}">`+
+   s+=`<g class="tm-node" data-n="${n}" style="cursor:pointer;opacity:${dim?.63:1}">`+
     `<circle cx="${x}" cy="${y}" r="${r}" fill="${col(n)}" fill-opacity="${colour?1:.88}" stroke="${on?'#1b1a1f':'#fff'}" stroke-width="${on?3.5:1.5}"/>`+
     `<text x="${lx}" y="${ly+(Math.sin(a)>.5?12:Math.sin(a)<-.5?-4:5)}" text-anchor="${anc}" font-size="14" font-weight="${on?700:400}" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none">${short[n]||n}</text></g>`});
   s=s.replace(/<g class="tm-pct".*?<\/g>/g,m=>{pct.push(m);return ''})+pct.join('');
@@ -468,10 +235,470 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
    <p style="margin:14px 0 4px">Links that stay inside the topic: <b>${d.inward}%</b></p>
    <p>Pages on shortest routes: <b>${d.stops}%</b> are in this topic, for ${d.art}% of all articles</p>
    `+
-   (colour?`<p style="margin:14px 0 0">When the target is in this topic, players win</p><div class="tm-big" style="color:${g[0]>=0?'#135029':'#5f5d66'}">${fmt(g[0])} points</div><p style="margin:0">${g[0]>=0?'more':'less'} often than the level of the game predicts <span class="note">(95% CI ${fmt(g[1])} to ${fmt(g[2])})</span></p>
+   (colour?`<p style="margin:14px 0 0">When the target is in this topic, players win</p><div class="tm-big" style="color:${g[0]>=0?'#75e3ae':'#5f5d66'}">${fmt(g[0])} points</div><p style="margin:0">${g[0]>=0?'more':'less'} often than the level of the game predicts <span class="note">(95% CI ${fmt(g[1])} to ${fmt(g[2])})</span></p>
    <div style="margin-top:18px;font-size:13px;color:#5f5d66"><div style="height:10px;background:linear-gradient(90deg,${LO},${HI})"></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span>${fmt(G0)}<br>won less often</span><span style="text-align:right">${fmt(G1)}<br>won more often</span></div></div>`:'')+
    `<div style="margin-top:14px;font-size:13px;color:#5f5d66">${[5,15,30].map(w=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="display:inline-block;width:26px;height:${(.6+w*.32).toFixed(1)}px;background:#9a97a0"></i>${w}%</span>`).join('')}<br>Bright arrows: the selected topic’s flows of at least 5%, with their share, coloured by the topic at the other end. Faint lines: the other topics’ flows of at least 5% (hairlines under 10%). Width: share of ${mode==='out'?'the sending topic’s links':'the receiving topic’s incoming links'}.</div>`}
  box.querySelector('#tmColour').onchange=e=>{colour=e.target.checked;draw()};
  // a click anywhere in the figure except on a topic, the panel or the controls: no topic selected
  box.addEventListener('click',e=>{if(e.target.closest('.tm-node,#tmPanel,.fbar,.cap'))return;if(sel||hov){clearTimeout(leaveT);sel=null;hov=null;draw()}});
  draw();chips('#tmap',m=>{mode=m;draw()})})();
+
+;(()=>{
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x))
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const mobile=()=>innerWidth<820
+const frames=all('.frames>*'), scenes=all('.shift article'),miss=all('.miss article')
+function stage(els,axis){
+ const y=innerHeight*axis
+ let prev
+ for(let i=0;i<els.length;i++){
+  const b=els[i].getBoundingClientRect(),center=b.top+b.height/2
+  if(center>y)return i?i-1+clamp((y-prev)/(center-prev)):0
+  prev=center
+ }
+ return els.length-1
+}
+const sky=$('#sky'),seals=$('#seals'),marks=all('#sky .anchor')
+let last=-1
+function intro(){
+ let t=stage(frames,mobile()?.7:.54)
+ if(reduce)t=Math.round(t)
+ if(last===t)return
+ last=t
+ const zoom=smooth((t-.1)/.72),out=smooth((t-1.15)/.69)
+ sky.style.opacity=1-out
+ if(!reduce)sky.style.transform='scale('+(1+zoom*.08+out*.3)+')'
+ marks.forEach((g,i)=>g.style.opacity=smooth((zoom-i*.12)*2))
+ seals.style.opacity=out
+ seals.querySelectorAll('span').forEach((g,i)=>g.style.transform='translateY('+((1-smooth((t-1.1-i*.08)/.5))*90)+'px)')
+}
+const meter=$('nav i'),links=all('nav a:not(.brand)'),sections=links.map(a=>$(a.hash))
+let req=0
+function update(){
+ req=0
+ intro();
+ meter.style.width=100*clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'
+ const current=sections.filter(e=>e.getBoundingClientRect().top<innerHeight*.42).length-1
+ links.forEach((e,i)=>e.classList.toggle('here',i===current))
+}
+function queue(){if(!req)req=requestAnimationFrame(update)}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
+if(document.fonts)document.fonts.ready.then(()=>{queue()})
+update()
+})()
+
+;(()=>{
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+const paper='#fbf6df',gold='#ffdc83',mint='#75e3ae',sea='#7bc8f5',base='#072f26'
+const ns='http://www.w3.org/2000/svg'
+const visible=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('arrived');visible.unobserve(e.target)}},{threshold:.12})
+function dotBar(el,index,ink,step){
+ if(!el||el.dataset.night)return
+ el.dataset.night=1
+ const svg=el.closest('svg'),id='dust'+index
+ const pattern=document.createElementNS(ns,'pattern')
+ pattern.setAttribute('patternUnits','userSpaceOnUse');pattern.id=id
+ pattern.setAttribute('width',step);pattern.setAttribute('height',step)
+ pattern.innerHTML='<rect width="'+step+'" height="'+step+'" fill="'+ink+'" opacity=".19"/><circle cx="'+step/2+'" cy="'+step/2+'" r="'+step*.36+'" fill="'+ink+'"/>'
+ svg.prepend(pattern)
+ el.setAttribute('fill','url(#'+id+')')
+ el.classList.add('dotbar')
+ el.style.setProperty('--wait',(index%10)*48+'ms')
+ visible.observe(svg)
+}
+let k=0
+all('.dc-compare svg').forEach((g,i)=>g.querySelectorAll('g rect').forEach(el=>dotBar(el,k++,i?mint:gold,4.7)))
+const ratings=['#8ed4b7','#a9dfbb','#cfddb2','#ffde92','#ffba6f']
+all('#chRate rect[data-t]').forEach((el,i)=>dotBar(el,k++,ratings[i],7))
+all('#chOdds g[data-t] rect').forEach(el=>dotBar(el,k++,el.getAttribute('fill'),4.4))
+all('#chNext,#chListed,#chSections').forEach(box=>box.querySelectorAll('rect[data-t]').forEach(el=>{
+ for(const a of [...el.querySelectorAll('animate')]){el.setAttribute(a.getAttribute('attributeName'),a.getAttribute('to'));a.remove()}
+ dotBar(el,k++,el.getAttribute('fill'),5)
+}))
+all('.lv-heat rect').forEach((el,i)=>{
+ const text=el.nextElementSibling,v=parseFloat(text.textContent)
+ el.setAttribute('fill',isFinite(v)?'hsl(156 44% '+(12+v*.8)+'%)':'#183e34')
+ text.style.fill=v>=43?base:paper
+ el.style.setProperty('--wait',i*29+'ms')
+})
+all('.lv-heat svg,#chHub svg,#dc-flow,#dc-land svg,#chGiveUp svg').forEach(el=>visible.observe(el))
+if(reduce)all('svg animate').forEach(a=>{a.parentNode.setAttribute(a.getAttribute('attributeName'),a.getAttribute('to'));a.remove()})
+})()
+
+;(()=>{
+const [matrix,rates]=[[[2, 1, 0, 16], [2, 1, 1, 10], [2, 2, 0, 38], [2, 2, 1, 54], [2, 3, 0, 130], [2, 3, 1, 131], [2, 4, 0, 96], [2, 4, 1, 129], [2, 5, 0, 162], [2, 5, 1, 221], [2, 6, 0, 298], [2, 6, 1, 520], [2, 7, 0, 287], [2, 7, 1, 498], [2, 8, 0, 258], [2, 8, 1, 781], [2, 9, 0, 294], [2, 9, 1, 1045], [2, 10, 0, 501], [2, 10, 1, 2080], [3, 1, 0, 629], [3, 1, 1, 201], [3, 2, 0, 1179], [3, 2, 1, 670], [3, 3, 0, 1467], [3, 3, 1, 1126], [3, 4, 0, 1634], [3, 4, 1, 1849], [3, 5, 0, 1764], [3, 5, 1, 1659], [3, 6, 0, 1251], [3, 6, 1, 1727], [3, 7, 0, 1661], [3, 7, 1, 2531], [3, 8, 0, 690], [3, 8, 1, 1465], [3, 9, 0, 1027], [3, 9, 1, 2209], [3, 10, 0, 292], [3, 10, 1, 906], [4, 1, 0, 1852], [4, 1, 1, 521], [4, 2, 0, 1531], [4, 2, 1, 647], [4, 3, 0, 798], [4, 3, 1, 530], [4, 4, 0, 265], [4, 4, 1, 258], [4, 5, 0, 193], [4, 5, 1, 231], [4, 6, 0, 168], [4, 6, 1, 264], [4, 7, 0, 88], [4, 7, 1, 123], [4, 8, 0, 20], [4, 8, 1, 41], [4, 9, 0, 20], [4, 9, 1, 55], [4, 10, 0, 8], [4, 10, 1, 11], [5, 1, 0, 854], [5, 1, 1, 149], [5, 2, 0, 99], [5, 2, 1, 23], [5, 3, 0, 19], [5, 3, 1, 7], [5, 4, 0, 1], [5, 4, 1, 1], [5, 5, 0, 1], [5, 5, 1, 2], [5, 6, 1, 1]], [[7549.0, 5469.0, 0.7244668167969267, 0.7125851973393639, 0.7366836899027472], [25937.0, 14343.0, 0.5529937926514246, 0.534433187149478, 0.5696463458601493], [7624.0, 2681.0, 0.3516526757607555, 0.3375669180608189, 0.366260500925], [1157.0, 183.0, 0.1581676750216076, 0.1362478216397823, 0.1801029159519725], [4232.0, 881.0, 0.2081758034026465, 0.194591760843581, 0.2214970542712285], [4241.0, 1394.0, 0.3286960622494694, 0.296827582620612, 0.3721951655241228], [4208.0, 1794.0, 0.4263307984790874, 0.4103169513608233, 0.4431344340121009], [4233.0, 2237.0, 0.5284668084101111, 0.4902550839360066, 0.5477288980952875], [4233.0, 2113.0, 0.4991731632412001, 0.4680258275313175, 0.5501219737887271], [4229.0, 2512.0, 0.5939938519744621, 0.5771683548734817, 0.6112387574124475], [5188.0, 3152.0, 0.607555898226677, 0.5865969810102697, 0.6448537467238916], [3255.0, 2287.0, 0.7026113671274962, 0.686372094334038, 0.7183339821252508], [4650.0, 3309.0, 0.7116129032258065, 0.6723926160095987, 0.7737631127663498], [3798.0, 2997.0, 0.7890995260663507, 0.7738485259983419, 0.8042888346971033]]]
+const mint='#ffdc83',iris='#75b4a9',white='#effaf5',dim='#bad1c6',peach='#e99963',grid='#38605e',bg='#072f26'
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),lerp=(a,b,t)=>a+(b-a)*t
+const fmt=v=>(100*v).toFixed(1)+'%'
+const text=(x,y,s,c=white,size=20,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}" font-size="${size}">${s}</text>`
+const line=(x,y,X,Y,c=grid,w=1,dash='')=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash||'none'}"/>`
+const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${bg}" stroke-width="2"/>`
+const whisk=(x,a,b,c)=>line(x,a,x,b,c,2.5)+line(x-6,a,x+6,a,c,2.5)+line(x-6,b,x+6,b,c,2.5)
+const chart=id=>document.getElementById(id)
+function setup(id,label){
+ const v=chart(id).querySelector('.visual')
+ v.innerHTML='<svg viewBox="0 0 780 520" role="img" aria-label="'+label+'"></svg>'
+ return v.firstChild
+}
+const overlay=setup('regroup','Win rate by shortest path and target PageRank, with 95% confidence intervals')
+const cv=document.createElement('canvas');cv.width=1560;cv.height=1040;cv.setAttribute('aria-hidden','true')
+overlay.before(cv)
+const ctx=cv.getContext('2d'),phase=chart('regroup').querySelector('.phase')
+const dots=[[],[]],counts=rates.map(()=>[0,0])
+let total=0,seed=672
+const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+const center=(i,n)=>60+(i+.5)*710/n
+function place(i,n,w){
+ const idx=n===4?i:i+4,[num,win,p]=rates[idx],count=w?win:num-win
+ const k=counts[idx][w]++,columns=Math.max(1,Math.round(Math.sqrt(num*(710/n*.78)/376)))
+ const x=center(i,n)+((k%columns+.5)/columns-.5)*(710/n*.78)
+ const row=Math.floor(k/columns),height=(w?p:1-p)*376
+ return [x,(w?437:61)+(w?-1:1)*height*(row+.5)/Math.ceil(count/columns)]
+}
+for(const [dist,pr,w,num] of matrix)for(let i=0;i<num;i++){
+ const r=Math.sqrt(rand()),ang=total++*2.39996323
+ dots[w].push([390+325*r*Math.cos(ang),260+218*r*Math.sin(ang),...place(dist-2,4,w),...place(pr-1,10,w),rand()*.24,1.53*Math.sqrt(138*376/rates[dist-2][0]),1.53*Math.sqrt(55*376/rates[pr+3][0])])
+}
+function regroup(t){
+ const step=t>1?1:0,move=ease((t-step-.1)/.8),n=step?10:4
+ const progress=step+move,mode=progress<.55?0:progress<1.5?1:2
+ phase.style.color=["#fff7dc","#8cdad3","#ffdc83"][mode];phase.textContent=['42,267 attempts','Win rate by shortest path','Win rate by target PageRank'][mode]
+ if(ctx){
+ ctx.clearRect(0,0,1560,1040)
+ for(let w=0;w<2;w++){
+ ctx.fillStyle=w?mint:iris
+ for(const d of dots[w]){
+ const k=ease((move-d[6])/.76),a=step*2
+ const x=lerp(d[a],d[a+2],k),y=lerp(d[a+1],d[a+3],k)-Math.sin(Math.PI*k)*d[6]*130
+ const r=lerp(step?d[7]:2.9,step?d[8]:d[7],k);ctx.fillRect(x*2-r/2,y*2-r/2,r,r)
+ }}
+ }
+ const strength=1-Math.abs(progress-Math.round(progress))*2
+ let s=''
+ if(mode){
+ const N=mode===1?4:10
+ for(let f=0;f<=1;f+=.25){const y=437-376*f;s+=text(50,y+6,100*f+'%',dim,17,'end')+line(56,y,773,y,'#ffffff44')}
+ for(let i=0;i<N;i++){
+ const [size,win,p,lo,hi]=rates[i+(N===4?0:4)],x=center(i,N),y=437-p*376
+ s+='<g><title>'+win.toLocaleString('en-US')+' of '+size.toLocaleString('en-US')+' won · 95% CI '+fmt(lo)+'–'+fmt(hi)+'</title>'
+ s+=line(x-710/N*.395,y,x+710/N*.395,y,bg,3)+whisk(x,437-lo*376,437-hi*376,white)
+ s+=text(x,36,fmt(p),mint,N===10?20:27)+text(x,468,N===4?['2','3','4','5+'][i]:i+1,white,22)+'</g>'
+ }
+ s+=text(410,509,N===4?'Minimum number of clicks':'PageRank decile · lowest to highest',N===4?'#8cdad3':'#ffdc83',20)
+ }else s='<rect x="280" y="202" width="220" height="115" rx="58" fill="'+bg+'"/>'+text(390,259,'53.6%',mint,50)+text(390,289,'won',white,22)
+ overlay.style.opacity=clamp((strength-.24)/.76);overlay.innerHTML=s
+}
+const odds=setup('signals','Odds ratios and 95% intervals at distances 6+, 5, 4, 3 and 2')
+const series=[
+  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.48,1.36,1.61],[1.16,.93,1.43],1],[[1.71,1.66,1.77],[1.46,1.35,1.58],1],[[1.70,1.68,1.73],[2.35,2.27,2.44],2],[[1.16,1.14,1.18],[2.40,2.33,2.48],2]],
+  [null,null,null,[[2.14,2.03,2.26],[1.69,1.51,1.90],1],[[1.50,1.46,1.55],[2.28,2.15,2.41],2]],
+  [null,null,null,[[1.98,1.91,2.05],[2.20,2.03,2.39],2],[[1.09,1.05,1.12],[2.34,2.20,2.49],2]],
+  [null,null,null,[[1.78,1.73,1.83],[2.73,2.56,2.90],2],[[1.22,1.18,1.26],[2.84,2.64,3.05],2]],
+  [null,null,[[1.81,1.70,1.92],[1.22,1.03,1.46],1],[[1.59,1.53,1.64],[2.27,2.11,2.44],2],[[.90,.86,.95],[2.16,1.96,2.39],2]],
+  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.47,1.35,1.61],[1.18,.95,1.46],0],[[1.71,1.64,1.78],[1.57,1.43,1.71],0],[[1.39,1.33,1.46],[2.34,2.13,2.56],2],[[.51,.47,.55],[1.92,1.65,2.23],2]]];
+
+const controls=[...document.querySelectorAll('#oddLevels button')]
+const notes=[...document.querySelectorAll('#signals article')]
+const initial=notes.map(a=>a.innerHTML)
+let selected=0,position=0
+const summaries=['','At three clicks, PageRank still has the larger estimate. The topic takes over at two.','At three clicks the estimates are close. At two, the target’s topic stands out.','Shared topic has the larger estimate at both three and two clicks.','PageRank leads at four clicks. From three clicks, the topic leads.','At five and four clicks there is no clear winner. At two clicks, higher PageRank is associated with lower odds of progress.']
+controls.forEach((btn,l)=>btn.onclick=()=>{
+ selected=l
+ controls.forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
+ const rows=series[l],first=rows.findIndex(Boolean)
+ const compare=i=>'At '+(i===4?'two':'three')+' clicks, the odds ratios are <b>'+rows[i][0][0].toFixed(2)+'×</b> for higher PageRank and <b>'+rows[i][1][0].toFixed(2)+'×</b> for a shared topic.'
+ const copy=[['Level '+l,summaries[l]+(first?' At longer distances there were too few on-topic clicks to compare.':'')],['Three clicks away',compare(3)],['Two clicks away',compare(4)]]
+ notes.forEach((el,i)=>el.innerHTML=l?'<h4>'+copy[i][0]+'</h4><p>'+copy[i][1]+'</p>':initial[i])
+ signals(position)
+})
+function signals(t){
+ position=t
+ const rows=series[selected],effect=[0,1].map(j=>rows.map(r=>r?r[j]:null))
+ odds.setAttribute('aria-label',controls[selected].textContent+' · Odds of getting closer with 95% confidence intervals')
+
+ odds.setAttribute('viewBox','0 0 760 600')
+ const x=v=>204+(v-.3)*184,y=i=>95+103*i,p=4*ease(t/2)
+ const roadX=i=>64+26*Math.sin(i*Math.PI/2)
+ let path=''
+ for(let i=0;i<=100;i++)path+=(i?'L':'M')+roadX(i/25)+' '+y(i/25)
+ let s='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(1-p/4)+'" stroke-width="5" fill="none"/>'
+ for(let v=.5;v<=3.01;v+=.5)s+=line(x(v),56,x(v),551,v===1?white:grid,1.4,v===1?'7 7':'')+text(x(v),33,'×'+v,dim,21)
+ s+=text(90,33,'Clicks left',dim,20)
+ for(let i=0;i<5;i++){
+ const yy=y(i),a=roadX(i),leader=rows[i]?.[2];s+=dot(a,yy,13,leader===1?mint:leader===2?iris:'#80958c')
+ s+=text(150,yy+8,['6+','5','4','3','2'][i],i===Math.round(p)?mint:white,27)+line(205,yy,731,yy)
+ }
+ s+='<circle cx="'+roadX(p)+'" cy="'+y(p)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>'
+ s+=line(192,y(p),731,y(p),'#ffdb8544',3)
+ effect.forEach((row,j)=>{
+ const c=j?iris:mint,py=i=>y(i)+(j?17:-17)
+ row.forEach((point,i)=>{
+ if(!point){if(!j)s+=text(464,y(i)+6,'Too few on-topic clicks',dim,19);return}
+ const [v,l,h]=point
+ const k=selected?1:ease(p-i+1),b=py(i)
+ if(i>0&&row[i-1])s+=line(x(row[i-1][0]),py(i-1),x(lerp(row[i-1][0],v,k)),py(i-1+k),c,2)
+ const right=h<2.75
+ s+='<g opacity="'+(.16+.84*k)+'"><title>'+v.toFixed(2)+' · 95% CI '+l+'–'+h+'</title>'+line(x(l),b,x(h),b,c,3)+line(x(l),b-6,x(l),b+6,c,2)+line(x(h),b-6,x(h),b+6,c,2)+dot(x(v),b,9,c)
+ s+=text(right?x(h)+12:x(l)-12,b+7,v.toFixed(2),c,21,right?'start':'end')+'</g>'
+ })
+ })
+ odds.innerHTML=s
+}
+const renderers={regroup,signals}
+const scenes=Object.keys(renderers).map(id=>({id,root:chart(id),steps:[...chart(id).querySelectorAll('article')],last:-1}))
+let pending=false
+function draw(){
+ pending=false
+ for(const sc of scenes){
+ const box=sc.root.getBoundingClientRect()
+ if(box.bottom<0||box.top>innerHeight)continue
+ const y=innerHeight*(innerWidth<820?.713:.52)
+ const points=sc.steps.map(el=>{const b=el.getBoundingClientRect();return b.top+b.height/2})
+ let p=0
+ for(let i=1;i<points.length;i++)p+=clamp((y-points[i-1])/Math.max(1,points[i]-points[i-1]))
+ p=reduce?Math.round(p):Math.round(p*140)/140
+ if(sc.last===p)continue
+ sc.last=p;renderers[sc.id](p)
+ }
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);draw()
+})()
+
+;(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const data=[[66,33],[271,141],[928,559],[1782,1160],[4502,3576],[1428,408],[3648,1495],[8178,4224],[7321,4462],[5362,3754],[3291,805],[2509,858],[1210,644],[494,287],[120,87],[1073,156],[77,22],[6,4],[1,1]],rate=i=>data[i][1]/data[i][0]*100,fmt=n=>n.toLocaleString('en-US')
+function heat(i){
+ const r=Math.floor(i/5),[n,w]=data[i],gap=rate(i)-rate(r*5)
+ all('#matrix button').forEach(b=>{const j=+b.dataset.index;b.setAttribute('aria-pressed',i===j);b.classList.toggle('ref',j===r*5&&i!==j)})
+ $('#cellinfo').innerHTML='<b>'+['2','3','4','5+'][r]+' clicks · '+['Lowest PageRank','Q2','Q3','Q4','Highest PageRank'][i%5]+'</b><br>'+fmt(w)+' wins in '+fmt(n)+' attempts. '+(i%5?Math.abs(gap).toFixed(1)+' percentage points '+(gap>0?'above':'below')+' the lowest group at this distance.':'Choose another cell in this row to measure the difference.')
+}
+all('#matrix button').forEach(b=>{b.onclick=b.onfocus=()=>heat(+b.dataset.index)})
+heat(9)
+
+const root=$('#umbrella'),svg=root.querySelector('svg')
+svg.innerHTML=all('#umbrella span').map((_,i)=>{
+ const x=77.5+155*i,d='M310 0 C310 71 '+x+' 50 '+x+' 122'
+ return '<g fill="none" stroke-width="2.5"><path d="'+d+'"/><path class="lit" pathLength="1" stroke-dasharray="1" d="'+d+'"/></g>'
+}).join('')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function flow(){
+ const top=svg.getBoundingClientRect().top
+ const p=reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.84-top)/(innerHeight*.29)))
+ all('#umbrella .lit').forEach(path=>path.style.strokeDashoffset=1-p)
+ root.classList.toggle('ready',p>.94)
+}
+flow();addEventListener('scroll',flow,{passive:true});addEventListener('resize',flow)
+})()
+;/* Donut of section b) "What happens after a miss?"
+   A runner goes around the circle once and paints each result as it passes. */
+(() => {
+  const box = document.getElementById('missDonut');
+  if (!box) return;
+
+  // v = % of the games, c = color, on = color of the number written on it
+  const RESULTS = [
+    {v: 49, name: '1 click later',   c: '#267058', on: '#fff'},
+    {v: 14, name: '2 clicks later',  c: '#418572', on: '#fff'},
+    {v: 6,  name: '3 clicks later',  c: '#6bb09b', on: '#1b1a1f'},
+    {v: 8,  name: '4+ clicks later', c: '#b4d8c8', on: '#1b1a1f'},
+    {v: 23, name: 'gave up',         c: '#eea560', on: '#1b1a1f'}
+  ];
+  const REACHED = 77;            // 49 + 14 + 6 + 8
+  const DURATION = 2600;         // of the animation, in ms
+  const C = 200, R_IN = 94, R_OUT = 186, R_MID = (R_IN + R_OUT) / 2;
+
+  let sum = 0;
+  RESULTS.forEach(r => { r.start = sum / 100; sum += r.v; r.end = sum / 100; });
+
+  // share of the circle (0 = top, clockwise) -> point at distance r from the center
+  const point = (share, r) => [C + r * Math.sin(2 * Math.PI * share), C - r * Math.cos(2 * Math.PI * share)];
+  function slice(a, b) {
+    if (b <= a) return '';
+    const big = b - a > .5 ? 1 : 0, p = (s, r) => point(s, r).map(n => n.toFixed(2)).join(' ');
+    return `M${p(a, R_OUT)}A${R_OUT} ${R_OUT} 0 ${big} 1 ${p(b, R_OUT)}L${p(b, R_IN)}A${R_IN} ${R_IN} 0 ${big} 0 ${p(a, R_IN)}Z`;
+  }
+
+  box.innerHTML = `<svg viewBox="0 0 400 400" role="img" aria-label="${RESULTS.map(r => `${r.name}: ${r.v}%`).join(', ')}">
+    <circle class="track" cx="${C}" cy="${C}" r="${R_MID}" fill="none" stroke="#f0eef1" stroke-width="${R_OUT - R_IN}"/>
+    ${RESULTS.map((r, i) => `<path data-i="${i}" fill="${r.c}"/>`).join('')}
+    ${RESULTS.map((r, i) => { const [x, y] = point((r.start + r.end) / 2, R_MID);
+      return `<text class="pct" data-i="${i}" x="${x}" y="${y + 9}" style="fill:${r.on}">${r.v}%</text>`; }).join('')}
+    <circle class="runner" r="15" fill="#fff" stroke="#1b1a1f" stroke-width="4"/>
+    <text class="big" x="${C}" y="${C + 8}"></text><text class="small" x="${C}" y="${C + 34}"></text></svg>`;
+
+  const $1 = s => box.querySelector(s);
+  const paths = [...box.querySelectorAll('path')], labels = [...box.querySelectorAll('.pct')];
+  const runner = $1('.runner'), track = $1('.track');
+  const center = (a, b) => { $1('.big').textContent = a; $1('.small').textContent = b; };
+  let finished = false;
+
+  // pos = how far the runner is (0 to 1)
+  function draw(pos) {
+    RESULTS.forEach((r, i) => {
+      // each color goes a hair under the next one, so no line shows between them
+      const under = i < RESULTS.length - 1 ? .002 : 0;
+      paths[i].setAttribute('d', pos > r.start ? slice(r.start, Math.min(r.end + under, pos)) : '');
+      labels[i].style.opacity = pos >= r.end - .002 ? 1 : 0;
+    });
+    const [x, y] = point(pos, R_MID);
+    runner.setAttribute('cx', x); runner.setAttribute('cy', y);
+    center(Math.min(REACHED, Math.round(pos * 100)) + '%', 'reached the target');
+    finished = pos >= 1;
+    runner.style.display = track.style.display = finished ? 'none' : '';
+  }
+
+  function play() {
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, Math.max(0, (now - t0) / DURATION));
+      draw((1 - Math.cos(Math.PI * t)) / 2);      // soft start and soft end, one single movement
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // pointing at a color shows its result in the center
+  function highlight(i) {
+    if (!finished) return;
+    box.classList.toggle('hover', i !== null);
+    [...paths, ...labels].forEach(e => e.classList.toggle('hot', e.dataset.i === i));
+    if (i === null) center(REACHED + '%', 'reached the target');
+    else center(RESULTS[i].v + '%', RESULTS[i].name);
+  }
+  box.addEventListener('pointerover', e => { const m = e.target.closest('[data-i]'); highlight(m ? m.dataset.i : null); });
+  box.addEventListener('pointerleave', () => highlight(null));
+
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { draw(1); return; }
+  draw(0);
+  new IntersectionObserver((entries, o) => {
+    if (entries.some(e => e.isIntersecting)) { o.disconnect(); play(); }
+  }, {threshold: .6}).observe(box);
+})();
+
+;/* Bars of section b) that grow color by color:
+   a color starts and ends at the same time everywhere in the diagram. */
+
+/* The animation, also used by article_bars.js. times = ms given to each color.
+   draw(grown) is called at each image, grown = how far each color is (0 to 1). */
+function growColors(box, times, draw) {
+  // each color starts a bit before the previous one is finished, so the movement never stops
+  const starts = [];
+  let next = 0;
+  times.forEach(time => { starts.push(next); next += .6 * time; });
+  const total = Math.max(...times.map((time, j) => starts[j] + time));
+
+  const drawAt = ms => draw(times.map((time, j) => {
+    const t = Math.min(1, Math.max(0, (ms - starts[j]) / time));
+    return (1 - Math.cos(Math.PI * t)) / 2;                                // soft start and soft end
+  }));
+  function play() {
+    const t0 = performance.now();
+    const step = now => {
+      const ms = Math.min(total, Math.max(0, now - t0));
+      drawAt(ms);
+      if (ms < total) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { drawAt(total); return; }
+  drawAt(0);
+  new IntersectionObserver((entries, o) => {
+    if (entries.some(e => e.isIntersecting)) { o.disconnect(); play(); }
+  }, {threshold: .6}).observe(box);
+}
+
+/* "Now let's check if missing the target link costs more in more difficult games" */
+(() => {
+  const box = document.getElementById('levelBars');
+  if (!box) return;
+
+  const NAMES  = ['1 click later', '2 clicks later', '3 clicks later', '4+ clicks later', 'gave up'];
+  const COLORS = ['#267058', '#418572', '#6bb09b', '#b4d8c8', '#eea560'];
+  const INK    = ['#fff', '#fff', '#1b1a1f', '#1b1a1f', '#1b1a1f'];       // numbers written on the colors
+  const TIMES  = [1100, 800, 700, 700, 1100];
+  // one line per level, in % (same order as NAMES)
+  const LEVELS = [[52, 17, 8, 8, 15], [49, 15, 6, 8, 21], [50, 11, 8, 8, 26], [41, 8, 6, 6, 41], [34, 5, 1, 5, 56]];
+
+  box.innerHTML = LEVELS.map((values, i) => `<div class="lb-row"><span class="lb-name">level ${i + 1}</span><div class="lb-bar">${
+    values.map((v, j) => `<div data-t="level ${i + 1}<br>${NAMES[j]}: ${v}%" style="background:${COLORS[j]};color:${INK[j]}"><b>${v}%</b></div>`).join('')
+  }</div></div>`).join('');
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', LEVELS.map((values, i) => `Level ${i + 1}: ` + values.map((v, j) => `${NAMES[j]} ${v}%`).join(', ')).join('. '));
+  bindTips('#levelBars');                                                  // tooltips of story.js
+
+  const bars = [...box.querySelectorAll('.lb-bar')].map(b => [...b.children]);
+  const sums = LEVELS.map(values => values.reduce((a, b) => a + b));
+  let shown = 0;                                                           // number of colors completely drawn
+
+  // a number is written only once its color is complete, and only if it fits
+  function numbers() {
+    bars.forEach(bar => bar.forEach((part, j) => {
+      const number = part.firstChild;
+      number.style.opacity = j < shown && number.offsetWidth + 4 <= part.clientWidth ? 1 : 0;
+    }));
+  }
+  numbers();
+  addEventListener('resize', numbers);
+
+  growColors(box, TIMES, grown => {
+    bars.forEach((bar, i) => bar.forEach((part, j) => { part.style.width = 100 * grown[j] * LEVELS[i][j] / sums[i] + '%'; }));
+    const done = grown.filter(g => g >= 1).length;
+    if (done !== shown) { shown = done; numbers(); }
+  });
+})();
+
+;/* "Where the target link was hiding": a small Wikipedia-like article in the middle,
+   the missed target link on its left, the link clicked instead on its right.
+   Each bar starts next to the part of the page it talks about. Animation: growColors (grow_bars.js). */
+(() => {
+  const box = document.getElementById('articleBars');
+  if (!box) return;
+
+  const LEFT = 'Target link (when missed)', RIGHT = 'Where they clicked instead';
+  // left / right = % of the games, height = of this part of the drawing (px), lines = number of text lines drawn
+  const PARTS = [
+    {name: 'List + introduction', left: 12, right: 55, color: '#548c88', height: 64, lines: 3},
+    {name: '1st section',         left: 9,  right: 11, color: '#8cc3b1', height: 60, lines: 2},
+    {name: '2nd section',         left: 7,  right: 7,  color: '#c5e3c9', height: 60, lines: 2},
+    {name: 'The rest',            left: 72, right: 27, color: '#f3c367', height: 96, lines: 6}
+  ];
+  const TIMES = [1100, 800, 700, 1100];                  // ms given to each color
+  const LONGEST = 72;                                    // the longest bar takes all the space of its side
+  const LINE_WIDTHS = [100, 94, 98, 90, 97];             // %, the last line of a part is shorter
+
+  const bar = (part, side, title) => {
+    const color = `<i data-t="${title}<br>${part.name}: ${part[side]}%" style="background:${part.color}"></i>`, number = `<b>${part[side]}%</b>`;
+    return `<div class="ab-bar ${side}">${side === 'left' ? number + color : color + number}</div>`;
+  };
+  const text = part => Array.from({length: part.lines}, (_, k) =>
+    `<u style="background:${part.color};width:${k === part.lines - 1 ? 62 : LINE_WIDTHS[k]}%"></u>`).join('');
+
+  box.innerHTML = `<div class="ab-head left">${LEFT}</div><div class="ab-page top"><h4>Article</h4></div><div class="ab-head">${RIGHT}</div>` +
+    PARTS.map(part => bar(part, 'left', LEFT) +
+      `<div class="ab-page" style="height:${part.height}px"><strong>${part.name}</strong>${text(part)}</div>` +
+      bar(part, 'right', RIGHT)).join('');
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', [[LEFT, 'left'], [RIGHT, 'right']].map(([title, side]) =>
+    `${title}: ` + PARTS.map(part => `${part.name} ${part[side]}%`).join(', ')).join('. '));
+  bindTips('#articleBars');                              // tooltips of story.js
+
+  const sides = ['left', 'right'].map(side => [...box.querySelectorAll('.ab-bar.' + side)]);
+  growColors(box, TIMES, grown => sides.forEach((bars, s) => bars.forEach((b, j) => {
+    const share = PARTS[j][s ? 'right' : 'left'] * grown[j] / LONGEST;
+    b.querySelector('i').style.width = `calc((100% - var(--room)) * ${share})`;       // --room = space kept for the number
+    b.querySelector('b').style.opacity = grown[j] >= 1 ? 1 : 0;
+  })));
+})();
+
+;(()=>{
+const dialog=document.querySelector('#rateDlg')
+document.querySelector('#rateOpen').onclick=()=>dialog.showModal()
+dialog.querySelector('button').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target!==dialog)return
+const r=dialog.getBoundingClientRect()
+if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
+})()
