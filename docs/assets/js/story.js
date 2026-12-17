@@ -42,24 +42,40 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
 (()=>{let h='';[0,1,2,3,4].forEach(i=>{const x=270+i*88;h+=`<circle cx="${x}" cy="150" r="15" fill="${['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'][i]}"/><rect x="${x-15}" y="164" width="30" height="24" rx="6" fill="#135029"/><text x="${x}" y="182" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">${[8,23,10,6,15][i]}</text>`});
  h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';if($('#mini'))$('#mini').innerHTML=h})();
 
-/* ---------- Part 2: odds ratios ---------- */
-(()=>{const ds=['2','3','4','5','6+'];
- const pr=[[1.16,1.14,1.18],[1.70,1.68,1.73],[1.71,1.66,1.77],[1.48,1.36,1.61],[1.80,1.37,2.36]];
- const tp=[[2.40,2.33,2.48],[2.35,2.27,2.44],[1.46,1.35,1.58],[1.16,0.93,1.43],[0.76,0.47,1.24]];
- /* road to the target: bars start at x1 (no effect) */
- const W=760,H=338,B=194,Y=v=>B-(v-1)*114,ry=289;let s='',r='';
- const ci=(c,v)=>[[c,c,Y(v[2]),Y(v[1])],[c-5,c+5,Y(v[2]),Y(v[2])],[c-5,c+5,Y(v[1]),Y(v[1])]].map(([a,b,e,f])=>`<line x1="${a}" x2="${b}" y1="${e}" y2="${f}" stroke="#1b1a1f" stroke-width="1.5"/>`).join('');
- ds.map((d,i)=>[d,pr[i],tp[i]]).reverse().forEach(([d,h,t],i)=>{const x=86+i*133;
-  [[h,x-21,C.blue,'hub','Hub (PageRank)',h[0]>t[0]],[t,x+21,C.gold,'topic','Same topic as target',t[0]>h[0]]].forEach(([v,c,col,lab,nm,win])=>{
-   const ns=v[1]<1&&v[2]>1;
-   s+=`<g data-t="<b>${nm}</b>, ${d} clicks away<br>OR = ${v[0].toFixed(2)} (95% CI ${v[1].toFixed(2)}–${v[2].toFixed(2)})${ns?'<br>Not significant':''}">`;
-   s+=`<rect x="${c-17}" y="${Math.min(B,Y(v[0]))}" width="34" height="${Math.abs(B-Y(v[0]))}" fill="${col}" opacity="${win?1:.45}"/>`+ci(c,v)+`<text x="${c}" y="${Y(v[2])-7}" text-anchor="middle" font-size="13.5" ${win?'font-weight="bold" fill="#1b1a1f"':'fill="#666"'}>×${v[0].toFixed(2)}</text>`;
-   s+='</g>';r+=`<text x="${c}" y="${ry-21}" text-anchor="middle" font-size="12.5" fill="#666">${lab}</text>`});
-  r+=`<circle cx="${x}" cy="${ry}" r="9" fill="#fff" stroke="#1b1a1f" stroke-width="3"/><text x="${x}" y="${ry+37}" text-anchor="middle" font-size="14" font-weight="600" fill="#1b1a1f">${d} clicks</text>`});
- s+=`<line x1="36" x2="672" y1="${B}" y2="${B}" stroke="#555" stroke-dasharray="5 4"/><text x="28" y="${B+4}" text-anchor="end" font-size="12.5" fill="#666">×1</text>`
-  +`<rect x="28" y="${ry-9}" width="704" height="18" rx="9" fill="#c9c8ce"/><line x1="40" x2="720" y1="${ry}" y2="${ry}" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>`+r
-  +`<line x1="712" x2="712" y1="${ry}" y2="${ry-62}" stroke="#1b1a1f" stroke-width="3"/><path d="M713 ${ry-62}h34l-9 11 9 11h-34z" fill="${C.maroon}"/><text x="712" y="${ry+37}" text-anchor="middle" font-size="14" font-weight="600" fill="${C.maroon}">target</text>`;
- $('#chOdds').innerHTML=svg(W,H,s);bindTips('#chOdds')})();
+/* ---------- Step 2: hub or topic, by distance to the target and by level ---------- */
+(()=>{const box=document.getElementById('odds');if(!box)return;
+ /* for each view, from far to close: [hub OR, CI low, CI high], [topic OR, CI low, CI high], what helps most (1 hub, 2 topic, 0 too close to tell); null: too few on-topic clicks to compare hub and topic */
+ const DS=['6+','5','4','3','2'],COL=['#1b1a1f','#135029','#379c89','#dfaa24','#e27845','#8e385e'],HUB='#2a62a8',TOPIC='#135029',ink='#1b1a1f',mu='#5f5d66';
+ const V=[
+  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.48,1.36,1.61],[1.16,.93,1.43],1],[[1.71,1.66,1.77],[1.46,1.35,1.58],1],[[1.70,1.68,1.73],[2.35,2.27,2.44],2],[[1.16,1.14,1.18],[2.40,2.33,2.48],2]],
+  [null,null,null,[[2.14,2.03,2.26],[1.69,1.51,1.90],1],[[1.50,1.46,1.55],[2.28,2.15,2.41],2]],
+  [null,null,null,[[1.98,1.91,2.05],[2.20,2.03,2.39],2],[[1.09,1.05,1.12],[2.34,2.20,2.49],2]],
+  [null,null,null,[[1.78,1.73,1.83],[2.73,2.56,2.90],2],[[1.22,1.18,1.26],[2.84,2.64,3.05],2]],
+  [null,null,[[1.81,1.70,1.92],[1.22,1.03,1.46],1],[[1.59,1.53,1.64],[2.27,2.11,2.44],2],[[.90,.86,.95],[2.16,1.96,2.39],2]],
+  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.47,1.35,1.61],[1.18,.95,1.46],0],[[1.71,1.64,1.78],[1.57,1.43,1.71],0],[[1.39,1.33,1.46],[2.34,2.13,2.56],2],[[.51,.47,.55],[1.92,1.65,2.23],2]]];
+ const TXT=[['All levels: hub first, then topic.','Far from the target, a hub helps most. From 3 clicks, switch to the target’s topic.'],
+  ['Level 1: switch late.','At 3 clicks, a hub still helps most. At 2 clicks, go for the topic.'],
+  ['Level 2: topic, with hubs close behind.','At 3 clicks, the topic is just ahead of hubs. At 2 clicks, it is far ahead.'],
+  ['Level 3: go for the topic.','From 3 clicks, the topic is clearly ahead of hubs.'],
+  ['Level 4: hub at 4 clicks, topic from 3.','At 2 clicks, hubs no longer help (×0.90): stay on the topic.'],
+  ['Level 5: drop the hubs near the end.','Hubs help far from the target, but at 2 clicks they go with much lower odds of getting closer (×0.51): stay on the topic.']];
+ const W=760,H=366,B=220,U=92,ry=318,Y=v=>B-(v-1)*U,X=i=>92+i*132,lev=box.querySelector('.levels');let L=0;
+ const t=(x,y,s,z,c,w,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${z}" ${w?'font-weight="600"':''} fill="${c}">${s}</text>`;
+ lev.innerHTML=COL.map((c,l)=>`<button data-l="${l}" aria-pressed="${!l}"><i style="background:${c}"></i>${l?'Level '+l:'All levels'}</button>`).join('');
+ lev.querySelectorAll('button').forEach(b=>b.onclick=()=>{L=+b.dataset.l;draw()});
+ function draw(){lev.querySelectorAll('button').forEach((b,l)=>b.setAttribute('aria-pressed',l===L));
+  let s='',road='',top='';
+  V[L].forEach((v,i)=>{const x=X(i),x0=i?X(i)-66:28,x1=i===4?732:X(i)+66,col=v&&v[2]?[0,HUB,TOPIC][v[2]]:'#c9c8ce';
+   road+=`<rect x="${x0}" y="${ry-9}" width="${x1-x0+(i<4?.5:0)}" height="18" fill="${col}"/>`;
+   top+=`<circle cx="${x}" cy="${ry}" r="9" fill="${v?'#fff':'#e9e8ec'}" stroke="${v?ink:'#a9a6b0'}" stroke-width="3"/>`+t(x,ry+36,DS[i]+' clicks',14,v?ink:'#a9a6b0',v);
+   if(!v){s+=t(x,B-10,'too few clicks',12.5,'#a9a6b0');return}
+   [['hub','Hub (PageRank)',HUB],['topic','Same topic as the target',TOPIC]].forEach(([lab,nm,c],j)=>{const q=v[j],cx=x+(j?22:-22),best=v[2]===j+1,ns=q[1]<1&&q[2]>1;
+    s+=`<g data-t="<b>${nm}</b>, ${DS[i]} clicks away<br>OR = ${q[0].toFixed(2)} (95% CI ${q[1].toFixed(2)}–${q[2].toFixed(2)})${ns?'<br>Not significant':''}"><rect x="${cx-18}" y="${Math.min(B,Y(q[0]))}" width="36" height="${Math.abs(B-Y(q[0]))}" fill="${c}" opacity="${best?1:v[2]?.38:.7}"/>`
+     +[[cx,cx,Y(q[2]),Y(q[1])],[cx-5,cx+5,Y(q[2]),Y(q[2])],[cx-5,cx+5,Y(q[1]),Y(q[1])]].map(([a,b,d,e])=>`<line x1="${a}" x2="${b}" y1="${d}" y2="${e}" stroke="${ink}" stroke-width="1.5"/>`).join('')
+     +t(cx,Math.min(Y(q[2]),B)-7,'×'+q[0].toFixed(2),13.5,best?ink:mu,best)+'</g>'+t(cx,ry-19,lab,12.5,best?c:mu,best)})});
+  box.querySelector('#chOdds').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Odds of getting closer after a click on a hub or on the target’s topic, ${L?'level '+L:'all levels'}"><defs><clipPath id="roadClip"><rect x="28" y="${ry-9}" width="704" height="18" rx="9"/></clipPath></defs><line x1="36" x2="690" y1="${B}" y2="${B}" stroke="#555" stroke-dasharray="5 4"/>${t(28,B+4,'×1',12.5,mu,0,'end')}<g class="in"><g clip-path="url(#roadClip)">${road}</g></g><line x1="40" x2="720" y1="${ry}" y2="${ry}" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/><g class="in">${s}${top}</g><line x1="706" x2="706" y1="${ry}" y2="${ry-60}" stroke="${ink}" stroke-width="3"/><path d="M707 ${ry-60}h34l-9 11 9 11h-34z" fill="${TOPIC}"/>${t(708,ry+36,'target',14,TOPIC,1)}</svg>`;
+  box.querySelector('.info').innerHTML=`<b>${TXT[L][0]}</b>${TXT[L][1]}`;bindTips('#chOdds')}
+ draw()})();
 
 /* ---------- Part 2: quiz ---------- */
 const Q=[
