@@ -58,13 +58,13 @@ title: Welcome
 <p>Before going further, here are the key terms we use throughout this page, and what we mean by each of them:</p>
   <div class="lex">
 <p class="def"><b>PageRank:</b> A score that measures how well-connected a page is in the network of links. It is the probability of landing on that page during a very long random walk from article to article, and it is calculated from the PageRank of the articles that link to it. So a page has a high PageRank if many pages link to it, especially if these pages have a high PageRank themselves. <i>United States</i> has the highest score (1,551 articles link to it), while <i>Black panther</i> has a low one, with only one article linking to it. PageRank values range from about 3.3 × 10<sup>−5</sup>, for articles such as <i>Barracuda</i> and <i>Selena</i>, up to 9.6 × 10<sup>−3</sup> for <i>United States</i>.</p>
-<p class="def"><b>Hub:</b> A very well connected article, linked from and to a huge number of pages (countries, continents, centuries). A hub is a crossroads: from there you can go almost anywhere.</p>
+<p class="def"><b>Hub:</b> One of the 10% of articles with the highest PageRank (461 articles): countries, continents, centuries, big institutions. A hub is a crossroads: from there you can go almost anywhere.</p>
 <p class="def"><b>Shortest path:</b> The smallest number of clicks needed to go from the start to the target, if you always picked an optimal click. It defines the true distance between the two articles.</p>
 <p class="def"><b>Optimal click vs click away:</b> An optimal click brings you one step closer to the target, along the shortest path (the shortest path shrinks). What is referred to as a “click away” is a click that takes you farther from the target than the article you just left. A click can also be neither, if it leaves you at the same distance.</p>
 <p class="def"><b>On topic vs off topic:</b> Every article belongs to one or more general categories (Science, Geography, People…). During a game, a click is “on topic” when it is done on an article sharing at least one of these categories with the target article. Otherwise, it is “off topic”.</p>
 <p class="def"><b>Back-click:</b> Using the back button to return to the previous page, usually after realizing you took a wrong turn.</p>
 <p class="def"><b>Win rate:</b> The percentage of games in which the player reached the target, within a group of games (for example, all the games of the same level). Games that were given up or timed out count as losses. Over all the games analysed, the win rate is 54%, or 65% if timed-out games are left out.</p>
-<p class="def"><b>Umbrella page:</b> A page that lists many articles of one kind: <i>Africa</i> lists African countries, <i>Periodic table</i> lists chemical elements. Precisely, a page with at least 8 links into one subtopic (such as Science / Chemistry), making at least a quarter of its links.</p>
+<p class="def"><b>Umbrella page:</b> A page about a whole group of articles that links to many of its members: <i>Africa</i> links to African countries, <i>Periodic table</i> to the chemical elements. Precisely, a page with at least 8 links into one subtopic (such as Science / Chemistry), making at least a quarter of its links.</p>
 <p class="def"><b>Timeout:</b> An unfinished game in which the player stopped playing for too long. It counts as a loss.</p>
 </div>
 </div></section>
@@ -171,29 +171,22 @@ title: Welcome
   <div class="kicker">Our coaching · results</div>
   <h2>Our results, as advice</h2>
   <p>Here is what we found, turned into advice. It is all about the information the player <i>can</i> access, and how to use it.</p>
-<div class="fig">
-    <p class="title">First: is winning a skill, or luck?</p>
-    <p style="margin:6px 0">Each dot is a player, with their score in one half of their games against the other half. If winning were all skill, the dots would follow the diagonal; if it were all luck, the flat line. What we see sits in between (correlation <b>0.26</b>, 95% CI 0.20–0.33): a real skill, but any single game is mostly luck. And practice alone does not build it: compared with their own average, players do not get steadily better from one game to the next (right). Players with many games do win more overall, but only because the good players are the ones who keep playing.</p>
-    <div class="row" style="align-items:flex-start"><div id="chSkillA"></div><div id="chSkillB"></div></div>
-    <div class="cap">Left: 1,136 players with at least 8 games; points vs expected in their odd-numbered and even-numbered games (expected: from the distance and the number of pages linking to the target). Circles: the players in each fifth of the odd-game score, with their even-game average and 95% CI. Right: each game compared with the same player's own average, by game number (players with at least 8 games). A player is a network address (IP), which several people can share.</div>
-  </div>
-
-
 
   <h3>a) Path vs difficulty</h3>
 <p>During a game, a player sees only titles: the title of the target, and the titles of the links on the page. So we asked ourselves two questions. What useful information can a player draw from what they are given? And how can they use it to choose their clicks?</p>
-<h4 class="step">Step 1: read the PageRank in the title</h4>
-  <p>The PageRank of an article, that is how well connected it is, stays hidden during the game. But the title gives part of it away: some kinds of titles have a much higher PageRank than others.</p>
-  <div class="fig">
-    <p class="title">What the title of a well-connected article looks like</p>
-    <div id="chTitle"></div>
-    <div class="cap">Linear regression of the PageRank (log scale) of the 4,604 articles on what can be read in their title, and on their Wikispeedia topic. Bar: how many times higher the PageRank is with this feature, all other features being equal. Not shown: People, IT, Everyday life, “List of…”, Language and literature, Science, Music, Design and Technology (×1.0 to ×1.3). These clues are only a hint: together, they explain about a quarter of the differences in PageRank between articles (cross-validated R² = 0.26).</div>
+<h4 class="step">Step 1: know what a hub looks like</h4>
+  <p>During a game, nothing tells you which links are hubs: you only see their titles. But they can give you hints: a century or a country is often a hub, a person almost never.</p>
+  <div class="fig hubfig">
+    <p class="title">Which titles are hubs?</p>
+    <p class="note">Share of hubs for each kind of title. In colour: the hubs. In grey: the others.</p>
+    <div class="scroll" id="chHub"></div>
+    <div class="cap">Hub: one of the 10% of articles with the highest PageRank. Every kind is drawn at the same height, whatever its size (7 continents, 676 people): compare the coloured shares, not the height of “A hub” and “Not a hub”. Hover for the real counts.</div>
   </div>
-  <div class="tip"><b class="sans">Coach’s tip.</b> Titles of well-connected articles are short and general: a century, a country, a language, a big institution or concept (<i>United Nations</i>, <i>Euro</i>, <i>Christianity</i>). Long titles, parentheses and digits (except in centuries) point to something specific, and usually less connected: <i>Hurricane John (2006)</i>, <i>Pere Marquette 1225</i>, <i>Ben-Hur (1959 film)</i>. To train, read up on the kinds of articles that are often poorly connected: birds, dinosaurs, a single novel or film, an individual storm, an obscure railway engine.</div>
+  <div class="tip"><b class="sans">Coach’s tip.</b> Look for titles that name <b>something big and general</b>: a continent, a well-known country, a century. No luck? A <b>short title</b> is a small plus, and a title of three words or more is rarely a hub (2%).</div>
 
 <h4 class="step">Step 2: choose your clicks according to the distance</h4>
 <p>Remember <a href="#difficulty">Part 1</a>: the better connected the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
-<p><b>Far from the target</b> (4 clicks or more), your safest bet is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: centuries, countries, languages, big institutions. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
+<p><b>Far from the target</b> (4 clicks or more), your safest bet is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: centuries, countries, languages. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
   <div class="fig">
     <p class="title">How much each kind of click raises your odds of getting closer</p>
     <div id="chOdds"></div>
@@ -204,24 +197,32 @@ title: Welcome
   </div>
 
 
-<h4 class="step">Step 2b: find the page that lists the target</h4>
-  <p>A hub gets you into the right region. What pays next is a page that <b>lists things of the target's kind</b>, an <i>umbrella page</i>: <i>Africa</i> for an African country, <i>Periodic table</i> for an element. At the same level, players who opened one in their first five moves won about <b>17 points</b> more often than the others.</p>
-  <p>The best page is not always the obvious one, and often several work. For Latin-American places, <i>Spanish language</i>, <i>Brazil</i>, <i>South America</i> and <i>North America</i> all do; for physics, <i>Solar System</i>, <i>Jupiter</i> and <i>Physics</i>; for food, <i>Fruit</i>, <i>Bread</i> and <i>Agriculture</i>. Most kinds still have no such page, including three of the four most played: biology (<i>Bird</i> lists only 10% of its targets), engineering and British history.</p>
-  <p>The reason is simple: these pages <b>often link to the target itself</b>. Compared with players who had the same start and target, the edge almost disappears for the pages players can reach once we account for reaching a page that links to the target. So use the page as a list: go there, then read the whole page for your target (<a href="#skim">lesson b</a>).</p>
+<h4 class="step">Step 2b: find the page of your target's group</h4>
+  <p>A hub brings you closer, but the page to aim for is an <i>umbrella page</i>: a page about <b>the group your target belongs to</b>, with links to many of its members. <i>Periodic table</i> links to most elements, <i>Africa</i> to most African places.</p>
+  <div class="argue">
+    <div><b>+17 points</b><span>Players who opened an umbrella page in their first 5 moves won 17 points more often than players of the same level (95% CI 15 to 19). The gain holds at every level, from +12 at level 1 to +21 at level 3.</span></div>
+    <div><b>Most games</b><span>The strategy is available in most games: an umbrella page links to the target in 93% of games at level 1, and still in 57% at level 5.</span></div>
+  </div>
+  <div class="fig">
+    <p class="title">Games where an umbrella page links to the target</p>
+    <div id="chListed"></div>
+    <div class="cap">Games whose target belongs to a group that has umbrella pages (games of at least 5 moves).</div>
+  </div>
+  <p class="note">Caveat: these are associations from past games, not proof. Most of the gain comes from the umbrella page linking to the target, so open it and read it to the end.</p>
+  <div class="ladder">
+    <div><b>1. Name its group</b><span>Country? Element? Video game?</span></div>
+    <div><b>2. Go to its umbrella page</b><span>Pick one below.</span></div>
+    <div><b>3. Read the whole page</b><span>The target is often on it (<a href="#skim">lesson b</a>).</span></div>
+  </div>
   <div class="fig" id="finder">
     <p class="title">Route finder: what is your target?</p>
     <div id="fdChips"></div>
     <div id="fdCard"></div>
-    <div class="cap">Umbrella pages that players can reach: within 2 clicks of at least half of the start pages, or by a short route where each step is clearly related to the next. Kinds of target with at least 100 games; pages opened early in at least 10 games, listing at least 15% of the kind's targets, with a gap whose CI stays above 1 point. Every page that passes is shown, those whose title is not the kind's own name first. “Few games”: fewer than 30 games opened the page. Gap: win rate vs expected (adjusted for difficulty) when the page was opened in the first 5 moves, games of at least 5 moves; 95% CI. Not shown: politics, Great Britain, geology, U.S. states and biology (no clear gap), and British history and films (their best pages are hard to reach).</div>
+    <p class="note" style="margin:14px 0 6px">Points won: win rate minus the difficulty model's prediction, for games that opened the page in their first 5 moves. n: games that opened it, out of all games with a target in this group. No page works for most other groups (biology, engineering, British history…): see below.</p>
+    <details class="cap"><summary>How we chose these pages</summary>Umbrella pages that players can reach: within 2 clicks of at least half of the start pages, or by a short route where each step is clearly related to the next. Groups of targets (subtopics) with at least 100 games; pages opened early in at least 10 games, linking to at least 15% of the group's targets, with a gap whose CI stays above 1 point. Every page that passes is shown, those whose title is not the group's own name first. “Few games”: fewer than 30 games opened the page. Points won: win rate vs expected (adjusted for difficulty) when the page was opened in the first 5 moves, games of at least 5 moves; 95% CI. Not shown: politics, Great Britain, geology, U.S. states and biology (no clear gap), and British history and films (their best pages are hard to reach).</details>
   </div>
-<h4 class="step">Step 2c: when no page lists the target</h4>
-  <p>The harder the level, the rarer such a page: an umbrella page lists the target in <b>93%</b> of games at level 1, but only <b>57%</b> at level 5.</p>
-  <div class="fig">
-    <p class="title">Games whose target is listed by an umbrella page of its kind</p>
-    <div id="chListed"></div>
-    <div class="cap">Games whose target's kind has umbrella pages (games of at least 5 moves). Close in meaning: title similarity (language model) between the linking page and the target, ranked among all articles; targets of levels 4–5 that no umbrella page lists (494 targets).</div>
-  </div>
-  <p>For these less connected targets, look at who links to them: usually a <b>close relative</b> of the target. Half of the pages that link to them are among the 5% of articles closest to the target in meaning, and a third among the closest 1%. <i>Indian Peafowl</i> is linked only from <i>Peafowl</i>, <i>Three Laws of Robotics</i> only from <i>Isaac Asimov</i>, <i>Soil moisture</i> only from <i>Hydrology</i>.</p>
+<p><b>No page links to your target?</b> The harder the level, the more often this happens: at levels 4 and 5, that is a third of the games (32%). For these less connected targets, look at who links to them: usually a <b>close relative</b> of the target. Half of the pages that link to them are among the 5% of articles closest to the target in meaning, and a third among the closest 1%. <i>Indian Peafowl</i> is linked only from <i>Peafowl</i>, <i>Three Laws of Robotics</i> only from <i>Isaac Asimov</i>, <i>Soil moisture</i> only from <i>Hydrology</i>.</p>
+  <p class="note" style="font-size:13.5px">Closest in meaning: title similarity (language model) between the linking page and the target, ranked among all articles; 494 targets of levels 4–5 that no umbrella page links to.</p>
   <div class="tip"><b class="sans">Coach’s tip.</b> Target with few links? Ask what it is a kind of, who made it, or what it belongs to, and head there.</div>
 
   <p>Put it into practice with the quiz in the <a href="#bonus">training</a> part.</p>
@@ -230,38 +231,21 @@ title: Welcome
 <p>Since the difficulty of a game is closely linked to the length of the shortest path, you can assume that a level 1 target is close: click on the target's topic right away. A level 5 target is usually far: unless a link is clearly related to it, go through a hub first. So your route should look like this, depending on the level you are playing.</p>
 <div id="rtb">
     <p class="title">Six real winning routes per level</p>
-    <div class="tools"><div class="levels" aria-label="Choose a level"></div><div class="rtnav"><button id="rtPrev">← Previous</button><span id="rtDots" aria-hidden="true"></span><button id="rtNext">Next →</button></div></div>
+    <div class="tools"><div class="levels" aria-label="Choose a level"></div></div>
     <div class="scroll"><svg viewBox="0 0 760 340" role="img" aria-label="A real winning route drawn over the average route of the level, from start to target, by how well linked each page is"></svg></div>
-    <div id="rtInfo" aria-live="polite"></div>
-    <div class="cap">Height: how many pages link to each page (log scale). Dashed line: the average over all winning routes of the level, at six points of the route. Routes: chosen among winning routes of 4 to 7 pages whose shape is close to the level's average; another random draw would give other examples. Hover over a page to see its number of in-links.</div>
+    <div class="rtnav"><button id="rtPrev">← Previous</button><span id="rtDots" aria-hidden="true"></span><button id="rtNext">Next →</button></div> <div id="rtInfo" aria-live="polite"></div>
+    <div class="cap">Height: log in-degree of each page, ln(1 + number of pages linking to it). Dashed line: the average log in-degree over all winning routes of the level, at six points of the route. Routes: chosen among winning routes of 4 to 7 pages whose shape is close to the level's average; another random draw would give other examples. Hover over a page to see its in-degree.</div>
   </div>
 
-  <h4 class="step">Study material: the stepping stones of each topic</h4>
-  <p>Winners do not reach a target from anywhere: they go through a few articles again and again. Pick the topic of your target to see the articles that winning paths to that topic go through most often.</p>
-  <div class="fig" id="stones">
-    <div class="fbar" id="stChips" style="flex-wrap:wrap;gap:8px"><div id="stChipRow"></div></div>
-    <div id="stList"></div>
-    <div class="cap">Share of winning paths to targets of this topic that pass through the article (start and target excluded), each target counted once (targets with at least 3 wins). Listed only when the article appears on routes to at least 5 targets of the topic and is at least 1.5 times more frequent there than on routes in general. Everywhere, the big hubs are United States (19% of winning paths), United Kingdom and Europe (9% each), England (7%), Africa and Earth (5% each).</div>
-  </div>
-
-<h4 class="step">How the topics connect</h4>
-  <p>Each circle is a topic, sized by its number of articles and coloured by how its targets do compared with their level. The arrows show where each topic's links go, or where they come from. Click a topic to see how far it is from the others, and how players do when it is the target.</p>
-  <p>One topic stands out: <b>Countries</b>. Only 2% of the articles, but 16% of the stops on shortest routes, and the nearest topic from every other one. Geography sends and receives the most links of all.</p>
+  <h4 class="step">How the topics connect</h4>
+  <p>Each circle is a topic (Science, Geography, …), sized by its number of articles. The most central topics, the ones links converge on, sit in the middle; the less central ones further out. Hover over a topic to see where its links go: the thicker the arrow, the larger the share of its links. Click it to keep it.</p>
+  <p><b>Countries is the crossroads</b>: only 2% of the articles, but 16% of the pages on shortest routes, and the closest topic from every other one. <b>Geography is the main destination</b>: for most topics, it gets the thickest arrow.</p>
   <div class="fig" id="tmap">
-    <div class="fbar" style="flex-wrap:wrap;gap:8px"><div><button class="chip on" data-m="out">Where its links go</button><button class="chip" data-m="in">Where its links come from</button></div></div>
+    <div class="fbar" style="flex-wrap:wrap;gap:8px 20px"><div><button class="chip on" data-m="out">Where its links go</button><button class="chip" data-m="in">Where its links come from</button></div><label><input type="checkbox" id="tmColour"> colour: how often players win</label></div>
     <div class="tm-grid"><div id="tmSvg"></div><div id="tmPanel"></div></div>
-    <div class="cap">Topic: the first category of the article. Clicks: mean shortest distance between the articles of two topics. Stops: the pages on every shortest route between the start and the target of each game played, start and target left out. As a target, same level: win rate of games whose target is in this topic, minus what their level predicts. Descriptive: a topic's colour comes from its targets, not from the arrows.</div>
+    <div class="cap">Topic: the first category of an article. Clicks: average shortest distance between articles of two topics. Pages on shortest routes: every page on a shortest route between the start and the target of each game played (start and target left out). Arrows: in bright colours, the selected topic's flows of at least 5% of its links (or of its incoming links); faint lines, the other topics' flows of at least 5% (hairlines under 10%). Each topic has its own colour, unless the win-rate colour is on. Distance from the centre: centrality of the topic, its PageRank in the network of topics weighted by these shares; the angle only keeps strongly linked topics close. Colour: win rate of games whose target is in this topic, minus the win rate the difficulty model predicts for them; 0 means players win as often as the level of those games suggests.</div>
   </div>
   <div class="tip"><b class="sans">Coach’s tip.</b> Changing topic? Go through a <b>country</b>: it is the shortest way from one topic to another. Then look for the target's own topic.</div>
-
-  <h4 class="step">Your level, your playbook</h4>
-  <p>Pick the level you are playing. Each bar is how many more points of win rate players had when they did this, compared with the other players of the same level.</p>
-  <div class="fig" id="playbook">
-    <div class="fbar" id="pbChips" style="flex-wrap:wrap;gap:8px"><div><button class="chip" data-m="1">Level 1</button><button class="chip" data-m="2">Level 2</button><button class="chip" data-m="3">Level 3</button><button class="chip" data-m="4">Level 4</button><button class="chip on" data-m="5">Level 5</button></div></div>
-    <div id="chPlaybook"></div>
-    <div id="pbTxt" class="tip" style="margin-top:10px"></div>
-    <div class="cap">Win-rate gap in points (players who did it minus players who did not, same level). Whiskers: 95% CI, bootstrap over start–target pairs. Associations, not proof of causation.</div>
-  </div>
 </div></section>
 
 <section id="skim"><div class="wide">
@@ -341,7 +325,7 @@ title: Welcome
       <ul class="plan4">
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look at the target: <b>well connected means close, less connected means far</b>.</span></li>
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Close target: <b>stay on its topic</b>. Far target: <b>go through a hub first</b>, then narrow down.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Find the page that <b>lists things of the target's kind</b> (<i>Africa</i>, <i>Periodic table</i>) and read it for the target.</span></li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Go to the page of <b>your target's group</b> (<i>Africa</i>, <i>Periodic table</i>) and read it for a link to the target.</span></li>
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build your general knowledge, so that no target is a mystery.</span></li>
         <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#135029"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Skim the whole page</b> before you click: the target link is often further down.</span></li>
       </ul>
