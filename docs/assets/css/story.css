@@ -916,5 +916,5 @@ body .wide .pullquote{margin:64px auto;text-align:center;font:italic clamp(22px,
 #oddLevels button{cursor:pointer;font:inherit;font-size:14px;border:1px solid #69887b;background:transparent;color:#fff6de;padding:7px 10px;border-radius:22px}
 #oddLevels button[aria-pressed=true],#oddLevels button:hover{background:var(--gold);color:#082d23}
 #signals aside{top:max(58px,calc(50svh - 330px))}
-#signals .visual{max-width:min(100%,58svh)}
-@media(max-width:820px){#oddLevels{gap:3px;margin-bottom:6px}#oddLevels button{font-size:clamp(11px,3vw,14px);padding:6px 4px}#signals .visual{max-width:42svh}#signals aside{top:56px}}
+#signals .visual{max-width:min(100%,66svh)}
+@media(max-width:820px){#oddLevels{gap:3px;margin-bottom:6px}#oddLevels button{font-size:clamp(11px,3vw,14px);padding:6px 4px}#signals .visual{max-width:min(100%,50svh)}#signals aside{top:56px}}

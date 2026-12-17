@@ -413,37 +413,38 @@ controls.forEach((btn,l)=>btn.onclick=()=>{
  notes.forEach((el,i)=>el.innerHTML=l?'<h4>'+copy[i][0]+'</h4><p>'+copy[i][1]+'</p>':initial[i])
  signals(position)
 })
+/* Odds ratio bars with 95% intervals, drawn from x1, above the road. Stops: distance shown next to each of the three texts. */
 function signals(t){
  position=t
- const rows=series[selected],effect=[0,1].map(j=>rows.map(r=>r?r[j]:null))
- odds.setAttribute('aria-label',controls[selected].textContent+' · Odds of getting closer with 95% confidence intervals')
-
+ const rows=series[selected],first=rows.findIndex(Boolean),stops=selected?[first,3,4]:[0,2,4],k=Math.min(1,Math.floor(t)),p=stops[k]+(stops[k+1]-stops[k])*ease(t-k),near=Math.round(p)
  odds.setAttribute('viewBox','0 0 760 600')
- const x=v=>204+(v-.3)*184,y=i=>95+103*i,p=4*ease(t/2)
- const roadX=i=>64+26*Math.sin(i*Math.PI/2)
+ odds.setAttribute('aria-label',controls[selected].textContent+' · Odds of getting closer with 95% confidence intervals')
+ const x=i=>124+i*128,y=v=>408-(v-.4)*138
+ const roadY=i=>492+30*Math.sin(i*Math.PI/2)
+ let s='<rect x="'+(x(p)-59)+'" y="14" width="118" height="566" rx="14" fill="#ffffff" opacity=".07"/>'
+ for(let v=.5;v<=3.01;v+=.5)s+=line(56,y(v),690,y(v),v===1?white:grid,v===1?1.8:1.2,v===1?'7 7':'')+text(44,y(v)+7,'×'+v,v===1?white:dim,20,'end')
+ const ok=rows.map((r,i)=>r?i:-1).filter(i=>i>=0)
+ ok.forEach(i=>{
+  const r=rows[i]
+  ;[0,1].forEach(j=>{
+   const [v,l,h]=r[j],c=j?iris:mint,best=r[2]===j+1,cx=x(i)+(j?26:-26),down=v<1
+   s+='<g><title>'+(j?'Shared topic':'Higher PageRank')+' · ×'+v.toFixed(2)+' · 95% CI '+l.toFixed(2)+'–'+h.toFixed(2)+'</title>'
+   s+='<rect x="'+(cx-22)+'" y="'+Math.min(y(v),y(1))+'" width="44" height="'+Math.abs(y(v)-y(1))+'" fill="'+c+'" opacity="'+(best?1:r[2]?.42:.7)+'"/>'
+   s+=line(cx,y(l),cx,y(h),white,2)+line(cx-6,y(l),cx+6,y(l),white,2)+line(cx-6,y(h),cx+6,y(h),white,2)
+   s+=text(cx,down?y(l)+22:y(h)-9,'×'+v.toFixed(2),best?white:dim,best?21:19)+'</g>'
+  })
+ })
+ s+=line(56,y(1),690,y(1),white,1.8,'7 7')
+ if(ok[0]>0){const m=(64+x(ok[0])-50)/2;s+=text(m,y(1.8),'Too few on-topic',dim,20)+text(m,y(1.8)+25,'clicks to compare',dim,20)}
  let path=''
- for(let i=0;i<=100;i++)path+=(i?'L':'M')+roadX(i/25)+' '+y(i/25)
- let s='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(1-p/4)+'" stroke-width="5" fill="none"/>'
- for(let v=.5;v<=3.01;v+=.5)s+=line(x(v),56,x(v),551,v===1?white:grid,1.4,v===1?'7 7':'')+text(x(v),33,'×'+v,dim,21)
- s+=text(90,33,'Clicks left',dim,20)
- for(let i=0;i<5;i++){
- const yy=y(i),a=roadX(i),leader=rows[i]?.[2];s+=dot(a,yy,13,leader===1?mint:leader===2?iris:'#80958c')
- s+=text(150,yy+8,['6+','5','4','3','2'][i],i===Math.round(p)?mint:white,27)+line(205,yy,731,yy)
- }
- s+='<circle cx="'+roadX(p)+'" cy="'+y(p)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>'
- s+=line(192,y(p),731,y(p),'#ffdb8544',3)
- effect.forEach((row,j)=>{
- const c=j?iris:mint,py=i=>y(i)+(j?17:-17)
- row.forEach((point,i)=>{
- if(!point){if(!j)s+=text(464,y(i)+6,'Too few on-topic clicks',dim,19);return}
- const [v,l,h]=point
- const k=selected?1:ease(p-i+1),b=py(i)
- if(i>0&&row[i-1])s+=line(x(row[i-1][0]),py(i-1),x(lerp(row[i-1][0],v,k)),py(i-1+k),c,2)
- const right=h<2.75
- s+='<g opacity="'+(.16+.84*k)+'"><title>'+v.toFixed(2)+' · 95% CI '+l+'–'+h+'</title>'+line(x(l),b,x(h),b,c,3)+line(x(l),b-6,x(l),b+6,c,2)+line(x(h),b-6,x(h),b+6,c,2)+dot(x(v),b,9,c)
- s+=text(right?x(h)+12:x(l)-12,b+7,v.toFixed(2),c,21,right?'start':'end')+'</g>'
+ for(let i=0;i<=100;i++)path+=(i?'L':'M')+x(i/25)+' '+roadY(i/25)
+ s+='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(1-p/4)+'" stroke-width="5" fill="none"/>'
+ rows.forEach((r,i)=>{
+  s+=r?dot(x(i),roadY(i),13,r[2]===1?mint:r[2]===2?iris:'#80958c'):'<circle cx="'+x(i)+'" cy="'+roadY(i)+'" r="13" fill="#123c34" stroke="#80958c" stroke-width="2"/>'
+  s+=text(x(i),562,['6+','5','4','3','2'][i]+' clicks',i===near?mint:white,21)
  })
- })
+ s+='<circle cx="'+x(p)+'" cy="'+roadY(p)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>'
+ s+=line(712,505,712,452,white,3)+'<path d="M713 452h36l-10 12 10 12h-36z" fill="'+iris+'"/>'+text(726,562,'target',iris,21)
  odds.innerHTML=s
 }
 const renderers={regroup,signals}
