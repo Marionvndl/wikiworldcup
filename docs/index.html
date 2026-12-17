@@ -179,12 +179,6 @@ title: The Swiss selection
   <p>The pages where players missed the target are long: <b>about 18 sections</b>, almost <b>twice an average article</b> (9.9). No wonder the target link slips by, tucked away far below the top!</p>
   <p>But here's the good news: scanning even a long page takes just a few seconds. You don't need to read the text, <b>only the blue links</b>, and there are only <b>about 3 links per section</b> (not counting the introduction, where links are packed tighter). Even on an 18-section page, that's <b>around 60 links</b> to glance at!</p>
   <p>And harder levels don't make it any tougher: <b>pages stay about the same length at every difficulty level</b>. What changes is <b>how rare a link to the target becomes</b>, and that's exactly why catching it matters so much in the hardest games!</p>
-</div></section><section id="bonus"><div class="wrap">
-
-  <h2>Training</h2>
-<p>Time to practise. Three exercises, from a quick quiz to a race against the coach bot.</p>
-<h3>Which link would you click?</h3>
-<div class="fig" id="quiz"></div>
 <h3>Find the target link</h3>
 <p>The target is one click away, somewhere on the page.</p>
   <div class="fig" id="findFig">
@@ -193,6 +187,10 @@ title: The Swiss selection
     <div id="plantBox"></div>
     <div class="cap">Tip: most players click near the top… where the target usually isn't.</div>
   </div>
+</div></section><section id="bonus"><div class="wrap">
+
+  <h2>Training</h2>
+<p>Time to practise with a race against the coach bot.</p>
 <h3>Race the coach bot</h3>
 <p>Pick a level and play a real Wikispeedia game: 20 different games per level, drawn from the games of that level, with the real links of every page in the order they appear in the article. When you reach the target (or give up), the <b>coach bot</b> shows its own route. It plays like a well-read player who follows our advice. It reads the whole page, so it never misses the target link. It knows what each linked article is about (it compares the full text of the articles, not just their titles) and follows the link closest to the target's topic, with a slight preference for big hub pages. It sees only the links of the page it is on, nothing further. Over all 26,019 games of the dataset it reaches the target 91% of the time (69% at level 5). The 20 games of each level are drawn at random among the games of that level that the coach bot solves in fewer than 10 clicks, so it always shows you a real, reasonably short route to the target.</p>
 <div class="fig" id="race" data-src="{{ '/assets/data/race.json' | relative_url }}"></div>
