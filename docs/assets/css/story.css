@@ -1021,14 +1021,17 @@ body main #lexicon{border-top:none}
 .sameMap .mapAxis{color:var(--gold);text-align:center;margin:26px 0 0 16.67%;font-size:16px}
 .sameMap #matrix{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px auto 0;font-size:clamp(13px,1.7vw,18px)}
 .sameMap #matrix b{text-align:center;color:var(--ink);font-weight:600}
-.sameMap #matrix>span:not(.sparse){color:var(--muted);font-size:.88em;padding-bottom:5px}
+.sameMap #matrix>span:not(.sparse){color:var(--muted);font-size:.88em;line-height:1.25;padding-bottom:5px;align-self:end}
 .sameMap #matrix button,.sameMap .sparse{min-height:clamp(46px,5.6vw,62px);border:none;border-radius:4px;display:grid;place-items:center}
 .sameMap #matrix button{font-size:inherit}
 .sameMap #matrix button.ref{outline:1px dashed var(--fg);outline-offset:-5px}
 .sameMap #matrix button:focus-visible{outline:3px solid #fff;outline-offset:0}
 .sameMap .sparse{background:repeating-linear-gradient(-45deg,#ffffff10 0 2px,transparent 2px 7px);color:var(--muted)}
-.sameMap .mapKey{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:16px auto 24px}
-.mapKey i{width:22%;height:9px;background:linear-gradient(90deg,#154b41,#c1efc0)}
+.sameMap .mapKey{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:16px auto 46px}
+.mapKey i{position:relative;width:22%;height:9px;font-style:normal;background:linear-gradient(90deg,#26493a,#939466,#ffdc83)}
+.mapKey i small{position:absolute;top:15px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:inherit;line-height:1.3}
+/* yellow cells: white outline on the selected one, so it stands out */
+.sameMap #matrix button:is([aria-pressed=true],:hover){outline-color:#fff}
 .mapKey span:last-child{margin-left:12px}
 .sameMap #cellinfo{padding:12px 15px;background:#ffffff07;min-height:96px;font-size:17px}
 .sameMap summary{cursor:pointer}
