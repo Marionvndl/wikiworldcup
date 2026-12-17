@@ -145,12 +145,8 @@ nav .brand{font-size:14px}
 #plantBox .fl{line-height:2.25;margin:0 0 4px;font-size:16px}
 #plantBox .bar{display:inline-block;height:10px;border-radius:6px;background:#e3e2dd;margin-right:9px;vertical-align:middle;transition:opacity .35s}
 #plantBox .lk{display:inline-block;margin:0 9px 0 0;padding:0 2px;color:var(--blue);text-decoration:underline;cursor:pointer;border:0;background:none;font:inherit;border-radius:3px;transition:background .25s,padding .25s}
-#plantBox.skim .bar{opacity:.28}
-#plantBox.skim .lk{background:#e4efe8;color:var(--accent);font-weight:600;padding:2px 7px}
 #plantBox .lk.wrong{text-decoration:line-through;color:#8a8790;background:none;font-weight:400}
 #plantBox .lk.right{background:var(--accent);color:#fff;text-decoration:none;padding:3px 12px;font-weight:600;border-radius:3px}
-#plantBox .note{display:none;font-family:'Chalk',cursive;font-size:26px;color:var(--accent);margin:0 0 12px}
-#plantBox.skim .note{display:block}
 .fig .tgt{color:var(--accent)}
 #clicks.found{color:var(--accent)}
 nav.hid{visibility:hidden}body.pre{background:#135029}
@@ -440,3 +436,51 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
 .hubfig svg path{transition:opacity .2s}
 .hubfig svg.on path{opacity:.07}
 .hubfig svg.on path.hi{opacity:.9}
+
+/* Donut "What happens after a miss?" (assets/js/donut.js) */
+.legend.small{gap:4px 14px;font-size:12.5px;margin:2px 0 14px}
+.legend.small i{width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.donut svg{display:block;width:100%;max-width:290px;margin:0 auto}
+.donut svg *{animation:none!important}
+.donut text{text-anchor:middle;fill:var(--ink);pointer-events:none}
+.donut .big{font-size:50px;font-weight:600;letter-spacing:-.03em}
+.donut .small{font-size:18px;fill:var(--muted)}
+.donut .pct{font-size:26px;font-weight:600;transition:opacity .25s}
+.donut path{transition:opacity .25s}
+.donut.hover [data-i]:not(.hot){opacity:.25!important}
+.donut{margin:14px 0 8px}
+
+/* Bars that grow color by color (assets/js/grow_bars.js) */
+#levelBars{margin:14px 0 8px}
+.lb-row{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.lb-name{flex:none;width:52px;font-size:15px;line-height:1.2}
+.lb-bar{flex:1;display:flex;height:36px}
+.lb-bar div{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0}
+.lb-bar b{flex:none;font-size:19px;font-weight:600;transition:opacity .25s}
+@media(max-width:600px){.lb-bar b{font-size:16px}}
+
+/* Article with bars on both sides (assets/js/article_bars.js) */
+#articleBars{--room:60px;display:grid;grid-template-columns:1fr minmax(0,230px) 1fr;column-gap:14px;margin:4px 0 8px}
+.ab-head{font-weight:600;font-size:16px;line-height:1.25;align-self:end;padding-bottom:10px}
+.ab-head.left{text-align:right}
+.ab-bar{display:flex;align-items:center;gap:8px;min-width:0}
+.ab-bar.left{justify-content:flex-end}
+.ab-bar i{flex:none;height:36px}
+.ab-bar b{font-size:19px;font-weight:600;line-height:1;transition:opacity .25s}
+.ab-page{border:solid #c8ccd1;border-width:0 1px;padding:7px 14px;overflow:hidden}
+.ab-page.top{border-top-width:1px;padding:10px 14px 0}
+.ab-page:nth-last-child(2){border-bottom-width:1px}
+.ab-page h4{font-family:'WikiSerif',Georgia,serif;font-weight:700;letter-spacing:0;font-size:18px;line-height:1.2;margin:0;padding-bottom:5px;border-bottom:1px solid #a2a9b1}
+.ab-page strong{display:block;font-family:'WikiSerif',Georgia,serif;font-size:13.5px;line-height:1.2;margin-bottom:5px}
+.ab-page u{display:block;height:5px;margin:0 0 4px;border-radius:2px}
+@media(max-width:600px){
+  #articleBars{--room:0px;grid-template-columns:1fr 104px 1fr;column-gap:8px}
+  .ab-head{font-size:14px}
+  .ab-page,.ab-page.top{padding-left:8px;padding-right:8px}
+  .ab-page strong{font-size:10px;white-space:nowrap}
+  .ab-bar{flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}
+  .ab-bar.left{justify-content:center;align-items:flex-end}
+  .ab-bar.right{flex-direction:column-reverse}
+  .ab-bar i{height:22px}
+  .ab-bar b{font-size:16px}
+}
