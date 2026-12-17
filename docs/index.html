@@ -21,7 +21,7 @@ title: Welcome
   <canvas id="gc" aria-hidden="true"></canvas>
   <div class="panel tx" id="p1"><h2>Selections for the Swiss National Wikispeedia team are now on…</h2>
 <p>The first ever <b>Wikispeedia World Cup</b> is coming in less than six months, and Switzerland is building its national team. The Swiss selection committee is recruiting: any motivated player can try out. It is organising a qualification competition during which a candidate has to pass the <b>five levels</b> of increasing difficulty, in order to be <b>selected</b>.</p>
-<p>We are five Wikispeedia enthusiasts who have come together under the coaching team named <b>bADAb00m</b>, in order to train every motivated candidate for the selection trials, after having studied thousands of past games for hours to determine winning strategies and adapt them to the qualification competition format.</p>
+<p>We are five Wikispeedia enthusiasts who have come together under the coaching team named <b>bADAb00m</b>, in order to train every motivated candidate for the selection trials. This will be made possible thanks to the database of thousands of past Wikispeedia games, played by real players and collected by Robert West and Jure Leskovec, which we have studied in details.</p>
 <div class="team" id="team">
   {% for m in site.data.team %}
   <div class="coach">
@@ -32,32 +32,30 @@ title: Welcome
   {% endfor %}
 </div>
 <h2 class="games">The games we analysed</h2>
-<p>To find those strategies, we studied the games that real people played on Wikispeedia, collected by Robert West and Jure Leskovec.</p>
 <div class="stats">
-  <div class="stat"><div class="n" data-v="4604" data-p="">0</div><div class="l">Wikipedia articles (a 2007 selection made for schools)</div></div>
-  <div class="stat"><div class="n" data-v="120000" data-p="~">0</div><div class="l">links between those articles</div></div>
-  <div class="stat"><div class="n" data-v="51000" data-p="~">0</div><div class="l">finished games, with every click recorded</div></div>
-  <div class="stat"><div class="n" data-v="25000" data-p="~">0</div><div class="l">unfinished games (given up or timed out)</div></div>
+  <div class="stat"><div class="n" data-v="42 267" data-p="~">0</div><div class="l">GAMES (finished or unfinished)</div></div>
+  <div class="stat"><div class="n" data-v="4604" data-p="">0</div><div class="l">WIKIPEDIA ARTICLES </div></div>
+  <div class="stat"><div class="n" data-v="120000" data-p="">0</div><div class="l">LINKS between those articles</div></div>
+  <div class="stat"><div class="n" data-v="15" data-p="">0</div><div class="l">CATEGORIES across all articles</div></div>
 </div>
 <p class="note games-note">Each recorded game gives the start, the target, the sequence of pages visited, the back-clicks and the time taken. Every article also belongs to one or more topic categories (Science, Geography, People…). We kept the 42,267 games played from February 2011 to January 2014 (before that, only finished games were recorded), on a 2007 version of Wikipedia that is much smaller than today's.</p>
 <p>Whether you are an avid Wikispeedia player planning to qualify or the average Joe interested in the event, follow along on this page to understand how the selection committee created the different rounds for this competition and the advice important for players to prepare for the selection in the best manner. Before leaving, train based on the advice you have learnt on this page to see whether you are ready to qualify.</p>
-<p>The following questions motivated our desire to carry out the tasks mentioned above:</p>
+<p>The following questions motivated us to carry out the tasks mentioned above:</p>
 <ul>
-  <li><b>When a player is given a game, what are the features of this game that already tilt their probability of winning or losing, and that they cannot act upon?</b></li>
-  <li><b>Can we sort games into difficulty levels?</b> Are the above-mentioned features strong enough predictors of winning or losing to divide games into distinct levels, from easiest to hardest?</li>
-  <li><b>During the game, which choices help a player win, and which mistakes make them lose?</b> At each click, the player sees a page and its links. How can they use that information to reach the target?</li>
+  <li><b>What pre-determined features of a game impacts a player's probabilities of winning or losing before he even starts to play?</b></li>
+  <li><b>Can we sort games into difficulty levels : </b> Are the above-mentioned features strong enough predictors of winning or losing to divide games into distinct levels, from easiest to hardest?</li>
+  <li><b>During the game, which strategies help a player win, and which mistakes make them lose?</b> At each click, the player sees a page and its links. How can they use that information to reach the target? Should they play differently depending on the game's features?</li>
 </ul></div>
   <!-- what comes next: same transition as title page -> intro; the three matching menu items glow -->
-  <div class="panel tx" id="p2"><h2>Clicking downward is the good choice, <span>this is what awaits you…</span></h2>
+  <div class="panel tx" id="p2"><h2>Ready for what follows? <span>This is what awaits you…</span></h2>
    <ul>
     <li><a href="#difficulty">The Wikispeedia World Cup Swiss Selection’s levels</a><p>Rationale behind the need for levels and how they are built.</p></li>
-    <li><a href="#coaches">Our coaching</a><p>What are the choices a player makes along a game that increase their chances of winning it? What advice do we have for players who will try out for the Swiss National Team?</p></li>
+    <li><a href="#coaches">Our coaching</a><p>Get to know the strategies that help a player win.</p></li>
     <li><a href="#bonus">Training</a><p>Play real games of every level, and train for the selections!</p></li>
    </ul></div>
  </div>
 </div>
 
-<!-- ============ PART 1. LEXICON AND LEVELS ============ -->
 <section id="lexicon"><div class="wrap">
   <div class="kicker">Part 1 · lexicon</div>
 <h2>Lexicon</h2>
