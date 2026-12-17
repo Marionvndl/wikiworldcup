@@ -402,27 +402,56 @@ const series=[
 
 const controls=[...document.querySelectorAll('#oddLevels button')]
 const notes=[...document.querySelectorAll('#signals article')]
-const initial=notes.map(a=>a.innerHTML)
-let selected=0,position=0
-const summaries=['','At three clicks, PageRank still has the larger estimate. The topic takes over at two.','At three clicks the estimates are close. At two, the target’s topic stands out.','Shared topic has the larger estimate at both three and two clicks.','PageRank leads at four clicks. From three clicks, the topic leads.','At five and four clicks there is no clear winner. At two clicks, higher PageRank is associated with lower odds of progress.']
+let selected=0,position=0,active=null // active: distances lit up while pointing at a move (one level selected)
+const signalScene=chart('signals'),signalAside=signalScene.querySelector('aside')
+/* Advice for each level: a plan (title, text), then the moves in playing order [when, title, text, distances to light up (0: 6+ clicks … 4: 2 clicks)].
+   Starting distances: share of the level's distinct games, as in the Sankey diagram. {h…}: higher PageRank, {t…}: shared topic. */
+const advice=[null,
+ {title:'Level 1: one hub at most',text:'In 70% of these games, the target is only two clicks from the start. Nearly all the others start at three.',moves:[
+  ['3 clicks left','Take a hub','This is the only level where a better-connected page still leads this close to the target: {h2.14×} against {t1.69×} for the topic.',[3]],
+  ['2 clicks left','Switch to the topic','A link in the target’s topic now leads, {t2.28×} against {h1.50×}. A hub still helps, so keep it as a plan B.',[4]]]},
+ {title:'Level 2: aim for a link that does both',text:'Three in four games start three clicks away, where the two signals are almost equal.',moves:[
+  ['3 clicks left','Pick a big page in the target’s topic','The topic is just ahead, {t2.20×} against {h1.98×}. Both help, so a well-connected page on the right topic is your best bet.',[3]],
+  ['2 clicks left','Forget the hubs','A better-connected page hardly helps any more ({h1.09×}). Follow the topic: {t2.34×}.',[4]]]},
+ {title:'Level 3: on topic from the first click',text:'Four in five games start three clicks away. That is already close enough to go for the topic.',moves:[
+  ['3, then 2 clicks left','Stay on topic','No other level rewards it more: {t2.73×} at three clicks and {t2.84×} at two.',[3,4]],
+  ['Nothing on topic?','Use a hub early, not late','A better-connected page is a good plan B at three clicks ({h1.78×}), much less at two ({h1.22×}).',[3,4]]]},
+ {title:'Level 4: one hub, then the topic',text:'Four in ten games start four clicks away, far enough to need a hub. Most others start at three.',moves:[
+  ['4 clicks left','Open with a hub','A better-connected page clearly leads: {h1.81×} against {t1.22×} for the topic.',[2]],
+  ['3, then 2 clicks left','Switch, and don’t go back','The topic leads at three clicks, {t2.27×} against {h1.59×}. At two, better-connected pages even go with slightly lower odds ({h0.90×}).',[3,4]]]},
+ {title:'Level 5: drop the hubs near the end',text:'Four in five games start at least four clicks away. Hubs help at first, then work against you.',moves:[
+  ['4 clicks or more left','Take a hub or stay on topic','Hubs lead at six or more ({h1.80×}). At five and four, it is too close to call. A page that is both is ideal.',[0,1,2]],
+  ['3 clicks left','Switch to the topic','The topic is now clearly ahead: {t2.34×} against {h1.39×}.',[3]],
+  ['2 clicks left','Avoid the hubs','A better-connected page goes with half the odds of getting closer ({h0.51×}), probably because few pages link to these targets. Stay on topic: {t1.92×}.',[4]]]}]
+const colour=s=>s.replace(/\{([ht])([^}]+)\}/g,(_,k,v)=>'<b class="'+(k==='h'?'hub':'topic')+'">'+v+'</b>')
+const panel=document.createElement('div');panel.className='advice';panel.setAttribute('aria-live','polite')
+signalScene.querySelector('.narrative').append(panel)
 controls.forEach((btn,l)=>btn.onclick=()=>{
  selected=l
  controls.forEach((b,i)=>b.setAttribute('aria-pressed',i===l))
- const rows=series[l],first=rows.findIndex(Boolean)
- const compare=i=>'At '+(i===4?'two':'three')+' clicks, the odds ratios are <b>'+rows[i][0][0].toFixed(2)+'×</b> for higher PageRank and <b>'+rows[i][1][0].toFixed(2)+'×</b> for a shared topic.'
- const copy=[['Level '+l,summaries[l]+(first?' At longer distances there were too few on-topic clicks to compare.':'')],['Three clicks away',compare(3)],['Two clicks away',compare(4)]]
- notes.forEach((el,i)=>el.innerHTML=l?'<h4>'+copy[i][0]+'</h4><p>'+copy[i][1]+'</p>':initial[i])
+ // one level: its advice sits next to the chart, which stays where it is on the screen
+ const top=signalAside.getBoundingClientRect().top
+ signalScene.classList.toggle('one-level',l>0)
+ const a=advice[l]
+ panel.innerHTML=a?'<h4>'+a.title+'</h4><p>'+a.text+'</p>'+a.moves.map(m=>'<div class="move"><small>'+m[0]+'</small><strong>'+m[1]+'</strong><p>'+colour(m[2])+'</p></div>').join(''):''
+ panel.querySelectorAll('.move').forEach((el,i)=>{
+  el.onmouseenter=()=>{active=a.moves[i][3];signals(position)}
+  el.onmouseleave=()=>{active=null;signals(position)}
+ })
+ scrollBy({top:signalAside.getBoundingClientRect().top-top,behavior:'instant'})
+ active=null
  signals(position)
+ scenes.forEach(sc=>sc.last=-1);queue()
 })
-/* Odds ratio bars with 95% intervals, drawn from x1, above the road. Stops: distance shown next to each of the three texts. */
+/* Odds ratio bars with 95% intervals, drawn from x1, above the road. All levels: follows the scroll. One level: shows everything at once. */
 function signals(t){
  position=t
- const rows=series[selected],first=rows.findIndex(Boolean),stops=selected?[first,3,4]:[0,2,4],k=Math.min(1,Math.floor(t)),p=stops[k]+(stops[k+1]-stops[k])*ease(t-k),near=Math.round(p)
+ const rows=series[selected],p=selected?4:4*ease(t/2),lit=selected?active||[]:[p]
  odds.setAttribute('viewBox','0 0 760 600')
  odds.setAttribute('aria-label',controls[selected].textContent+' · Odds of getting closer with 95% confidence intervals')
  const x=i=>124+i*128,y=v=>408-(v-.4)*138
  const roadY=i=>492+30*Math.sin(i*Math.PI/2)
- let s='<rect x="'+(x(p)-59)+'" y="14" width="118" height="566" rx="14" fill="#ffffff" opacity=".07"/>'
+ let s=lit.map(q=>'<rect x="'+(x(q)-59)+'" y="14" width="118" height="566" rx="14" fill="#ffffff" opacity=".07"/>').join('')
  for(let v=.5;v<=3.01;v+=.5)s+=line(56,y(v),690,y(v),v===1?white:grid,v===1?1.8:1.2,v===1?'7 7':'')+text(44,y(v)+7,'×'+v,v===1?white:dim,20,'end')
  const ok=rows.map((r,i)=>r?i:-1).filter(i=>i>=0)
  ok.forEach(i=>{
@@ -439,12 +468,12 @@ function signals(t){
  if(ok[0]>0){const m=(64+x(ok[0])-50)/2;s+=text(m,y(1.8),'Too few on-topic',dim,20)+text(m,y(1.8)+25,'clicks to compare',dim,20)}
  let path=''
  for(let i=0;i<=100;i++)path+=(i?'L':'M')+x(i/25)+' '+roadY(i/25)
- s+='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(1-p/4)+'" stroke-width="5" fill="none"/>'
+ s+='<path d="'+path+'" stroke="#355951" stroke-width="27" stroke-linecap="round" fill="none"/><path d="'+path+'" stroke="#9ab8a8" stroke-width="2" stroke-dasharray="6 8" fill="none"/><path d="'+path+'" pathLength="1" stroke="'+mint+'" stroke-dasharray="1" stroke-dashoffset="'+(selected?0:1-p/4)+'" stroke-width="5" fill="none"/>'
  rows.forEach((r,i)=>{
   s+=r?dot(x(i),roadY(i),13,r[2]===1?mint:r[2]===2?iris:'#80958c'):'<circle cx="'+x(i)+'" cy="'+roadY(i)+'" r="13" fill="#123c34" stroke="#80958c" stroke-width="2"/>'
-  s+=text(x(i),562,['6+','5','4','3','2'][i]+' clicks',i===near?mint:white,21)
+  s+=text(x(i),562,['6+','5','4','3','2'][i]+' clicks',lit.some(q=>Math.round(q)===i)?mint:white,21)
  })
- s+='<circle cx="'+x(p)+'" cy="'+roadY(p)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>'
+ s+=lit.map(q=>'<circle cx="'+x(q)+'" cy="'+roadY(q)+'" r="18" fill="none" stroke="'+white+'" stroke-width="2"/>').join('')
  s+=line(712,505,712,452,white,3)+'<path d="M713 452h36l-10 12 10 12h-36z" fill="'+iris+'"/>'+text(726,562,'target',iris,21)
  odds.innerHTML=s
 }
