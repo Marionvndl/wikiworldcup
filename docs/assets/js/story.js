@@ -34,17 +34,6 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
  s+=`<text x="${x0-28}" y="${ly}" transform="rotate(-90 ${x0-28} ${ly})" text-anchor="middle" font-size="14" fill="#5f5d66">Number of games</text>`;
  s+=`<line x1="${x0-12}" x2="${W-x0+36}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
  $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
-/* ---------- Part 2: quiz ---------- */
-const Q=[
- {d:'3 clicks from the target',t:'You are on <b>Fruit</b>. Target: <b>Lemon</b>.',choices:["Citrus", "Agriculture", "United States", "20th century"],ans:0,fb:['Near the target the topic matters most (OR ≈ 2.4 at d = 2–3). <i>Citrus</i> shares the target’s category.','Not now: hubs pay off when you are far away. Close to the target, follow its topic.','A hub is tempting, but with the target this close, stay in its topic.','A big hub, but not the best choice at this distance.']},
- {d:'5+ clicks from the target',t:'You are on <b>Pottery</b>. Target: <b>Quetzal</b> (a bird).',choices:["Clay", "Ancient Greece", "Europe", "Glaze"],ans:2,fb:['Clay is close to nothing in the target’s world. Zoom out first.','A decent hub, but <i>Europe</i> is better connected.','Far from the target: zoom out to a hub. <i>Europe</i> links to almost everything, then you can go for the bird.','Too specific. You need to get “general” first.']},
- {d:'2 clicks from the target',t:'You are on <b>Mozart</b>. Target: <b>Piano</b>.',choices:["Austria", "Classical music", "18th century", "Europe"],ans:1,fb:['A hub, but you’re already near. Stay on topic.','Same topic as the target, one step from <i>Piano</i>.','Well connected, but far from the target’s topic.','Same: hub-first is for far targets only.']}];
-(()=>{let h='',i=0;const root=$('#quiz');
- function draw(){const q=Q[i];root.innerHTML=`<p class="title">Quiz ${i+1}/${Q.length} · ${q.d}</p><p>${q.t}</p><div id="opts"></div><div class="fb" id="fb"></div><button class="chip" id="nxt" style="display:none">Next →</button>`;
-  const names=q.choices;
-  names.forEach((n,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=n;b.onclick=()=>{$$('#opts .opt').forEach(x=>x.disabled=true);b.classList.add(k===q.ans?'good':'bad');if(k!==q.ans)$$('#opts .opt')[q.ans].classList.add('good');$('#fb').innerHTML=q.fb[k];$('#nxt').style.display='inline-block';$('#nxt').textContent=i<Q.length-1?'Next →':'Start again'};$('#opts').appendChild(b)});
-  $('#nxt').onclick=()=>{i=(i+1)%Q.length;draw()}}
- draw()})();
 
 (()=>{const box=document.getElementById('rtb');if(!box)return;
  const COL=['#85daba','#7dcbd3','#ffdc83','#efaf71','#f5a999'];
@@ -101,22 +90,25 @@ const Q=[
  fetch(box.dataset.src).then(r=>r.json()).then(RACE=>{const nice=s=>s.replace(/_/g,' ');const RG=RACE,NM=RG.names.map(nice),A=RG.adj,HUB=new Set(RG.hubs),TOP=RG.tops.map(nice);
  const rev=A.map(()=>[]);A.forEach((l,i)=>l.forEach(j=>rev[j].push(i)));
  const bfs=t=>{const d=new Int16Array(A.length).fill(-1);d[t]=0;const q=[t];for(let k=0;k<q.length;k++){const u=q[k];for(const v of rev[u])if(d[v]<0){d[v]=d[u]+1;q.push(v)}}return d};
- const root=$('#race');let R=1,G=null,cur,path,D,stack,msg='',done=false,gaveUp=false,last={};
+ const root=$('#race');let R=1,G=null,cur,path,D,stack,msg='',done=false,gaveUp=false,help=false,last={};
  const ORD={},POS={};
  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  function pick(r){R=r;if(!ORD[R]||POS[R]>=ORD[R].length){const prev=ORD[R]&&ORD[R][ORD[R].length-1];ORD[R]=shuffle(RG.games.filter(g=>g.r===R));if(prev&&ORD[R].length>1&&ORD[R][0]===prev)ORD[R].push(ORD[R].shift());POS[R]=0}
   G=ORD[R][POS[R]++];restart()}
  function restart(){const g=G;
-  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`Your coach: the target is ${g.d} clicks away at best. ${R>=4?'A hard level: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
+  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`The target is ${g.d} clicks away at best. ${R>=4?'A hard level: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
  const tag=i=>(HUB.has(i)?'hub · ':'')+(RG.cats[i]>=0?TOP[RG.cats[i]]:'');
  const dd=i=>D[i]<0?'∞':D[i];
  function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b style="color:#75e3ae">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
   const n=p.length-1;return `<b class="sans">Coach bot: ${ok?n+' clicks':'did not make it in 20 clicks'}</b><br>${h.join(' → ')}`}
  function shortest(){const r=[G.s];let c=G.s;while(c!==G.t){c=A[c].find(x=>D[x]===D[c]-1);if(c===undefined)break;r.push(c)}return r.map(x=>NM[x]).join(' → ')}
  function draw(){const t=G.t,links=A[cur];
-  const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Level ${r}</button>`).join('')}<button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button></div>
-  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#75e3ae">${NM[t]}</b> · You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
+  const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Level ${r}</button>`).join('')}</div>
+  <div><button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button>${done||gaveUp?'':'<button class="chip" id="rcGive">give up</button>'+(stack.length>1?'<button class="chip" id="rcBack">↩ back</button>':'')}</div>
+  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#75e3ae">${NM[t]}</b>${help&&tag(t)?` <span class="note">(${tag(t)})</span>`:''}<br>You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
   <div class="pathbar">${path.map(x=>x==='<'?'<span>↩</span>':`<span>${NM[x]}</span>`).join(' → ')}</div>`;
+  // only in the help mode: the coach's tip, and the topic / hub label of the links and of the target
+  const tip=help?`<div class="tip" style="margin:12px 0;max-width:none"><b class="sans">Coach’s tip.</b> ${msg}</div>`:'';
   let body;
   if(done||gaveUp){const you=path.length-1,bp=G.coach,bok=G.cok,bot=bp.length-1;let verdict;
    if(gaveUp)verdict=bok?'You gave up; the bot made it.':'You gave up, and so did the bot.';
@@ -124,11 +116,13 @@ const Q=[
    else verdict=you<bot?'You beat the bot!':you===bot?'A draw with the bot.':'The bot was faster this time.';
    body=`<div class="botrow"><div class="card gold"><b class="sans">You: ${gaveUp?'gave up after '+you+(you===1?' click':' clicks'):you+(you===1?' click':' clicks')}</b><br>${path.map(x=>x==='<'?'<span class="note">↩ back</span>':NM[x]).join(' → ')}</div><div class="card maroon">${botHtml()}</div></div>
    <p class="sans" style="font-size:18px;margin:6px 0">${verdict}</p><p class="note" style="margin:0 0 10px">One of the shortest routes (${G.d} clicks): ${shortest()}</p><button class="chip" id="rcAgain">play another level ${R} game</button>`}
-  else body=`<p class="note" style="margin:6px 0">${links.length} links on this page, in the order of the article${stack.length>1?' · <button class="chip" id="rcBack" style="height:30px;line-height:28px">↩ back</button>':''} · <button class="chip" id="rcGive" style="height:30px;line-height:28px">give up</button></p>
-   <div class="gamegrid" style="max-height:330px;overflow:auto">${links.map(l=>`<button class="gamebtn" data-l="${l}">${NM[l]}<span class="t">${tag(l)}</span></button>`).join('')}</div>`;
-  root.innerHTML=head+body+`<div class="tip" style="margin-top:12px">${msg}</div>`;
+  else body=`<button class="help-switch" id="rcHelp" role="switch" aria-checked="${help}"><i aria-hidden="true"></i>Get help from the coaches</button>${tip}
+   <div class="gamegrid" style="max-height:330px;overflow:auto">${links.map(l=>`<button class="gamebtn" data-l="${l}">${NM[l]}${help?`<span class="t">${tag(l)}</span>`:''}</button>`).join('')}</div>
+   <p class="note" style="margin:8px 0 0">${links.length} links on this page, in the order of the article</p>`;
+  root.innerHTML=head+(done||gaveUp?tip:'')+body;
   $$('#race [data-r]').forEach(x=>x.onclick=()=>pick(+x.dataset.r));$('#rcNew').onclick=()=>pick(R);$('#rcRestart').onclick=restart;
   if($('#rcAgain'))$('#rcAgain').onclick=()=>pick(R);
+  if($('#rcHelp'))$('#rcHelp').onclick=()=>{const y=$('#race .gamegrid').scrollTop;help=!help;draw();$('#race .gamegrid').scrollTop=y;$('#rcHelp').focus({preventScroll:true})};
   if($('#rcGive'))$('#rcGive').onclick=()=>{gaveUp=true;msg='Here is how the bot played it.';draw()};
   if($('#rcBack'))$('#rcBack').onclick=()=>{stack.pop();cur=stack[stack.length-1];path.push('<');msg=`Back on ${NM[cur]} (${dd(cur)} left).`;draw()};
   $$('#race .gamebtn').forEach(x=>x.onclick=()=>{const l=+x.dataset.l,before=D[cur],after=D[l];

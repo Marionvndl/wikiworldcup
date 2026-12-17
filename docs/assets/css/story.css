@@ -1033,3 +1033,10 @@ body main #lexicon{border-top:none}
 .sameMap #cellinfo{padding:12px 15px;background:#ffffff07;min-height:96px;font-size:17px}
 .sameMap summary{cursor:pointer}
 @media(max-width:530px){.sameMap #matrix{gap:2px;font-size:clamp(11px,3.25vw,15px)}.sameMap #matrix>span:not(.sparse){font-size:.86em}.sameMap .mapKey{font-size:12px;gap:5px}.sameMap #cellinfo{font-size:15px;min-height:114px}.sameMap .mapCue{font-size:15px}}
+
+/* Race the coach bot: the on / off switch of the coaches' help */
+.help-switch{display:flex;align-items:center;gap:12px;margin:18px 0 14px;padding:0;border:0;background:none;color:var(--gold);font-size:17px;font-weight:600;cursor:pointer}
+.help-switch i{flex:none;position:relative;width:46px;height:26px;border:1px solid var(--gold);border-radius:999px;transition:background .25s}
+.help-switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--gold);transition:transform .25s,background .25s}
+.help-switch[aria-checked=true] i{background:var(--gold)}
+.help-switch[aria-checked=true] i::after{transform:translateX(20px);background:var(--pine)}
