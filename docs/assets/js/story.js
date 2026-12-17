@@ -517,15 +517,21 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 
 ;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const samples=[[66,33],[271,141],[928,559],[1782,1160],[4502,3576],[1428,408],[3648,1495],[8178,4224],[7321,4462],[5362,3754],[3291,805],[2509,858],[1210,644],[494,287],[120,87],[1073,156],[77,22],[6,4],[1,1]],choices=all('#distanceChoice button')
-function compare(i){
- choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- const row=samples.slice(i*5,i*5+5),rates=row.map(([n,w])=>100*w/n)
- $('#rankPlot').innerHTML=row.map(([n,w],j)=>'<div><b>'+rates[j].toFixed(1)+'%</b><i style="height:'+rates[j]+'%"></i><small>'+n.toLocaleString('en-US')+'</small></div>').join('')
- $('#rankResult').innerHTML='At '+(i+2)+' clicks, the gap is <b>'+(rates[4]-rates[0]).toFixed(1)+' percentage points</b> between the lowest and highest groups.'
+const samples=[[66, 33], [271, 141], [928, 559], [1782, 1160], [4502, 3576], [1428, 408], [3648, 1495], [8178, 4224], [7321, 4462], [5362, 3754], [3291, 805], [2509, 858], [1210, 644], [494, 287], [120, 87], [1073, 156], [77, 22], [6, 4], [1, 1]]
+const buttons=all('#matrix button')
+function heat(i){
+ const start=i-i%5, [n,w]=samples[i], [base,won]=samples[start]
+ const gap=100*(w/n-won/base)
+ for(const el of buttons){
+  const k=Number(el.dataset.index)
+  el.setAttribute('aria-pressed',k===i)
+  el.classList.toggle('ref',k===start&&k!==i)
+ }
+ const fmt=x=>x.toLocaleString('en-US')
+ $('#cellinfo').innerHTML='<b>'+['2','3','4','5+'][start/5]+' clicks · '+['Lowest','Second','Middle','Fourth','Highest'][i%5]+' PageRank group</b><br>'+fmt(w)+' wins in '+fmt(n)+' attempts. '+(i===start?'This is the reference group for this row.':'<strong>'+Math.abs(gap).toFixed(1)+' percentage points '+(gap>=0?'above':'below')+'</strong> the lowest group in this row.')
 }
-choices.forEach((b,i)=>b.onclick=()=>compare(i))
-compare(1)
+buttons.forEach(el=>el.onclick=el.onfocus=()=>heat(+el.dataset.index))
+heat(9)
 const root=$('#umbrella'),svg=root.querySelector('svg')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function flow(){
