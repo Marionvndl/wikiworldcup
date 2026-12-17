@@ -3,16 +3,16 @@
 # photo: file name in assets/images/ (e.g. maria.jpg). Leave empty to show the initial.
 - name: "Maria"
   role: Coach · difficulty levels
-  photo: ""
+  photo: "maria.jpg"
 - name: "Mateus"
   role: Coach · path strategy
   photo: ""
 - name: "Marion"
   role: Coach
-  photo: ""
+  photo: "marion.jpg"
 - name: "Eve"
   role: Coach
-  photo: ""
+  photo: "eve.jpg"
 - name: "Madeleine"
   role: Coach
-  photo: ""
+  photo: "madeleine.jpg"
