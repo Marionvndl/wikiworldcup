@@ -365,16 +365,19 @@ for(const [dist,pr,w,num] of matrix)for(let i=0;i<num;i++){
  const r=Math.sqrt(rand()),ang=total++*2.39996323
  dots[w].push([390+325*r*Math.cos(ang),260+218*r*Math.sin(ang),...place(dist-2,4,w),...place(pr-1,10,w),rand()*.24,1.53*Math.sqrt(138*376/rates[dist-2][0]),1.53*Math.sqrt(55*376/rates[pr+3][0])])
 }
-/* "Win rate by shortest path": once the dots have settled, the four bars share the fine weave of the 3-click bar (the one with the most games) */
-const weave=document.createElement('canvas');weave.width=cv.width;weave.height=cv.height
-if(ctx){
- const g=weave.getContext('2d'),[num,win,p]=rates[1],w=710/4*.78,cols=Math.round(Math.sqrt(num*w/376)),pitch=p*376/Math.ceil(win/cols),side=1.53*Math.sqrt(138*376/num)
- for(let i=0;i<4;i++)for(let won=0;won<2;won++){
-  const height=(won?rates[i][2]:1-rates[i][2])*376,n=Math.round(height/pitch)
+/* Once the dots have settled, the bars of both charts (shortest path, then target PageRank) share the fine weave of the 3-click bar, the one with the most games */
+const weaves=[[4,0],[10,4]].map(([n,first])=>{
+ const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height
+ const g=c.getContext('2d');if(!g)return c
+ const [num,win,p]=rates[1],w4=710/4*.78,cols4=Math.round(Math.sqrt(num*w4/376)),pitch=p*376/Math.ceil(win/cols4),side=1.53*Math.sqrt(138*376/num)
+ const w=710/n*.78,cols=Math.round(w*cols4/w4)
+ for(let i=0;i<n;i++)for(let won=0;won<2;won++){
+  const rate=rates[first+i][2],height=(won?rate:1-rate)*376,rows=Math.round(height/pitch)
   g.fillStyle=won?mint:iris
-  for(let r=0;r<n;r++)for(let c=0;c<cols;c++)g.fillRect((center(i,4)+((c+.5)/cols-.5)*w)*2-side/2,((won?437:61)+(won?-1:1)*height*(r+.5)/n)*2-side/2,side,side)
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++)g.fillRect((center(i,n)+((k+.5)/cols-.5)*w)*2-side/2,((won?437:61)+(won?-1:1)*height*(r+.5)/rows)*2-side/2,side,side)
  }
-}
+ return c
+})
 function regroup(t){
  const step=t>1?1:0,move=ease((t-step-.1)/.8),n=step?10:4
  const progress=step+move,mode=progress<.55?0:progress<1.5?1:2
@@ -382,8 +385,8 @@ function regroup(t){
  phase.style.color=["#fff7dc","#8cdad3","#ffdc83"][mode];phase.textContent=['42,267 attempts','Win rate by shortest path','Win rate by target PageRank'][mode]
  if(ctx){
  ctx.clearRect(0,0,1560,1040)
- const woven=step?1-ease(move/.15):ease((move-.8)/.2)
- ctx.globalAlpha=1-woven
+ const leaving=step?1-ease(move/.15):0,settled=ease((move-.8)/.2) // weave fading out of the first chart, weave fading in
+ ctx.globalAlpha=1-leaving-settled
  for(let w=0;w<2;w++){
  ctx.fillStyle=w?mint:iris
  for(const d of dots[w]){
@@ -391,7 +394,9 @@ function regroup(t){
  const x=lerp(d[a],d[a+2],k),y=lerp(d[a+1],d[a+3],k)-Math.sin(Math.PI*k)*d[6]*130
  const r=lerp(step?d[7]:2.9,step?d[8]:d[7],k);ctx.fillRect(x*2-r/2,y*2-r/2,r,r)
  }}
- ctx.globalAlpha=woven;if(woven)ctx.drawImage(weave,0,0);ctx.globalAlpha=1
+ if(leaving){ctx.globalAlpha=leaving;ctx.drawImage(weaves[0],0,0)}
+ if(settled){ctx.globalAlpha=settled;ctx.drawImage(weaves[step],0,0)}
+ ctx.globalAlpha=1
  }
  const strength=1-Math.abs(progress-Math.round(progress))*2
  let s=''
