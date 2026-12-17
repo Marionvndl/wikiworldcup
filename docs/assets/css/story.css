@@ -1014,3 +1014,22 @@ body main #lexicon{border-top:none}
 
 .compare small{display:block;color:var(--muted);line-height:1.4;font-size:15px}
 @media(max-width:819px){.outcomes{display:block}.outcomes figure{max-width:490px;margin:36px auto}}
+
+.sameMap{width:100%;max-width:760px;margin:42px auto;--stub:1fr}
+.sameMap figcaption,.mapCue{text-align:center}
+.sameMap .mapCue,.sameMap details,.sameMap details p{font-size:16px;line-height:1.45;color:var(--muted);margin:10px auto}
+.sameMap .mapAxis{color:var(--gold);text-align:center;margin:26px 0 0 16.67%;font-size:16px}
+.sameMap #matrix{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px auto 0;font-size:clamp(13px,1.7vw,18px)}
+.sameMap #matrix b{text-align:center;color:var(--ink);font-weight:600}
+.sameMap #matrix>span:not(.sparse){color:var(--muted);font-size:.88em;padding-bottom:5px}
+.sameMap #matrix button,.sameMap .sparse{min-height:clamp(46px,5.6vw,62px);border:none;border-radius:4px;display:grid;place-items:center}
+.sameMap #matrix button{font-size:inherit}
+.sameMap #matrix button.ref{outline:1px dashed var(--fg);outline-offset:-5px}
+.sameMap #matrix button:focus-visible{outline:3px solid #fff;outline-offset:0}
+.sameMap .sparse{background:repeating-linear-gradient(-45deg,#ffffff10 0 2px,transparent 2px 7px);color:var(--muted)}
+.sameMap .mapKey{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin:16px auto 24px}
+.mapKey i{width:22%;height:9px;background:linear-gradient(90deg,#154b41,#c1efc0)}
+.mapKey span:last-child{margin-left:12px}
+.sameMap #cellinfo{padding:12px 15px;background:#ffffff07;min-height:96px;font-size:17px}
+.sameMap summary{cursor:pointer}
+@media(max-width:530px){.sameMap #matrix{gap:2px;font-size:clamp(11px,3.25vw,15px)}.sameMap #matrix>span:not(.sparse){font-size:.86em}.sameMap .mapKey{font-size:12px;gap:5px}.sameMap #cellinfo{font-size:15px;min-height:114px}.sameMap .mapCue{font-size:15px}}
