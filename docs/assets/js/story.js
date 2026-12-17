@@ -36,12 +36,12 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
  $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
 /* ---------- Part 2: quiz ---------- */
 const Q=[
- {d:'3 clicks from the target',t:'Target: <b>Lemon</b>. You are on <b>Fruit</b>. Links: <i>Citrus</i> · <i>Agriculture</i> · <i>United States</i> · <i>20th century</i>.',ans:0,fb:['Near the target the topic matters most (OR ≈ 2.4 at d = 2–3). <i>Citrus</i> shares the target’s category.','Not now: hubs pay off when you are far away. Close to the target, follow its topic.','A hub is tempting, but with the target this close, stay in its topic.','A big hub, but not the best choice at this distance.']},
- {d:'5+ clicks from the target',t:'Target: <b>Quetzal</b> (a bird). You are on <b>Pottery</b>. Links: <i>Clay</i> · <i>Ancient Greece</i> · <i>Europe</i> · <i>Glaze</i>.',ans:2,fb:['Clay is close to nothing in the target’s world. Zoom out first.','A decent hub, but <i>Europe</i> is better connected.','Far from the target: zoom out to a hub. <i>Europe</i> links to almost everything, then you can go for the bird.','Too specific. You need to get “general” first.']},
- {d:'2 clicks from the target',t:'Target: <b>Piano</b>. You are on <b>Mozart</b>. Links: <i>Austria</i> · <i>Classical music</i> · <i>18th century</i> · <i>Europe</i>.',ans:1,fb:['A hub, but you’re already near. Stay on topic.','Same topic as the target, one step from <i>Piano</i>.','Well connected, but far from the target’s topic.','Same: hub-first is for far targets only.']}];
+ {d:'3 clicks from the target',t:'You are on <b>Fruit</b>. Target: <b>Lemon</b>.',choices:["Citrus", "Agriculture", "United States", "20th century"],ans:0,fb:['Near the target the topic matters most (OR ≈ 2.4 at d = 2–3). <i>Citrus</i> shares the target’s category.','Not now: hubs pay off when you are far away. Close to the target, follow its topic.','A hub is tempting, but with the target this close, stay in its topic.','A big hub, but not the best choice at this distance.']},
+ {d:'5+ clicks from the target',t:'You are on <b>Pottery</b>. Target: <b>Quetzal</b> (a bird).',choices:["Clay", "Ancient Greece", "Europe", "Glaze"],ans:2,fb:['Clay is close to nothing in the target’s world. Zoom out first.','A decent hub, but <i>Europe</i> is better connected.','Far from the target: zoom out to a hub. <i>Europe</i> links to almost everything, then you can go for the bird.','Too specific. You need to get “general” first.']},
+ {d:'2 clicks from the target',t:'You are on <b>Mozart</b>. Target: <b>Piano</b>.',choices:["Austria", "Classical music", "18th century", "Europe"],ans:1,fb:['A hub, but you’re already near. Stay on topic.','Same topic as the target, one step from <i>Piano</i>.','Well connected, but far from the target’s topic.','Same: hub-first is for far targets only.']}];
 (()=>{let h='',i=0;const root=$('#quiz');
  function draw(){const q=Q[i];root.innerHTML=`<p class="title">Quiz ${i+1}/${Q.length} · ${q.d}</p><p>${q.t}</p><div id="opts"></div><div class="fb" id="fb"></div><button class="chip" id="nxt" style="display:none">Next →</button>`;
-  const names=[...q.t.matchAll(/<i>(.*?)<\/i>/g)].map(m=>m[1]);
+  const names=q.choices;
   names.forEach((n,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=n;b.onclick=()=>{$$('#opts .opt').forEach(x=>x.disabled=true);b.classList.add(k===q.ans?'good':'bad');if(k!==q.ans)$$('#opts .opt')[q.ans].classList.add('good');$('#fb').innerHTML=q.fb[k];$('#nxt').style.display='inline-block';$('#nxt').textContent=i<Q.length-1?'Next →':'Start again'};$('#opts').appendChild(b)});
   $('#nxt').onclick=()=>{i=(i+1)%Q.length;draw()}}
  draw()})();
@@ -272,7 +272,10 @@ function intro(){
  if(!reduce)sky.style.transform='scale('+(1+zoom*.08+out*.3)+')'
  marks.forEach((g,i)=>g.style.opacity=smooth((zoom-i*.12)*2))
  seals.style.opacity=out
- seals.querySelectorAll('span').forEach((g,i)=>g.style.transform='translateY('+((1-smooth((t-1.1-i*.08)/.5))*90)+'px)')
+ seals.querySelectorAll('.coach').forEach((g,i)=>{
+ const a=reduce?out:smooth((t-1.15-i*.08)/.55)
+ g.style.opacity=a;g.style.transform='translateY('+((1-a)*55)+'px) scale('+(0.85+a*.15)+')'
+})
 }
 const meter=$('nav i'),links=all('nav a:not(.brand)'),sections=links.map(a=>$(a.hash))
 let req=0
@@ -500,20 +503,16 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 
 ;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const data=[[66,33],[271,141],[928,559],[1782,1160],[4502,3576],[1428,408],[3648,1495],[8178,4224],[7321,4462],[5362,3754],[3291,805],[2509,858],[1210,644],[494,287],[120,87],[1073,156],[77,22],[6,4],[1,1]],rate=i=>data[i][1]/data[i][0]*100,fmt=n=>n.toLocaleString('en-US')
-function heat(i){
- const r=Math.floor(i/5),[n,w]=data[i],gap=rate(i)-rate(r*5)
- all('#matrix button').forEach(b=>{const j=+b.dataset.index;b.setAttribute('aria-pressed',i===j);b.classList.toggle('ref',j===r*5&&i!==j)})
- $('#cellinfo').innerHTML='<b>'+['2','3','4','5+'][r]+' clicks · '+['Lowest PageRank','Q2','Q3','Q4','Highest PageRank'][i%5]+'</b><br>'+fmt(w)+' wins in '+fmt(n)+' attempts. '+(i%5?Math.abs(gap).toFixed(1)+' percentage points '+(gap>0?'above':'below')+' the lowest group at this distance.':'Choose another cell in this row to measure the difference.')
+const samples=[[66,33],[271,141],[928,559],[1782,1160],[4502,3576],[1428,408],[3648,1495],[8178,4224],[7321,4462],[5362,3754],[3291,805],[2509,858],[1210,644],[494,287],[120,87],[1073,156],[77,22],[6,4],[1,1]],choices=all('#distanceChoice button')
+function compare(i){
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ const row=samples.slice(i*5,i*5+5),rates=row.map(([n,w])=>100*w/n)
+ $('#rankPlot').innerHTML=row.map(([n,w],j)=>'<div><b>'+rates[j].toFixed(1)+'%</b><i style="height:'+rates[j]+'%"></i><small>'+n.toLocaleString('en-US')+'</small></div>').join('')
+ $('#rankResult').innerHTML='At '+(i+2)+' clicks, the gap is <b>'+(rates[4]-rates[0]).toFixed(1)+' percentage points</b> between the lowest and highest groups.'
 }
-all('#matrix button').forEach(b=>{b.onclick=b.onfocus=()=>heat(+b.dataset.index)})
-heat(9)
-
+choices.forEach((b,i)=>b.onclick=()=>compare(i))
+compare(1)
 const root=$('#umbrella'),svg=root.querySelector('svg')
-svg.innerHTML=all('#umbrella span').map((_,i)=>{
- const x=77.5+155*i,d='M310 0 C310 71 '+x+' 50 '+x+' 122'
- return '<g fill="none" stroke-width="2.5"><path d="'+d+'"/><path class="lit" pathLength="1" stroke-dasharray="1" d="'+d+'"/></g>'
-}).join('')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function flow(){
  const top=svg.getBoundingClientRect().top
