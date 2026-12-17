@@ -153,11 +153,15 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
   grey+=band(d.y+d.g,q1,rh-d.g,'#b5b1bb',.42,d);q1+=rh-d.g;hubs+=band(d.y,q0,d.g,d.col,.78,d);q0+=d.g;
   lab+=`<g data-k="k${d.i}" data-t="${d.t}"><rect x="0" y="${d.y-3}" width="${x1+nw}" height="${rh+6}" fill="transparent"/><rect x="${x1}" y="${d.y}" width="${nw}" height="${rh}" fill="#cfccd4"/><rect x="${x1}" y="${d.y}" width="${nw}" height="${d.g}" fill="${d.col}"/><text x="${x1-64}" y="${d.y+16}" text-anchor="end" font-size="15" font-weight="600" fill="${ink}">${d.name}</text><text x="${x1-64}" y="${d.y+32}" text-anchor="end" font-size="13" fill="${mu}">${d.ex}</text><text x="${x1-12}" y="${d.y+25}" text-anchor="end" font-size="18" font-weight="600" fill="${d.strong?ink:mu}">${Math.round(100*d.h/d.n)}%</text></g>`});
  const c0=y0+G/2,c1=y1+N/2;
- lab+=`<rect x="${x2}" y="${y0}" width="${nw}" height="${G}" fill="${C.maroon}"/><text x="${tx}" y="${c0-4}" font-size="19" font-weight="600" fill="${C.maroon}">A hub</text><text x="${tx}" y="${c0+16}" font-size="14" fill="${mu}">only 10% of</text><text x="${tx}" y="${c0+34}" font-size="14" fill="${mu}">all articles</text>`
-  +`<rect x="${x2}" y="${y1}" width="${nw}" height="${N}" fill="#b5b1bb"/><text x="${tx}" y="${c1-4}" font-size="19" font-weight="600" fill="${mu}">Not a hub</text><text x="${tx}" y="${c1+16}" font-size="14" fill="${mu}">90% of all articles</text>`;
+ lab+=`<g data-end="hub"><rect x="${x2}" y="${y0}" width="${W-x2}" height="${G}" fill="transparent"/><rect x="${x2}" y="${y0}" width="${nw}" height="${G}" fill="${C.maroon}"/><text x="${tx}" y="${c0-4}" font-size="19" font-weight="600" fill="${C.maroon}">A hub</text><text x="${tx}" y="${c0+16}" font-size="14" fill="${mu}">10% of all articles</text></g>`
+  +`<g data-end="not"><rect x="${x2}" y="${y1}" width="${W-x2}" height="${N}" fill="transparent"/><rect x="${x2}" y="${y1}" width="${nw}" height="${N}" fill="#b5b1bb"/><text x="${tx}" y="${c1-4}" font-size="19" font-weight="600" fill="${mu}">Not a hub</text><text x="${tx}" y="${c1+16}" font-size="14" fill="${mu}">90% of all articles</text></g>`;
  box.innerHTML=`<svg viewBox="0 0 ${W} ${top+H+6}" role="img" aria-label="Share of hubs for each kind of title: ${D.map(d=>d.name+' '+Math.round(100*d.h/d.n)+'%').join(', ')}">${grey+hubs+lab}</svg>`;bindTips('#chHub');
- /* hovering a kind of title brings out its ribbons */
- const s=box.firstChild;s.querySelectorAll('[data-k]').forEach(g=>{g.addEventListener('mouseenter',()=>{s.classList.add('on');s.querySelectorAll('.'+g.dataset.k).forEach(p=>p.classList.add('hi'))});g.addEventListener('mouseleave',()=>{s.classList.remove('on');s.querySelectorAll('.hi').forEach(p=>p.classList.remove('hi'))})})})();
+ /* hovering a kind of title brings out its two ribbons; a ribbon: that ribbon, its kind and where it ends; “A hub” or “Not a hub”: every ribbon that ends there */
+ const s=box.firstChild;
+ const show=els=>{s.classList.add('on');els.forEach(e=>e.classList.add('hi'))},hide=()=>{s.classList.remove('on');s.querySelectorAll('.hi').forEach(e=>e.classList.remove('hi'))};
+ const kinds=[...s.querySelectorAll('[data-k]')],ends=[...s.querySelectorAll('[data-end]')],endOf=p=>ends[p.getAttribute('fill')==='#b5b1bb'?1:0],on=(e,f)=>{e.addEventListener('mouseenter',()=>show(f()));e.addEventListener('mouseleave',hide)};
+ kinds.forEach(g=>{const own=[...s.querySelectorAll('path.'+g.dataset.k)];on(g,()=>[g,...own,...own.map(endOf)]);own.forEach(p=>on(p,()=>[g,p,endOf(p)]))});
+ ends.forEach(e=>on(e,()=>{const own=[...s.querySelectorAll('path')].filter(p=>endOf(p)===e);return[e,...own,...kinds.filter(g=>own.some(p=>p.classList.contains(g.dataset.k)))]}))})();
 
 /* ===== Step 2b: route finder; Step 2c: listed share ===== */
 (()=>{const K=NEW.cards;$('#fdChips').innerHTML=K.map((c,i)=>`<button class="chip${i?'':' on'}" data-m="${i}">${c.k}</button>`).join('');
