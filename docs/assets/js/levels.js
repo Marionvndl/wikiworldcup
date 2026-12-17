@@ -2,7 +2,7 @@
 const picks=document.querySelectorAll('#dc-quiz button');
 picks.forEach(b=>b.onclick=()=>{
  picks.forEach(p=>p.setAttribute('aria-pressed',String(b===p)));
- document.querySelector('#dc-reveal').innerHTML='<b>'+(b.dataset.game==='1'?'You picked the easier game.':'The model favours Coal.')+'</b> From Athena, the predicted win rate is 71.9% for Coal (level 1) and 30.4% for Anteater (level 5). What explains the gap between two equally long routes?';
+ document.querySelector('#dc-reveal').innerHTML='<b>'+(b.dataset.game==='1'?'You picked the predicted favourite.':'The model gives Solar System the edge.')+'</b> From Canada, the committee estimates a 70.8% chance of reaching Solar System (level 1) and 39.4% for Batman (level 4). Solar System has nearly ten times the PageRank of Batman. How does that help explain the difference?';
 });
 })();;(()=>{
 const chart=document.querySelector('#dc-flow'),note=document.querySelector('#dc-info');
@@ -67,7 +67,9 @@ buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.level)=
 get('summary').textContent=format(shown.length)+' of 26,019 pairs  ·  '+[2,3,4,5].map(d=>(d===5?'5+':d)+' clicks: '+format(shown.filter(p=>Math.min(5,p[5])===d).length)).join('   /   ');
 marks();
 if(!shown.length)info('No matching pairs','Try a different target or clear the level filter.');
-else info(term||level?'Matching pairs by level':'Hover over a point or tap it to see the game.',term||level?buttons.map((_,i)=>'Level '+(i+1)+': '+format(shown.filter(p=>p[2]===i+1).length)).join('   ·   '):'Select a level to isolate its games, or search for a target to compare starting pages.');
+else if(level)info('Level '+level+' · '+format(shown.length)+' matching pairs','Hover over a point or tap it to see the start, target and predicted chance of winning.');
+else if(term)info('Matching pairs by level',buttons.map((_,i)=>{const n=shown.filter(p=>p[2]===i+1).length;return n?'Level '+(i+1)+' · '+format(n):''}).filter(Boolean).join('   /   '));
+else info('Hover over a point or tap it to see the game.','Select a level to isolate its games, or search for a target to compare starting pages.');
 }
 buttons.forEach(b=>b.onclick=()=>{const n=Number(b.dataset.level);level=level===n?0:n;update()});
 input.oninput=()=>{suggest();update()};

@@ -358,3 +358,42 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
 #difficulty .dc-compare svg{width:100%}
 @media(max-width:900px){#difficulty .dc-compare{grid-template-columns:1fr;gap:20px}}
 @media(max-width:520px){#difficulty .dc-compare{display:block}#difficulty .dc-compare svg+svg{margin-top:24px}}
+
+/* Qualifying rounds */
+#difficulty .lv-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;margin:28px 0}
+#difficulty .lv-heat{grid-template-columns:2fr 3fr}
+#difficulty .lv-split>*{min-width:0;margin:0}
+#difficulty .lv-split :is(h3,p):first-child{margin-top:0}
+#difficulty .lv-heat .dc-scroll svg{min-width:0}
+#difficulty .lv-heat svg text{font-size:18px}
+#difficulty .lv-heat svg text[font-size="18"]{font-size:20px;font-weight:600}
+#difficulty :is(.lv-features,.lv-rounds){display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:28px 0;padding:0;list-style:none}
+#difficulty .lv-features>div{border-top:2px solid var(--line);padding-top:12px}
+#difficulty .lv-features>div:nth-child(-n+2){border-color:var(--accent)}
+#difficulty .lv-features strong{display:inline-block;color:var(--accent);font-size:14px;margin-left:12px}
+#difficulty .lv-features p{font-size:16px;margin:5px 0 0}
+#difficulty .lv-key{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:15px}
+#difficulty .lv-key i{display:inline-block;background:#135029;width:24px;height:11px;margin-right:8px}
+#difficulty .lv-key span+span i{width:4px;height:18px;background:#e3b23c;vertical-align:middle}
+#difficulty .lv-rounds{grid-template-columns:repeat(5,1fr);margin-bottom:14px}
+#difficulty .lv-rounds li{display:grid;gap:3px;border-top:1px solid var(--line);padding:12px 0}
+#difficulty .lv-rounds strong{font:600 36px/1.3 var(--display);color:var(--accent);margin-top:10px}
+#difficulty .lv-rounds div{height:8px;background:#e8eee9;margin-bottom:6px}
+#difficulty .lv-rounds i{display:block;height:100%;background:var(--accent)}
+#difficulty .lv-rounds span{font-size:16px}
+#difficulty .lv-note,#difficulty .lv-rounds small{font-size:14px;color:var(--muted)}
+@media(min-width:600px){#difficulty #chRate svg text{font-size:21px}}
+@media(max-width:880px){
+ #difficulty .lv-split{grid-template-columns:1fr;gap:12px}
+ #difficulty .lv-split .ratings{max-width:480px;margin:auto}
+ #difficulty .lv-rounds{grid-template-columns:1fr;gap:0}
+ #difficulty .lv-rounds li{grid-template-columns:1fr 1.3fr auto;align-items:center;column-gap:10px}
+ #difficulty .lv-rounds strong{grid-row:1;grid-column:3;margin:0;font-size:26px}
+ #difficulty .lv-rounds div{grid-row:1;grid-column:2;margin:0}
+ #difficulty .lv-rounds small{grid-column:2/4;text-align:right}
+}
+@media(max-width:600px){
+ #difficulty .lv-features,#difficulty .dc-picks{grid-template-columns:1fr}
+ #difficulty .lv-heat .dc-scroll svg{min-width:470px}
+ #difficulty .lv-rounds span{font-size:14px;white-space:nowrap}
+}
