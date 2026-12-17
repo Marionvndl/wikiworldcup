@@ -27,11 +27,12 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
 
 /* difficulty ratings given by players after a finished game (counts of the "rating" column of paths_finished.tsv; 22,817 finished games have no rating) */
 (()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']],tot=D.reduce((a,d)=>a+d[2],0);
- const small=innerWidth<600,W=small?360:720,bw=small?54:92,gap=small?14:40,x0=(W-5*bw-4*gap)/2,top=34,base=284;let s=`<clipPath id="rateClip"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath>`;
+ const small=innerWidth<600,W=small?384:720,bw=small?54:92,gap=small?14:40,x0=(W-5*bw-4*gap)/2+12,top=34,base=284,ly=(top+base)/2;let s=`<clipPath id="rateClip"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath>`;
  D.forEach(([r,l,n,c],i)=>{const x=x0+i*(bw+gap),h=(base-top)*n/8792,y=base-h,t=n.toLocaleString('en-US');
   s+=`<g clip-path="url(#rateClip)"><rect x="${x}" y="${y}" width="${bw}" height="${h+8}" rx="5" fill="${c}" data-t="<b>Rating ${r}${l?` (${l})`:''}</b><br>${t} ratings, ${Math.round(100*n/tot)}% of all ratings"/></g><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b1a1f">${t}</text><text x="${x+bw/2}" y="${base+26}" text-anchor="middle" font-size="19" font-weight="500" fill="#1b1a1f">${r}</text>`;
   if(l)s+=`<text x="${x+bw/2}" y="${base+46}" text-anchor="middle" font-size="14" fill="#5f5d66">${l}</text>`});
- s+=`<line x1="${x0-12}" x2="${W-x0+12}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
+ s+=`<text x="${x0-28}" y="${ly}" transform="rotate(-90 ${x0-28} ${ly})" text-anchor="middle" font-size="14" fill="#5f5d66">Number of games</text>`;
+ s+=`<line x1="${x0-12}" x2="${W-x0+36}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
  $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
 /* ---------- Part 2: quiz ---------- */
 const Q=[
@@ -309,8 +310,8 @@ function dotBar(el,index,ink,step){
 }
 let k=0
 all('.dc-compare svg').forEach((g,i)=>g.querySelectorAll('g rect').forEach(el=>dotBar(el,k++,i?mint:gold,4.7)))
-const ratings=['#8ed4b7','#a9dfbb','#cfddb2','#ffde92','#ffba6f']
-all('#chRate rect[data-t]').forEach((el,i)=>dotBar(el,k++,ratings[i],7))
+const ratingInk='#ffde92' // same colour for the five rating bars
+all('#chRate rect[data-t]').forEach((el,i)=>dotBar(el,k++,ratingInk,7))
 all('#chOdds g[data-t] rect').forEach(el=>dotBar(el,k++,el.getAttribute('fill'),4.4))
 all('#chNext,#chListed,#chSections').forEach(box=>box.querySelectorAll('rect[data-t]').forEach(el=>{
  for(const a of [...el.querySelectorAll('animate')]){el.setAttribute(a.getAttribute('attributeName'),a.getAttribute('to'));a.remove()}
