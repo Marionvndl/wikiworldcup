@@ -186,18 +186,19 @@ title: Welcome
 
   <h3>a) Path vs difficulty</h3>
 <p>During a game, a player sees only titles: the title of the target, and the titles of the links on the page. So we asked ourselves two questions. What useful information can a player draw from what they are given? And how can they use it to choose their clicks?</p>
-<h4 class="step">Step 1: read the PageRank in the title</h4>
-  <p>The PageRank of an article, that is how well connected it is, stays hidden during the game. But the title gives part of it away: some kinds of titles have a much higher PageRank than others.</p>
-  <div class="fig">
-    <p class="title">What the title of a well-connected article looks like</p>
-    <div id="chTitle"></div>
-    <div class="cap">Linear regression of the PageRank (log scale) of the 4,604 articles on what can be read in their title, and on their Wikispeedia topic. Bar: how many times higher the PageRank is with this feature, all other features being equal. Not shown: People, IT, Everyday life, “List of…”, Language and literature, Science, Music, Design and Technology (×1.0 to ×1.3). These clues are only a hint: together, they explain about a quarter of the differences in PageRank between articles (cross-validated R² = 0.26).</div>
+<h4 class="step">Step 1: know what a hub looks like</h4>
+  <p>During a game, nothing tells you which links are hubs: you only see their titles. But they can give you hints: a century or a country is often a hub, a person almost never.</p>
+  <div class="fig hubfig">
+    <p class="title">Which titles are hubs?</p>
+    <p class="note">Share of hubs for each kind of title. In colour: the hubs. In grey: the others.</p>
+    <div class="scroll" id="chHub"></div>
+    <div class="cap">Hub: one of the 10% of articles with the highest PageRank. Every kind is drawn at the same height, whatever its size (7 continents, 676 people): compare the coloured shares, not the height of “A hub” and “Not a hub”. Hover for the real counts.</div>
   </div>
-  <div class="tip"><b class="sans">Coach’s tip.</b> Titles of well-connected articles are short and general: a century, a country, a language, a big institution or concept (<i>United Nations</i>, <i>Euro</i>, <i>Christianity</i>). Long titles, parentheses and digits (except in centuries) point to something specific, and usually less connected: <i>Hurricane John (2006)</i>, <i>Pere Marquette 1225</i>, <i>Ben-Hur (1959 film)</i>. To train, read up on the kinds of articles that are often poorly connected: birds, dinosaurs, a single novel or film, an individual storm, an obscure railway engine.</div>
+  <div class="tip"><b class="sans">Coach’s tip.</b> Look for titles that name <b>something big and general</b>: a continent, a well-known country, a century. No luck? A <b>short title</b> is a small plus, and a title of three words or more is rarely a hub (2%).</div>
 
 <h4 class="step">Step 2: choose your clicks according to the distance</h4>
 <p>Remember <a href="#difficulty">Part 1</a>: the better connected the target, the shorter the path to it. So by reading the PageRank of the target in its title, you also get an idea of how far you are. And that matters, because the best click is not the same far from the target and close to it.</p>
-<p><b>Far from the target</b> (4 clicks or more), your safest bet is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: centuries, countries, languages, big institutions. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
+<p><b>Far from the target</b> (4 clicks or more), your safest bet is a click on a <b>hub</b>, a very well-connected page. You can spot hubs from their titles too, as in Step 1: centuries, countries, languages. <b>Close to the target</b> (2 or 3 clicks), the best click is a page <b>in the target’s topic</b>: at 2 clicks, it more than doubles your odds of getting closer.</p>
   <div class="fig">
     <p class="title">How much each kind of click raises your odds of getting closer</p>
     <div id="chOdds"></div>

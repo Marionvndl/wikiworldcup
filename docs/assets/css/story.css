@@ -397,3 +397,11 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
  #difficulty .lv-heat .dc-scroll svg{min-width:470px}
  #difficulty .lv-rounds span{font-size:14px;white-space:nowrap}
 }
+
+/* ===== Step 1: what a hub looks like ===== */
+.hubfig .note{margin:0 0 12px}
+.hubfig .scroll{overflow-x:auto}
+.hubfig svg{width:100%;min-width:640px;max-width:none}
+.hubfig svg path{transition:opacity .2s}
+.hubfig svg.on path{opacity:.07}
+.hubfig svg.on path.hi{opacity:.9}

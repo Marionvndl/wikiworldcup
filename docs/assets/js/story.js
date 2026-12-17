@@ -386,19 +386,26 @@ let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimati
   const ag=document.getElementById('threadsAgain');if(ag)ag.onclick=go})})();
 
 
-/* ===== Step 1: what a famous title looks like (title features -> log PageRank, results_restructured.ipynb) ===== */
-(()=>{const box=$('#chTitle');if(!box)return;
- const R=[[6.60,'A century','19th century, 20th century'],[3.50,'A country','United States, France, Germany'],[2.90,'A language','English language, French language'],
-  [2.39,'Topic: politics and institutions','United Nations, European Union, Democracy'],[1.92,'Topic: economy and money','Currency, Euro, Petroleum'],[1.88,'Topic: religion','Christianity, Islam, Judaism'],
-  [1.69,'Topic: geography','Europe, Africa, London'],[1.69,'Topic: mathematics','Mathematics, Geometry, Statistics'],[1.47,'Topic: history','World War II, Roman Empire'],[1.40,'Topic: art','Art, Sculpture, Painting'],
-  [0.79,'Each extra word in the title',''],[0.76,'Parentheses in the title','Ben-Hur (1959 film)'],[0.75,'A year in the title','Hurricane John (2006)'],[0.70,'Another number (not a year)','Apollo 11, EMD GP30']];
- const W=760,L=250,Rr=W-70,rh=40,T=10,H=T+R.length*rh+36,lo=Math.log(.5),hi=Math.log(12),x=v=>L+(Rr-L)*(Math.log(v)-lo)/(hi-lo);let s='';
- [.5,1,2,5,10].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-28}" stroke="${v===1?'#555':'#eee'}" ${v===1?'stroke-dasharray="5 4"':''}/><text x="${x(v)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#888">×${v}</text>`});
- R.forEach(([v,lab,ex],i)=>{const y=T+i*rh,up=v>=1,col=up?C.gold:C.grey,x0=Math.min(x(1),x(v)),w=Math.abs(x(v)-x(1));
-  s+=`<text x="${L-12}" y="${y+(ex?15:22)}" text-anchor="end" font-size="13.5" font-weight="600" fill="#1b1a1f">${lab}</text>`+(ex?`<text x="${L-12}" y="${y+31}" text-anchor="end" font-size="11.5" fill="#777">${ex}</text>`:'');
-  s+=`<rect x="${x0}" y="${y+8}" width="${w}" height="22" rx="3" fill="${col}" data-t="<b>${lab}</b><br>PageRank ×${v.toFixed(2)}${ex?'<br>e.g. '+ex:''}"/><text x="${up?x(v)+8:x(v)-8}" y="${y+24}" text-anchor="${up?'start':'end'}" font-size="12.5" font-weight="bold" fill="${up?'#8a6410':'#666'}">×${v.toFixed(1)}</text>`});
- s+=`<text x="${x(1)+6}" y="${H-30}" font-size="11" fill="#888">more connected →</text><text x="${x(1)-6}" y="${H-30}" font-size="11" fill="#888" text-anchor="end">← less connected</text>`;
- box.innerHTML=svg(W,H,s);bindTips('#chTitle')})();
+/* ===== Step 1: what a hub looks like (share of hubs for each kind of title, results_restructured.ipynb, part 4.2) ===== */
+(()=>{const box=$('#chHub');if(!box)return;
+ /* kind of title, example, number of hubs, number of articles, colour of its hubs */
+ const R=[['Continent','Europe, Africa',6,7,'#197054'],['Official language','English language',11,14,'#388a78'],['Country (Europe, Asia, G20)','Switzerland, Japan',77,100,'#57a59b'],
+  ['Century','19th century',17,22,'#68aab3'],['World religion','Islam, Christianity',6,10,'#79aeca'],['Empire, ancient civilization','Roman Empire',9,15,'#5e96c0'],['Field of study','Physics, Economics',16,37,'#437eb6'],
+  ['Capital city','Madrid, Oslo',13,101],['Person','Marie Curie',16,676],['Animal, plant','Lion, Lemon',12,514],['Lake, river, mountain, island','Mount Everest',0,70],['Anything else','Water, Apollo 11',278,3038]];
+ const W=930,x1=300,x2=770,nw=14,top=6,rh=37,gap=9,hg=56,ink='#1b1a1f',mu='#5f5d66',H=R.length*(rh+gap)-gap,f=n=>n.toLocaleString('en-US');
+ const D=R.map(([name,ex,h,n,col],i)=>({name,ex,h,n,i,col:col||'#55525c',strong:!!col,g:h/n*rh,y:top+i*(rh+gap)}));   /* every kind has the same height rh; g = its share of hubs */
+ const G=D.reduce((s,d)=>s+d.g,0),N=R.length*rh-G,y0=top+(H-G-N-hg)/2,y1=y0+G+hg,m=(x1+nw+x2)/2,tx=x2+nw+12;
+ const band=(a,b,h,col,op,d)=>h>0?`<path class="k${d.i}" d="M${x1+nw} ${a.toFixed(1)}C${m} ${a.toFixed(1)} ${m} ${b.toFixed(1)} ${x2} ${b.toFixed(1)}V${(b+h).toFixed(1)}C${m} ${(b+h).toFixed(1)} ${m} ${(a+h).toFixed(1)} ${x1+nw} ${(a+h).toFixed(1)}Z" fill="${col}" opacity="${op}" data-t="${d.t}"/>`:'';
+ let q0=y0,q1=y1,grey='',hubs='',lab='';
+ D.forEach(d=>{d.t=`<b>${d.name}</b><br>${f(d.h)} hubs out of ${f(d.n)} articles`;
+  grey+=band(d.y+d.g,q1,rh-d.g,'#b5b1bb',.42,d);q1+=rh-d.g;hubs+=band(d.y,q0,d.g,d.col,.78,d);q0+=d.g;
+  lab+=`<g data-k="k${d.i}" data-t="${d.t}"><rect x="0" y="${d.y-3}" width="${x1+nw}" height="${rh+6}" fill="transparent"/><rect x="${x1}" y="${d.y}" width="${nw}" height="${rh}" fill="#cfccd4"/><rect x="${x1}" y="${d.y}" width="${nw}" height="${d.g}" fill="${d.col}"/><text x="${x1-64}" y="${d.y+16}" text-anchor="end" font-size="15" font-weight="600" fill="${ink}">${d.name}</text><text x="${x1-64}" y="${d.y+32}" text-anchor="end" font-size="13" fill="${mu}">${d.ex}</text><text x="${x1-12}" y="${d.y+25}" text-anchor="end" font-size="18" font-weight="600" fill="${d.strong?ink:mu}">${Math.round(100*d.h/d.n)}%</text></g>`});
+ const c0=y0+G/2,c1=y1+N/2;
+ lab+=`<rect x="${x2}" y="${y0}" width="${nw}" height="${G}" fill="${C.maroon}"/><text x="${tx}" y="${c0-4}" font-size="19" font-weight="600" fill="${C.maroon}">A hub</text><text x="${tx}" y="${c0+16}" font-size="14" fill="${mu}">only 10% of</text><text x="${tx}" y="${c0+34}" font-size="14" fill="${mu}">all articles</text>`
+  +`<rect x="${x2}" y="${y1}" width="${nw}" height="${N}" fill="#b5b1bb"/><text x="${tx}" y="${c1-4}" font-size="19" font-weight="600" fill="${mu}">Not a hub</text><text x="${tx}" y="${c1+16}" font-size="14" fill="${mu}">90% of all articles</text>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${top+H+6}" role="img" aria-label="Share of hubs for each kind of title: ${D.map(d=>d.name+' '+Math.round(100*d.h/d.n)+'%').join(', ')}">${grey+hubs+lab}</svg>`;bindTips('#chHub');
+ /* hovering a kind of title brings out its ribbons */
+ const s=box.firstChild;s.querySelectorAll('[data-k]').forEach(g=>{g.addEventListener('mouseenter',()=>{s.classList.add('on');s.querySelectorAll('.'+g.dataset.k).forEach(p=>p.classList.add('hi'))});g.addEventListener('mouseleave',()=>{s.classList.remove('on');s.querySelectorAll('.hi').forEach(p=>p.classList.remove('hi'))})})})();
 
 /* ===== Step 2b: route finder; Step 2c: listed share ===== */
 (()=>{const K=NEW.cards;$('#fdChips').innerHTML=K.map((c,i)=>`<button class="chip${i?'':' on'}" data-m="${i}">${c.k}</button>`).join('');
