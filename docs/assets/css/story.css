@@ -324,3 +324,32 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
 #dc-land #tip{position:fixed;pointer-events:none;z-index:80;max-width:300px;padding:10px 14px;background:white;border:1px solid var(--line);box-shadow:0 3px 14px #0002;font-size:14px;white-space:pre-line}
 #dc-land .mobile{display:none}
 @media(max-width:720px){#dc-land{padding:10px}#dc-land .mobile{display:inline}.dc-picks{grid-template-columns:1fr}.dc-picks button{font-size:17px}}
+
+/* Step 3 route browser: same look as the difficulty landscape (#dc-land) */
+#rtb{margin:30px 0;padding:20px;border:1px solid var(--line)}
+#rtb .title{font-weight:600;margin:0 0 14px}
+#rtb :is(.tools,.levels,.rtnav){display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#rtb .tools{justify-content:space-between;gap:12px}
+#rtb button{font:15px var(--text);color:inherit;background:white;border:1px solid transparent;padding:8px;cursor:pointer}
+#rtb button:hover,#rtb button[aria-pressed=true]{background:#f2f5f3;border-color:#afc4b5}
+#rtb .levels i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+#rtb #rtDots{display:inline-flex;gap:6px;margin:0 6px}
+#rtb #rtDots i{display:block;width:7px;height:7px;border-radius:50%}
+#rtb .scroll{overflow-x:auto}
+#rtb svg{width:100%;min-width:620px;max-width:none}
+#rtb #rtInfo{padding:12px 16px;background:var(--surface);border-left:3px solid var(--accent);font-size:15px;margin-top:6px}
+#rtb #rtInfo b{display:block}
+#rtb #rtInfo .note{display:block;margin-top:6px}
+#rtb .cap{font-size:14px;color:var(--muted);margin:12px 0 0}
+#rtb.go .rt-node{animation:rtfade .45s both;animation-delay:var(--d)}
+@keyframes rtfade{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){#rtb{padding:10px}}
+/* topic network (proposal): network + side panel */
+#tmap .tm-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center}
+#tmap .tm-grid p{margin:0 0 8px;font-size:16px}
+#tmap .tm-name{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+#tmap .tm-list div{padding:2px 0 2px 22px;font-size:16px}
+#tmap .tm-big{font-family:var(--display);font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+#tmap .tm-node:hover circle{stroke:#1b1a1f}
+@media(max-width:760px){#tmap .tm-grid{grid-template-columns:1fr}}
+#tmap.play svg path[fill="none"]{stroke-dasharray:none;animation:none}#tmap.play svg circle{animation:none}
