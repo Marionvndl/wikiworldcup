@@ -425,7 +425,7 @@ const signalScene=chart('signals'),signalAside=signalScene.querySelector('aside'
    Starting distances: share of the level's distinct games, as in the Sankey diagram. {h…}: higher PageRank, {t…}: shared topic. */
 const advice=[null,
  {title:'Level 1: one hub at most',text:'In 70% of these games, the target is only two clicks from the start. Nearly all the others start at three.',moves:[
-  ['3 clicks left','Take a hub','This is the only level where a better-connected page still leads this close to the target: {h2.14×} against {t1.69×} for the topic.',[3]],
+  ['3 clicks left','Take a hub','A better-connected page still leads, {h2.14×} against {t1.69×}. That’s unique to this level: at level 1, 73% of targets are hubs themselves, and even 85% when the game starts 3 clicks away. Hubs tend to link to each other, so one often leads to another.',[3]],
   ['2 clicks left','Switch to the topic','A link in the target’s topic now leads, {t2.28×} against {h1.50×}. A hub still helps, so keep it as a plan B.',[4]]]},
  {title:'Level 2: aim for a link that does both',text:'Three in four games start three clicks away, where the two signals are almost equal.',moves:[
   ['3 clicks left','Pick a big page in the target’s topic','The topic is just ahead, {t2.20×} against {h1.98×}. Both help, so a well-connected page on the right topic is your best bet.',[3]],
