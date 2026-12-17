@@ -353,3 +353,8 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
 #tmap .tm-node:hover circle{stroke:#1b1a1f}
 @media(max-width:760px){#tmap .tm-grid{grid-template-columns:1fr}}
 #tmap.play svg path[fill="none"]{stroke-dasharray:none;animation:none}#tmap.play svg circle{animation:none}
+
+#difficulty .dc-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#difficulty .dc-compare svg{width:100%}
+@media(max-width:900px){#difficulty .dc-compare{grid-template-columns:1fr;gap:20px}}
+@media(max-width:520px){#difficulty .dc-compare{display:block}#difficulty .dc-compare svg+svg{margin-top:24px}}
