@@ -31,13 +31,16 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
   $(sel).innerHTML=svg(w,h,s)+(names&&k>1?`<div class="legend">${names.map((n,j)=>`<span><i style="background:${colors[j]}"></i>${n}</span>`).join('')}</div>`:'');bindTips(sel)}
 
 /* difficulty ratings given by players after a finished game (counts of the "rating" column of paths_finished.tsv; 22,817 finished games have no rating) */
-(()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']],tot=D.reduce((a,d)=>a+d[2],0);
+(()=>{const D=[['1','easy',8542,'#86b596'],['2','',8792,'#5f9a75'],['3','',7261,'#3d7d56'],['4','',2748,'#1d6039'],['5','brutal',1158,'#0c3a1e']];
  const small=innerWidth<600,W=small?360:720,bw=small?54:92,gap=small?14:40,x0=(W-5*bw-4*gap)/2,top=34,base=284;let s=`<clipPath id="rateClip"><rect x="0" y="0" width="${W}" height="${base}"/></clipPath>`;
  D.forEach(([r,l,n,c],i)=>{const x=x0+i*(bw+gap),h=(base-top)*n/8792,y=base-h,t=n.toLocaleString('en-US');
-  s+=`<g clip-path="url(#rateClip)"><rect x="${x}" y="${y}" width="${bw}" height="${h+8}" rx="5" fill="${c}" data-t="<b>Rating ${r}${l?` (${l})`:''}</b><br>${t} ratings, ${Math.round(100*n/tot)}% of all ratings"/></g><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b1a1f">${t}</text><text x="${x+bw/2}" y="${base+26}" text-anchor="middle" font-size="19" font-weight="500" fill="#1b1a1f">${r}</text>`;
+  s+=`<g clip-path="url(#rateClip)"><rect x="${x}" y="${y}" width="${bw}" height="${h+8}" rx="5" fill="${c}"/></g><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" font-size="15" font-weight="600" fill="#1b1a1f">${t}</text><text x="${x+bw/2}" y="${base+26}" text-anchor="middle" font-size="19" font-weight="500" fill="#1b1a1f">${r}</text>`;
   if(l)s+=`<text x="${x+bw/2}" y="${base+46}" text-anchor="middle" font-size="14" fill="#5f5d66">${l}</text>`});
  s+=`<line x1="${x0-12}" x2="${W-x0+12}" y1="${base}" y2="${base}" stroke="#1b1a1f"/>`;
- $('#chRate').innerHTML=svg(W,338,s);bindTips('#chRate')})();
+ $('#chRate').innerHTML=svg(W,338,s);
+ // pop-up: opens from "Different ratings"; closes with the cross, Escape or a click outside
+ const dlg=$('#rateDlg');$('#rateOpen').onclick=()=>dlg.showModal();dlg.querySelector('.pop-x').onclick=()=>dlg.close();
+ dlg.onclick=e=>{const b=dlg.getBoundingClientRect();if(e.target===dlg&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dlg.close()}})();
 /* ---------- Part 2: mini players ---------- */
 (()=>{let h='';[0,1,2,3,4].forEach(i=>{const x=270+i*88;h+=`<circle cx="${x}" cy="150" r="15" fill="${['#f1c9a5','#e0ac7b','#b57a52','#f3d3b0','#f1c9a5'][i]}"/><rect x="${x-15}" y="164" width="30" height="24" rx="6" fill="#135029"/><text x="${x}" y="182" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">${[8,23,10,6,15][i]}</text>`});
  h+='<rect x="60" y="60" width="26" height="90" rx="6" fill="#4a6fa5"/><circle cx="73" cy="45" r="16" fill="#f1c9a5"/><path d="M86 80L240 56" stroke="#4a6fa5" stroke-width="7" stroke-linecap="round"/>';if($('#mini'))$('#mini').innerHTML=h})();

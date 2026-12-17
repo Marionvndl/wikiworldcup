@@ -44,7 +44,6 @@ p{margin:0 0 16px}
 .fig{margin:32px 0;border:1px solid var(--line);border-radius:0;padding:20px 20px 12px;background:none}
 .fig .title{font-weight:600;color:var(--ink);font-size:16px;margin:0 0 4px}
 .fig .cap{font-size:14px;color:var(--muted);margin-top:8px}
-.fig.ratings{max-width:760px;margin-left:auto;margin-right:auto}
 svg{max-width:100%;height:auto;display:block}
 .row{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 280px}
@@ -417,10 +416,8 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
 #difficulty .lv-rounds i{display:block;height:100%;background:var(--accent)}
 #difficulty .lv-rounds span{font-size:16px}
 #difficulty .lv-note,#difficulty .lv-rounds small{font-size:14px;color:var(--muted)}
-@media(min-width:600px){#difficulty #chRate svg text{font-size:21px}}
 @media(max-width:880px){
  #difficulty .lv-split{grid-template-columns:1fr;gap:12px}
- #difficulty .lv-split .ratings{max-width:480px;margin:auto}
  #difficulty .lv-rounds{grid-template-columns:1fr;gap:0}
  #difficulty .lv-rounds li{grid-template-columns:1fr 1.3fr auto;align-items:center;column-gap:10px}
  #difficulty .lv-rounds strong{grid-row:1;grid-column:3;margin:0;font-size:26px}
@@ -440,3 +437,15 @@ nav.glow a.part:nth-of-type(5)::before{animation-delay:1s}
 .hubfig svg path{transition:opacity .2s}
 .hubfig svg.on path{opacity:.07}
 .hubfig svg.on path.hi{opacity:.9}
+
+/* ratings chart: pop-up opened from the words "Different ratings" */
+.pop-link{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.pop-link:hover{text-decoration-color:var(--accent)}
+#rateDlg{width:min(680px,calc(100vw - 32px));border:0;padding:52px 28px 22px;background:#fff;color:var(--ink);box-shadow:0 18px 60px rgba(12,49,28,.35)}
+#rateDlg::backdrop{background:rgba(12,49,28,.55)}
+#rateDlg .pop-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--ink);font:400 30px/1 var(--text);cursor:pointer}
+#rateDlg .pop-x:hover{color:var(--accent)}
+#rateDlg svg{display:block;width:100%;height:auto}
+#rateDlg p{margin:10px 0 0;text-align:center;font-size:17px;font-weight:600}
+#rateDlg[open]{animation:fadein .25s ease-out}
+#rateDlg[open] svg rect[fill]{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}

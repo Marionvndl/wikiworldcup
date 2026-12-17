@@ -33,9 +33,9 @@ title: Welcome
 </div>
 <h2 class="games">The games we analysed</h2>
 <div class="stats">
-  <div class="stat"><div class="n" data-v="42267" data-p="~">0</div><div class="l">GAMES (finished or unfinished)</div></div>
+  <div class="stat"><div class="n" data-v="42267" data-p="">0</div><div class="l">GAMES (finished or unfinished)</div></div>
   <div class="stat"><div class="n" data-v="4604" data-p="">0</div><div class="l">WIKIPEDIA ARTICLES </div></div>
-  <div class="stat"><div class="n" data-v="120000" data-p="">0</div><div class="l">LINKS between those articles</div></div>
+  <div class="stat"><div class="n" data-v="119882" data-p="">0</div><div class="l">LINKS between those articles</div></div>
   <div class="stat"><div class="n" data-v="15" data-p="">0</div><div class="l">CATEGORIES across all articles</div></div>
 </div>
 <ul>
@@ -71,15 +71,15 @@ title: Welcome
 
 <section id="difficulty"><div class="wide">
 <h2>How the five levels are built</h2>
-<div class="lv-split">
-<div><p>Imagine drawing a difficult game in the opening round while another candidate gets an easy one. Indeed, ratings of different players on games they finished going from 1(easy) to 5 (brutal) seem to show that there exisHow does the Swiss Selection Committee plan to give players comparable challenges in each round?</p>
-<p>Players can rate a game from 1 (easy) to 5 (brutal) after a win. That leaves out everyone who gave up or ran out of time. The committee needs a way to judge a game <b>before the first click</b>.</p></div>
-<div class="fig ratings">
-    <p class="title">How hard was that game? Players’ answers</p>
-    <p class="note" style="margin:0 0 6px">Number of ratings, from 1 (easy) to 5 (brutal)</p>
-    <div id="chRate"></div>
-    <div class="cap">Only finished games could be rated, so the hardest games are probably under-represented.</div>
-  </div></div>
+<p>Imagine how unfair it would be if you drew a difficult game in the opening round while another candidate gets an easier one. You would be penalized in passing the first round! This is what the committee has tried to avoid by creating levels of different difficulties.</p>
+<p><button type="button" class="pop-link" id="rateOpen" aria-haspopup="dialog">Different ratings</button> given by different players on finished games, going from easy to brutal, have already given hints at the fact that some games may be much harder than others (even though this subjective rating might depend on the player’s past experience and talent).</p>
+<p>The selection committee dug into this question and found that before a player starts to click, the game they are about to play already holds features which give them more or fewer chances to win.</p>
+<p>You might yourself already identify a game that will seem easier to win. Test it out below!</p>
+<dialog id="rateDlg" aria-labelledby="rateTtl">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <div id="chRate"></div>
+  <p id="rateTtl">Finished games ratings</p>
+</dialog>
 <div class="fig" id="dc-quiz"><p class="title">Which game would you pick?</p>
 <p>You open the Wikipedia article on <b>Canada</b>. Your goal is to reach another article by following links. Both destinations below are exactly three clicks away if you take a shortest route. Which one do you think players are more likely to reach?</p>
 <div class="dc-picks"><button type="button" data-game="4"><small>Game A</small>Canada → Batman</button><button type="button" data-game="1"><small>Game B</small>Canada → Solar System</button></div>
