@@ -24,8 +24,8 @@ function draw(el){
  note.textContent=el?(el.dataset.flow||['Target PageRank · ','Shortest path · ','Difficulty · '][el.dataset.node[0]]+el.dataset.name)+'   —   '+n.toLocaleString('en-US')+' pairs ('+(100*n/26019).toFixed(2)+'% of scored pairs). Labels show matching counts.':initial;
 }
 let guide=null,manual=false
-const steps=[...document.querySelectorAll('.guided article')]
-const responsive=matchMedia('(min-width: 1050px) and (min-height: 780px) and (prefers-reduced-motion: no-preference)')
+const steps=[...document.querySelectorAll('.sankey-guide article')]
+const responsive=matchMedia('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)')
 function guideStep(){
  if(manual||pin)return
  const active=responsive.matches?steps.find(e=>{const r=e.getBoundingClientRect();return r.top<=innerHeight*.54&&r.bottom>=innerHeight*.54}):null
