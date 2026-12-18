@@ -1059,3 +1059,8 @@ body main section .wide h3.chapter:not(#coaches h3.chapter:first-of-type)::befor
 #skim{padding-top:0}
 /* opening animation (intro.js): dark layer over the page, it fades when the globe explodes */
 #introLayer{position:fixed;inset:0;z-index:9999;background:var(--pine);pointer-events:none;transition:background-color .9s ease}#introLayer.open{background-color:transparent}#introLayer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* body text aligned on both sides (justified), like long-form paragraphs in a document */
+@media(min-width:601px){:is(section,#p1) p:not([class]):not(:is(.fig,figure,.statement,dialog,aside,.medals,.board,#dc-quiz,.dc-picks,.scene,details summary) p){text-align:justify;hyphens:auto;-webkit-hyphens:auto}} /* phones keep normal alignment: lines are too short and leave big gaps */
+/* model features: only the key words are bold */
+.features strong .n{font-weight:400}
