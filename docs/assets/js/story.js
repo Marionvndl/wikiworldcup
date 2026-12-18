@@ -138,9 +138,9 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
 /* ===== Step 1: what a hub looks like (share of hubs for each kind of title, results_restructured.ipynb, part 4.2) ===== */
 (()=>{const box=$('#chHub');if(!box)return;
  /* kind of title, example, number of hubs, number of articles, colour of its hubs */
- const R=[['Continent','Europe, Africa',6,7,'#197054'],['Official language','English language',11,14,'#388a78'],['Country (Europe, Asia, G20)','Switzerland, Japan',77,100,'#57a59b'],
-  ['Century','19th century',17,22,'#68aab3'],['World religion','Islam, Christianity',6,10,'#79aeca'],['Empire, ancient civilization','Roman Empire',9,15,'#5e96c0'],['Field of study','Physics, Economics',16,37,'#437eb6'],
-  ['Capital city','Madrid, Oslo',13,101],['Person','Marie Curie',16,676],['Animal, plant','Lion, Lemon',12,514],['Lake, river, mountain, island','Mount Everest',0,70],['Anything else','Water, Apollo 11',278,3038]];
+ const R=[['Continent','Europe, Africa',6,7,'#197054'],['Language of several countries','English language',14,18,'#388a78'],['Country (Europe, Asia)','Switzerland, Japan',74,111,'#57a59b'],
+  ['Century','19th century',17,22,'#68aab3'],['World religion','Islam, Christianity',9,9,'#79aeca'],['Empire, ancient civilization','Roman Empire',9,15,'#5e96c0'],['Field of study','Physics, Economics',16,37,'#437eb6'],
+  ['Capital or largest city','Madrid, Oslo',17,110],['Person','Marie Curie',16,676],['Animal, plant','Lion, Lemon',12,514],['Lake, river, mountain, island','Mount Everest',0,70],['Anything else','Water, Apollo 11',271,3018]];
  const W=930,x1=300,x2=770,nw=14,top=6,rh=37,gap=9,hg=56,ink='#1b1a1f',mu='#5f5d66',H=R.length*(rh+gap)-gap,f=n=>n.toLocaleString('en-US');
  const D=R.map(([name,ex,h,n,col],i)=>({name,ex,h,n,i,col:col||'#ffcd79',strong:!!col,g:h/n*rh,y:top+i*(rh+gap)}));   /* every kind has the same height rh; g = its share of hubs */
  const G=D.reduce((s,d)=>s+d.g,0),N=R.length*rh-G,y0=top+(H-G-N-hg)/2,y1=y0+G+hg,m=(x1+nw+x2)/2,tx=x2+nw+12;
