@@ -563,7 +563,7 @@ flow();addEventListener('scroll',flow,{passive:true});addEventListener('resize',
     {v: 14, name: '2 clicks later',  c: '#418572', on: '#fff'},
     {v: 6,  name: '3 clicks later',  c: '#6bb09b', on: '#1b1a1f'},
     {v: 8,  name: '4+ clicks later', c: '#b4d8c8', on: '#1b1a1f'},
-    {v: 23, name: 'gave up',         c: '#eea560', on: '#1b1a1f'}
+    {v: 23, name: 'quit or timed out', c: '#eea560', on: '#1b1a1f'}
   ];
   const REACHED = 77;            // 49 + 14 + 6 + 8
   const DURATION = 2600;         // of the animation, in ms
@@ -675,7 +675,7 @@ function growColors(box, times, draw) {
   const box = document.getElementById('levelBars');
   if (!box) return;
 
-  const NAMES  = ['1 click later', '2 clicks later', '3 clicks later', '4+ clicks later', 'gave up'];
+  const NAMES  = ['1 click later', '2 clicks later', '3 clicks later', '4+ clicks later', 'quit or timed out'];
   const COLORS = ['#267058', '#418572', '#6bb09b', '#b4d8c8', '#eea560'];
   const INK    = ['#fff', '#fff', '#1b1a1f', '#1b1a1f', '#1b1a1f'];       // numbers written on the colors
   const TIMES  = [1100, 800, 700, 700, 1100];
