@@ -1180,3 +1180,6 @@ html.globecur:has(dialog[open]) dialog button,#rateDlg button{cursor:pointer!imp
  .guided.tg #tmap{top:64px}
  .guided.tg #tmap #tmSvg svg{max-height:min(70vh,650px,calc(100vh - 180px));width:100%}
 }
+/* categories map, win-rate step: colour scale at the top right of the map */
+#tmap #tmSvg{position:relative}
+#tmap .tm-scale{position:absolute;top:3%;right:0;width:min(230px,34%);font-size:13px;line-height:1.35;color:#c8dbcf;pointer-events:none}

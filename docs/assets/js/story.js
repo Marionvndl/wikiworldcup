@@ -223,6 +223,7 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
   box.classList.toggle('story',story);
   box.classList.toggle('story-colour',story&&colour);
   box.querySelector('#tmSvg').innerHTML=svg(W,H,s);bindTips('#tmap #tmSvg');
+  if(story&&colour)box.querySelector('#tmSvg').insertAdjacentHTML('beforeend',`<div class="tm-scale"><div style="height:10px;background:linear-gradient(90deg,${LO},${MID},${HI})"></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span>${fmt(G0)}<br>won less often</span><span style="text-align:right">${fmt(G1)}<br>won more often</span></div></div>`);
   box.querySelectorAll('.tm-node').forEach(g=>{const n=g.dataset.n;g.onclick=()=>{sel=n;hov=null;draw()};
    g.onmouseenter=()=>{clearTimeout(leaveT);if(hov!==n){hov=n;draw()}};g.onmouseleave=()=>{clearTimeout(leaveT);leaveT=setTimeout(()=>{if(hov){hov=null;draw()}},300)}});
   const dot=t=>`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PAL[t]};margin-right:8px"></i>`;
