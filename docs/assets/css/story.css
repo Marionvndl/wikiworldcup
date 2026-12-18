@@ -1114,3 +1114,10 @@ body main section .wide h3.chapter:not(#coaches h3.chapter:first-of-type)::befor
 /* side text of the Sankey: only in the wide scrolling layout */
 .guided article[data-key="1-3"]{display:none}
 @media(min-width:1050px) and (min-height:780px) and (prefers-reduced-motion:no-preference){.guided article[data-key="1-3"]{display:flex}}
+/* Sankey scrolling layout: the whole figure fits on screen, the diagram starts at the text's left edge, the side text starts level with the diagram */
+@media(min-width:1050px) and (min-height:780px) and (prefers-reduced-motion:no-preference){
+.guided .fig{top:max(64px,calc(50vh - min(42vh,380px)))}
+.guided .fig .flow-text{font-size:15px;line-height:1.5;margin:8px 0 6px}
+#difficulty .guided #dc-flow{width:auto;max-width:100%;height:calc(100vh - 470px);max-height:none;display:block;margin:0}
+.guided>div:first-child{padding-top:22vh}
+}
