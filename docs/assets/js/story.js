@@ -711,19 +711,19 @@ function growColors(box, times, draw) {
 })();
 
 ;/* "Where the target link was hiding": a small Wikipedia-like article in the middle,
-   the missed target link on its left, the link clicked instead on its right.
+   the link clicked instead on its left, the missed target link on its right.
    Each bar starts next to the part of the page it talks about. Animation: growColors (grow_bars.js). */
 (() => {
   const box = document.getElementById('articleBars');
   if (!box) return;
 
-  const LEFT = 'Position of the target link (when missed)', RIGHT = 'Where players clicked instead';
+  const LEFT = 'Where players clicked instead', RIGHT = 'Position of the target link (when missed)';
   // left / right = % of the games, height = of this part of the drawing (px), lines = number of text lines drawn
   const PARTS = [
-    {name: 'List + introduction', left: 12, right: 55, color: '#548c88', height: 64, lines: 3},
-    {name: '1st section',         left: 9,  right: 11, color: '#8cc3b1', height: 60, lines: 2},
+    {name: 'List + introduction', left: 55, right: 12, color: '#548c88', height: 64, lines: 3},
+    {name: '1st section',         left: 11, right: 9,  color: '#8cc3b1', height: 60, lines: 2},
     {name: '2nd section',         left: 7,  right: 7,  color: '#c5e3c9', height: 60, lines: 2},
-    {name: 'The rest',            left: 72, right: 27, color: '#f3c367', height: 96, lines: 6}
+    {name: 'The rest',            left: 27, right: 72, color: '#f3c367', height: 96, lines: 6}
   ];
   const TIMES = [1100, 800, 700, 1100];                  // ms given to each color
   const LONGEST = 72;                                    // the longest bar takes all the space of its side
