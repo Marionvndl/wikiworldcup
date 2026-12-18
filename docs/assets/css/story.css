@@ -1106,3 +1106,8 @@ body main section .wide h3.chapter:not(#coaches h3.chapter:first-of-type)::befor
 /* diagram: from six features to five levels */
 #difficulty .modelflow{max-width:940px;margin:32px auto}
 #difficulty .modelflow .dc-scroll svg{min-width:720px}
+/* smoother intro scroll: the browser keeps the big graph and its labels as ready-made pictures, it only zooms and fades them */
+#sky{will-change:transform,opacity}#sky .anchor{will-change:opacity}
+/* Sankey: explanation sits under the figure title */
+#difficulty .fig .flow-text{font-size:18px;line-height:1.6;color:var(--ink);margin:12px 0 10px;max-width:none}
+.guided .fig .flow-text{font-size:16px;line-height:1.5}
