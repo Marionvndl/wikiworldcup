@@ -206,7 +206,9 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
     if(names.every(n=>Math.hypot(lx-pos[n][0],ly-pos[n][1])>rad(n)+tw/2+2)){best=[lx,ly];break}}
   if(!best)best=q(.5);const [lx,ly]=best;
   return line+head+`<g class="tm-pct" style="pointer-events:none"><rect x="${lx-tw/2}" y="${ly-th/2}" width="${tw}" height="${th}" rx="${th/2}" fill="#072f26" stroke="${c}" stroke-width="1.2"/><text x="${lx}" y="${ly+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff4ca">${txt}</text></g>`}
- function draw(){const pct=[],cur=hov||sel,none=!cur,E=arrows(),mine=none?[]:E.filter(([a,b])=>(mode==='out'?a:b)===cur),near=none?new Set(names):new Set([cur,...mine.map(([a,b])=>mode==='out'?b:a)]);
+ function draw(){
+  box.querySelectorAll('.chip[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mode)));
+  const pct=[],cur=hov||sel,none=!cur,E=arrows(),mine=none?[]:E.filter(([a,b])=>(mode==='out'?a:b)===cur),near=none?new Set(names):new Set([cur,...mine.map(([a,b])=>mode==='out'?b:a)]);
   const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
   let s=`<defs>${mk('ahHot',C.blue)}${names.map((n,k)=>mk('ah'+k,PAL[n])).join('')}</defs>`;
   [105,185,265].forEach(r=>s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ecebee" stroke-dasharray="2 6"/>`);
@@ -219,6 +221,7 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
   s=s.replace(/<g class="tm-pct".*?<\/g>/g,m=>{pct.push(m);return ''})+pct.join('');
   if(story&&note)s+=`<g style="pointer-events:none"><text x="14" y="46" font-size="40" font-family="Georgia,serif" font-style="italic" fill="#ffdc83">${note[0]}</text>${note.slice(1).map((l,i)=>`<text x="16" y="${72+i*20}" font-size="15" fill="#e8f0ea">${l}</text>`).join('')}</g>`;
   box.classList.toggle('story',story);
+  box.classList.toggle('story-colour',story&&colour);
   box.querySelector('#tmSvg').innerHTML=svg(W,H,s);bindTips('#tmap #tmSvg');
   box.querySelectorAll('.tm-node').forEach(g=>{const n=g.dataset.n;g.onclick=()=>{sel=n;hov=null;draw()};
    g.onmouseenter=()=>{clearTimeout(leaveT);if(hov!==n){hov=n;draw()}};g.onmouseleave=()=>{clearTimeout(leaveT);leaveT=setTimeout(()=>{if(hov){hov=null;draw()}},300)}});
@@ -240,10 +243,11 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
    (colour?`<p style="margin:14px 0 0">When the target is in this topic, players win</p><div class="tm-big" style="color:${g[0]>=0?'#75e3ae':'#5f5d66'}">${fmt(g[0])} points</div><p style="margin:0">${g[0]>=0?'more':'less'} often than the level of the game predicts <span class="note">(95% CI ${fmt(g[1])} to ${fmt(g[2])})</span></p>
    <div style="margin-top:18px;font-size:13px;color:#5f5d66"><div style="height:10px;background:linear-gradient(90deg,${LO},${HI})"></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span>${fmt(G0)}<br>won less often</span><span style="text-align:right">${fmt(G1)}<br>won more often</span></div></div>`:'')+
    `<div style="margin-top:14px;font-size:13px;color:#5f5d66">${[5,15,30].map(w=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="display:inline-block;width:26px;height:${(.6+w*.32).toFixed(1)}px;background:#9a97a0"></i>${w}%</span>`).join('')}<br>Bright arrows: the selected topic’s flows of at least 5%, with their share, coloured by the topic at the other end. Faint lines: the other topics’ flows of at least 5% (hairlines under 10%). Width: share of ${mode==='out'?'the sending topic’s links':'the receiving topic’s incoming links'}.</div>`}
- box.querySelector('#tmColour').onchange=e=>{colour=e.target.checked;draw()};
+ box.querySelector('#tmColour').onchange=e=>{story=false;note=null;colour=e.target.checked;draw()};
+
  // a click anywhere in the figure except on a topic, the panel or the controls: no topic selected
  box.addEventListener('click',e=>{if(e.target.closest('.tm-node,#tmPanel,.fbar,.cap'))return;if(sel||hov){clearTimeout(leaveT);sel=null;hov=null;draw()}});
- draw();chips('#tmap',m=>{mode=m;draw()});
+ draw();chips('#tmap',m=>{story=false;note=null;mode=m;draw()});
  window.TMAP={set(o){story=!!o.story;note=o.note||null;mode=o.mode||'out';colour=!!o.colour;sel=o.sel||null;hov=null;box.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===mode));const x=box.querySelector('#tmColour');if(x)x.checked=colour;draw()}}})();
 
 ;(()=>{
