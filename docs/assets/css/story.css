@@ -1183,3 +1183,7 @@ html.globecur:has(dialog[open]) dialog button,#rateDlg button{cursor:pointer!imp
 /* categories map, win-rate step: colour scale at the top right of the map */
 #tmap #tmSvg{position:relative}
 #tmap .tm-scale{position:absolute;top:3%;right:0;width:min(230px,34%);font-size:13px;line-height:1.35;color:#c8dbcf;pointer-events:none}
+/* categories map: definitions in a box that opens, like "How are the groups of this heatmap defined?" */
+.tm-defs{max-width:calc(715px + 36px);margin:18px auto;background:var(--surface);padding:14px 18px;font-size:15px}
+.tm-defs summary{cursor:pointer;color:var(--accent);font-weight:600}
+.tm-defs ul{margin:12px 0 4px;padding-left:20px}.tm-defs li{margin:0 0 8px;line-height:1.5;color:var(--ink)}
