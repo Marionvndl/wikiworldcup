@@ -424,12 +424,12 @@ function regroup(t){
 }
 const odds=setup('signals','Odds ratios and 95% intervals at distances 6+, 5, 4, 3 and 2')
 const series=[
-  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.48,1.36,1.61],[1.16,.93,1.43],1],[[1.71,1.66,1.77],[1.46,1.35,1.58],1],[[1.70,1.68,1.73],[2.35,2.27,2.44],2],[[1.16,1.14,1.18],[2.40,2.33,2.48],2]],
-  [null,null,null,[[2.14,2.03,2.26],[1.69,1.51,1.90],1],[[1.50,1.46,1.55],[2.28,2.15,2.41],2]],
-  [null,null,null,[[1.98,1.91,2.05],[2.20,2.03,2.39],2],[[1.09,1.05,1.12],[2.34,2.20,2.49],2]],
-  [null,null,null,[[1.78,1.73,1.83],[2.73,2.56,2.90],2],[[1.22,1.18,1.26],[2.84,2.64,3.05],2]],
-  [null,null,[[1.81,1.70,1.92],[1.22,1.03,1.46],1],[[1.59,1.53,1.64],[2.27,2.11,2.44],2],[[.90,.86,.95],[2.16,1.96,2.39],2]],
-  [[[1.80,1.37,2.36],[.76,.47,1.24],1],[[1.47,1.35,1.61],[1.18,.95,1.46],0],[[1.71,1.64,1.78],[1.57,1.43,1.71],0],[[1.39,1.33,1.46],[2.34,2.13,2.56],2],[[.51,.47,.55],[1.92,1.65,2.23],2]]];
+  [[[1.80,1.41,2.30],[.76,.49,1.17],1],[[1.48,1.35,1.62],[1.16,.93,1.44],1],[[1.71,1.65,1.77],[1.46,1.34,1.59],1],[[1.70,1.62,1.80],[2.35,2.13,2.59],2],[[1.16,1.08,1.25],[2.40,2.06,2.80],2]],
+  [null,null,null,[[2.14,1.90,2.41],[1.69,1.35,2.13],0],[[1.50,1.38,1.64],[2.28,1.99,2.60],2]],
+  [null,null,null,[[1.98,1.77,2.21],[2.20,1.86,2.61],0],[[1.09,.89,1.32],[2.34,1.93,2.84],2]],
+  [null,null,null,[[1.78,1.67,1.89],[2.73,2.15,3.45],2],[[1.22,1.07,1.38],[2.84,1.60,5.03],2]],
+  [null,null,[[1.81,1.69,1.93],[1.22,1.00,1.50],1],[[1.59,1.43,1.75],[2.27,2.10,2.46],2],[[.90,.82,.99],[2.16,1.88,2.49],2]],
+  [[[1.80,1.41,2.30],[.76,.49,1.17],1],[[1.47,1.35,1.61],[1.18,.94,1.47],0],[[1.71,1.64,1.79],[1.57,1.43,1.72],0],[[1.39,1.32,1.46],[2.34,2.12,2.58],2],[[.51,.47,.55],[1.92,1.63,2.26],2]]];
 
 const controls=[...document.querySelectorAll('#oddLevels button')]
 const notes=[...document.querySelectorAll('#signals article')]
@@ -439,10 +439,10 @@ const signalScene=chart('signals'),signalAside=signalScene.querySelector('aside'
    Starting distances: share of the level's distinct games, as in the Sankey diagram. {h…}: higher PageRank, {t…}: shared topic. */
 const advice=[null,
  {title:'Level 1: one hub at most',text:'In 70% of these games, the target is only two clicks from the start. Nearly all the others start at three.',moves:[
-  ['3 clicks left','Take a hub','A better-connected page still leads, {h2.14×} against {t1.69×}. That’s unique to this level: at level 1, 73% of targets are hubs themselves, and even 85% when the game starts 3 clicks away. Hubs tend to link to each other, so one often leads to another.',[3]],
+  ['3 clicks left','Take a hub','A better-connected page is slightly ahead, {h2.14×} against {t1.69×}, though the gap is within the uncertainty. That’s unique to this level: at level 1, 73% of targets are hubs themselves, and even 85% when the game starts 3 clicks away. Hubs tend to link to each other, so one often leads to another.',[3]],
   ['2 clicks left','Switch to the category','A link in the target’s category now leads, {t2.28×} against {h1.50×}. A hub still helps, so keep it as a plan B.',[4]]]},
  {title:'Level 2: aim for a link that does both',text:'Three in four games start three clicks away, where the two signals are almost equal.',moves:[
-  ['3 clicks left','Pick a big page in the target’s category','The category is just ahead, {t2.20×} against {h1.98×}. Both help, so a well-connected page in the right category is your best bet.',[3]],
+  ['3 clicks left','Pick a big page in the target’s category','The two are about equal, {t2.20×} against {h1.98×}. Both help, so a well-connected page in the right category is your best bet.',[3]],
   ['2 clicks left','Forget the hubs','A better-connected page hardly helps any more ({h1.09×}). Follow the category: {t2.34×}.',[4]]]},
  {title:'Level 3: in the target’s category from the first click',text:'Four in five games start three clicks away. That is already close enough to go for the category.',moves:[
   ['3, then 2 clicks left','Stay in the category','No other level rewards it more: {t2.73×} at three clicks and {t2.84×} at two.',[3,4]],
