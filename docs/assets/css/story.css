@@ -1215,3 +1215,8 @@ html.globecur:has(dialog[open]) dialog button,#rateDlg button{cursor:pointer!imp
 }
 /* titles in "Read the whole article": same serif as the figure titles (e.g. "Which titles are likely to lead to a hub?") */
 body main section :is(.wide,.wrap) h3.figtitle{font:400 clamp(23px,2.3vw,34px)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--ink)}
+/* Sankey: the side text uses more of the space on the left (the diagram stays where it was) */
+@media(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+#difficulty .guided.sankey-guide{margin-left:calc(50% - 47vw);width:94vw;grid-template-columns:calc(47vw - 165.5px) minmax(0,1fr);gap:40px}
+#difficulty .sankey-guide article,#difficulty .sankey-guide article[data-key="2-5"],#difficulty .sankey-guide article[data-key="1-3"]{font-size:clamp(17px,1.35vw,20px);line-height:1.55;padding-left:2vw}
+}
