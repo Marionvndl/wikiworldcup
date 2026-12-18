@@ -1,18 +1,24 @@
 # The coaches (team bADAb00m).
 # role: kept for reference, not shown on the page.
 # photo: file name in assets/images/ (e.g. maria.jpg). Leave empty to show the initial.
+# email: clicking the coach's photo opens a new email to this address.
 - name: "Maria"
   role: Coach · difficulty levels
   photo: "maria.jpg"
+  email: "maria-paula.newrlycaceres@epfl.ch"
 - name: "Mateus"
   role: Coach · path strategy
-  photo: ""
+  photo: "mateus.jpg"
+  email: "mateus.carvalhodemontigny@epfl.ch"
 - name: "Marion"
   role: Coach
   photo: "marion.jpg"
+  email: "marion.vanoldeneeltotoldenzeel@epfl.ch"
 - name: "Eve"
   role: Coach
   photo: "eve.jpg"
+  email: "eve.corman@epfl.ch"
 - name: "Madeleine"
   role: Coach
   photo: "madeleine.jpg"
+  email: "madeleine.sangle-ferriere@epfl.ch"
