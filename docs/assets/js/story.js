@@ -289,6 +289,8 @@ function intro(){
  seals.querySelectorAll('.coach').forEach((g,i)=>{
  const a=reduce?out:smooth((t-1.15-i*.08)/.55)
  g.style.opacity=a;g.style.transform='translateY('+((1-a)*55)+'px) scale('+(0.85+a*.15)+')'
+ // the email links only answer the mouse once the coaches are on screen, not over the golden graph
+ g.style.pointerEvents=a>.6?'auto':'none'
 })
 }
 const meter=$('nav i'),links=all('nav a:not(.brand)'),sections=links.map(a=>$(a.hash))
