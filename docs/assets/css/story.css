@@ -1121,3 +1121,14 @@ body main section .wide h3.chapter:not(#coaches h3.chapter:first-of-type)::befor
 #difficulty .guided #dc-flow{width:auto;max-width:100%;height:calc(100vh - 470px);max-height:none;display:block;margin:0}
 .guided>div:first-child{padding-top:22vh}
 }
+/* intro: a bit of space between the three research questions */
+.archive ul>li+li{margin-top:14px}
+/* Conclusion: the answers to the three questions of the introduction */
+#conclusion .answers{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:28px auto clamp(70px,8vw,110px);text-align:left}
+#conclusion .answers article{position:relative;border:1px solid var(--line);padding:26px 28px 24px}
+#conclusion .answers article.full{grid-column:1/-1}
+#conclusion .answers .num{display:block;color:var(--gold);font:600 13px var(--text);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}#conclusion .answers .num::before{content:"Question "}
+#conclusion .answers h4{font:600 18px/1.4 var(--text);color:var(--ink);margin:0 0 14px}
+#conclusion .answers p{margin:0;font-size:17px;line-height:1.6}
+#conclusion .answers b{color:var(--gold)}
+@media(max-width:819px){#conclusion .answers{grid-template-columns:1fr}}
