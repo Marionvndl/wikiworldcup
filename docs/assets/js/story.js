@@ -77,38 +77,39 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
 })();
 // find-the-link game on the real Plant article
 (()=>{const PL=[{"h":"Plant","p":[[12,14,"Life",18,"Organism",7,"Tree",4,"Flower",8,"Fern",5,"Moss",7,15,26,19,"Fern",8,17,22,21,16,14,27,22,10,33,27,17,14,23,20,"Photosynthesis",17,16,10],[43,21,17,26,5]]},{"h":"Classification","p":[["Aristotle",25,15,22,9,11,"Carolus Linnaeus",22,24,19,"Animal",20,21,38,33,"Fungus",18,13,24,24,16,9,14,28,21,24,18,23,16,19,33,9],[24,21,12,20,32,23,16,4],[11,11,17,9],[18,8,41,20,28,24],[18,8,29,18,27,28,12,27,28,30,19],[38,18,20,14,26,6]]},{"h":"Embryophytes","p":[[17,30,37,23,20,14,20,9,29,24,8,"Moss",22,12],[6,17,"Eukaryote",15,32,17,14,"Photosynthesis",7,"Light",4,"Carbon dioxide",13,17,21,6,36,16,33,18,12,22,33,15,27,16,31,45],[36,31,13,21,38,38,20,41,16,38,21,16,5,25,29,23,16,19],[37,4,"Silurian",14,4,"Devonian",15,20,14,32,14,29,34,13,35,20,21,27,24,31,30],[32,26,26,24,33,39,17,4,"Permian",4,"Triassic",11,30,23,26,9,18,"Seed",25,26,32,38,14,12,15,11,11,25,11,31,11],[17,12,17,17,18,28,34,14,11,11,14,42,23,8,"Tree",10,35,13,12,20,20,13,10,22,"Jurassic",35,"Cretaceous",14,16,38,13,24,30,7,17,8,21]]},{"h":"Algae and fungi","p":[[36,32,44,7,21,26,29,43,10,20,27,20,15,18,22,45],[31,20,10,24,6,30,11,10,24,33,16,16,24,30,38,10,13,8,10,27,38,"Mitochondrion",18],[32,32,40,32,15,18,18,21,25,19,20,23,18,23,18,28,9,22,37,13,6],[30,"Fungus",27,26,21,13,22,10,25,17,17,10,25,18,16,16,32,27,18,21,26,26,"Animal",16,14,21]]},{"h":"Importance","p":[[12,20,28,32,29,24,17,43,33,9,29,14,4,"Agriculture",14,34,40,16,9]]},{"h":"Food","p":[[13,31,31,23,7,6,"Herbivore",25,19,10,"Corn",4,"Wheat",4,"Rice",15,10,4,"Potato",14,14,15,39,24,18,19,"Coffee",4,"Tea",4,"Wine",4,"Beer",4,"Alcohol",4,"Sugar",11,11,14,"Sugar beet",9,23,10,"Soybean",4,"Canola",4,"Safflower",4,"Sunflower",7,26,11,17,27,7]]},{"h":"Nonfood products","p":[["Wood",11,39,41,8,15,"Cotton",9,24,23,34,29,19,"Biofuel",4,"Coal",4,"Petroleum",29,17,36,6,"Morphine",33,13,31,21,7,28,9,12,23,24,20,34,21,35,33,22,14,21,10,38,29,26,36,14,30,40,33,25,18,9,19,27,6,8,18]]},{"h":"Aesthetic uses","p":[[30,26,17,10,10,45,20,11,21,10,26,16,27,18,17,14,28,26,9,9,7,38,18,24,18,18,26,29,40,25,15,14,31,31,15,33,33,29,"Forest",31,27,24,19,18,27,13]]},{"h":"Scientific and cultural uses","p":[[17,26,26,26,29,15,20,19,9,"Gregor Mendel",7,30,22,18,17,18,12,24,11,18,25,12,34,7,24,7,28,22,18,12,23,14,19,25,28,17,14,17,18,10,22,7,"Gardening",6,29,19,27,21,25,18]]},{"h":"Negative effects","p":[["Weed",10,9,15,8,18,28,11,21,17,32,21,"Invasive species",23,27,22,26,29,20,11,15,15,24,17,29,22,31,11,"Tobacco",20,30,4,"Lung cancer",9,8]]},{"h":"Growth","p":[[7,30,12,13,8,10,9,12,16,22,33,8,"Photosynthesis",16,9,"Sunlight",17,16,36,23,24,29,6,26,19,33,6,"Nitrogen",4,"Phosphorus",17,20,19,27,9,14,34,12,10,19,17,24,14,12,26,11],[18,14,10,21,21,28,13,37,15],[26,18,7],[22,34,15],[15,16,30,12],[37,33,12,10,19,17,16,13,"Temperate",10,29,12,10,21,17,21,7],[18,34,21,17,33,27,9,12,21,30,7,5],[30,28,15,29,23,12,48,10,24,19,16,21,13]]},{"h":"Ecological relationships","p":[[4,"Photosynthesis",12,11,9,22,30,9,15,36,18,25,8,8,6,19,28,19,13,15,27,34,21,7,22,8,12,8,24,27,19,19],[15,21,29,27,26,"Nitrogen fixation",23,24,"Nitrogen cycle",7,13,17,"Soil",34,27,13,22,18,25,7],[31,17,17,"Flower",20,14,22,23,15,"Fruit",11,12,30,16,14,"Ant",22,9,23,8,13,11,9,4,"Herbivore",23,18,15,"Fertilizer",4],[29,18,30,22,30,14,18,11,9,22,9,25,19,43,14,33,9,18,28,40,33,24,9,22,8],[13,29,20,38,27,24,18,30,23,12,39,21,15,15,12,38,18,13,18,13],[34,18,43,30,24,34,25,18,19,30,11,25,"Fern",4,"Moss",24,30,13,35,18],[5,28,6,17,"Sundew",11,29,17,31]]},{"h":"Fossils","p":[[5,"Fossil",35,38,"Amber",15,31,11,35,33,36,27,20,22,27,20,13,27,34,15,10],[30,32,24,12,29,20,9,18,19,31,21,10,12,9],[17,18,19,25,22,23,13,18,9,8,"Coal",9,33,17,13,16,26,10,18,7,"Glasgow",4,"Scotland",5,23,15,17,17],[33,27,19,24,34,16,27,11,18,"Arecaceae",16],[14,9,16,10,28,7,15,11,12,34,32,28,17,7,21,31,25,38,14,17,15,6,11],[26,38,36,27,27,21,35]]},{"h":"Internal Distribution","p":[[23,15,20,30,21,10,"Photosynthesis",6,20,6,"Photosynthesis",21,21,15,16,8]]}],TG='Sunlight';const box=$('#plantBox'),ck=$('#clicks');let n=0,done=false;
- let h='';PL.forEach((sec,si)=>{h+=`<h4${si?'':' class="first"'}>${sec.h}</h4>`;if(!si)h+='<div class="note">↖ most players click here</div>';
+ let h='';PL.forEach((sec,si)=>{h+=`<h4${si?'':' class="first"'}>${sec.h}</h4>`;
   sec.p.forEach(pa=>{h+='<p class="fl">'+pa.map(it=>typeof it==='number'?`<span class="bar" style="width:${Math.round(it*6.4)}px"></span>`:`<button class="lk" data-t="${it}">${it}</button>`).join('')+'</p>'})});
  box.innerHTML=h;
  box.onclick=e=>{const b=e.target.closest('.lk');if(!b||done||b.classList.contains('wrong'))return;n++;
   if(b.dataset.t===TG){b.classList.add('right');done=true;ck.textContent='found! in '+n+' click'+(n>1?'s':'');ck.classList.add('found')}
   else{b.classList.add('wrong');ck.textContent='clicks: '+n}};
- $('#skimMode').onchange=e=>box.classList.toggle('skim',e.target.checked)})();
+ })();
 
 /* ---------- Bonus: race the coach bot on real games (data: assets/data/race.json) ---------- */
 (()=>{const box=document.getElementById('race');if(!box)return;
  fetch(box.dataset.src).then(r=>r.json()).then(RACE=>{const nice=s=>s.replace(/_/g,' ');const RG=RACE,NM=RG.names.map(nice),A=RG.adj,HUB=new Set(RG.hubs),TOP=RG.tops.map(nice);
  const rev=A.map(()=>[]);A.forEach((l,i)=>l.forEach(j=>rev[j].push(i)));
  const bfs=t=>{const d=new Int16Array(A.length).fill(-1);d[t]=0;const q=[t];for(let k=0;k<q.length;k++){const u=q[k];for(const v of rev[u])if(d[v]<0){d[v]=d[u]+1;q.push(v)}}return d};
- const root=$('#race');let R=1,G=null,cur,path,D,stack,msg='',done=false,gaveUp=false,help=false,last={};
+ const root=$('#race');let R=1,G=null,cur,path,D,stack,done=false,gaveUp=false,help=false,last={};
  const ORD={},POS={};
  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  function pick(r){R=r;if(!ORD[R]||POS[R]>=ORD[R].length){const prev=ORD[R]&&ORD[R][ORD[R].length-1];ORD[R]=shuffle(RG.games.filter(g=>g.r===R));if(prev&&ORD[R].length>1&&ORD[R][0]===prev)ORD[R].push(ORD[R].shift());POS[R]=0}
   G=ORD[R][POS[R]++];restart()}
  function restart(){const g=G;
-  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;msg=`The target is ${g.d} clicks away at best. ${R>=4?'A hard level: if nothing looks related, go through a hub first.':'Look for a link related to the target.'}`;draw()}
+  cur=g.s;path=[g.s];stack=[g.s];D=bfs(g.t);done=false;gaveUp=false;draw()}
  const tag=i=>(HUB.has(i)?'hub · ':'')+(RG.cats[i]>=0?TOP[RG.cats[i]]:'');
  const dd=i=>D[i]<0?'∞':D[i];
- function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b style="color:#75e3ae">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
+ function botHtml(){const c=true,p=G.coach,ok=G.cok,W={r:'closest topic',h:'a hub, nearly as close',t:'sees the target',b:'back'};let h=[];p.forEach((x,i)=>{const w=c&&i?` <span class="note">(${W[G.why[i-1]]})</span>`:'';if(x==='<')h.push('<span class="note">↩ back</span>');else h.push((x===G.t?`<b class="tgt">${NM[x]}</b>`:NM[x])+(x==='<'?'':w))});
   const n=p.length-1;return `<b class="sans">Coach bot: ${ok?n+' clicks':'did not make it in 20 clicks'}</b><br>${h.join(' → ')}`}
  function shortest(){const r=[G.s];let c=G.s;while(c!==G.t){c=A[c].find(x=>D[x]===D[c]-1);if(c===undefined)break;r.push(c)}return r.map(x=>NM[x]).join(' → ')}
  function draw(){const t=G.t,links=A[cur];
   const head=`<div>${[1,2,3,4,5].map(r=>`<button class="chip ${r===R?'on':''}" data-r="${r}">Level ${r}</button>`).join('')}</div>
   <div><button class="chip" id="rcNew">↻ new game</button><button class="chip" id="rcRestart">⟲ restart this game</button>${done||gaveUp?'':'<button class="chip" id="rcGive">give up</button>'+(stack.length>1?'<button class="chip" id="rcBack">↩ back</button>':'')}</div>
-  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b style="color:#75e3ae">${NM[t]}</b>${help&&tag(t)?` <span class="note">(${tag(t)})</span>`:''}<br>You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
+  <p class="sans" style="margin:10px 0 4px">Start: <b>${NM[G.s]}</b> · Target: <b class="tgt">${NM[t]}</b>${help&&tag(t)?` <span class="note">(${tag(t)})</span>`:''}<br>You are on: <b>${NM[cur]}</b> · clicks: <b>${path.length-1}</b> · shortest possible: <b>${G.d}</b></p>
   <div class="pathbar">${path.map(x=>x==='<'?'<span>↩</span>':`<span>${NM[x]}</span>`).join(' → ')}</div>`;
-  // only in the help mode: the coach's tip, and the topic / hub label of the links and of the target
-  const tip=help?`<div class="tip" style="margin:12px 0;max-width:none"><b class="sans">Coach’s tip.</b> ${msg}</div>`:'';
+  const hint=help&&!done&&!gaveUp
+   ? '<p class="note" role="status">'+(D[cur]<0?'No route from here. Go back one page.':D[cur]===1?'The target is on this page.':"At least "+dd(cur)+" clicks left. Topic labels appear under the links.")+'</p>'
+   : '';
   let body;
   if(done||gaveUp){const you=path.length-1,bp=G.coach,bok=G.cok,bot=bp.length-1;let verdict;
    if(gaveUp)verdict=bok?'You gave up; the bot made it.':'You gave up, and so did the bot.';
@@ -116,21 +117,17 @@ function barChart(sel,{labels,series,colors,ymax=100,h=300,w=760,unit='%',names,
    else verdict=you<bot?'You beat the bot!':you===bot?'A draw with the bot.':'The bot was faster this time.';
    body=`<div class="botrow"><div class="card gold"><b class="sans">You: ${gaveUp?'gave up after '+you+(you===1?' click':' clicks'):you+(you===1?' click':' clicks')}</b><br>${path.map(x=>x==='<'?'<span class="note">↩ back</span>':NM[x]).join(' → ')}</div><div class="card maroon">${botHtml()}</div></div>
    <p class="sans" style="font-size:18px;margin:6px 0">${verdict}</p><p class="note" style="margin:0 0 10px">One of the shortest routes (${G.d} clicks): ${shortest()}</p><button class="chip" id="rcAgain">play another level ${R} game</button>`}
-  else body=`<button class="help-switch" id="rcHelp" role="switch" aria-checked="${help}"><i aria-hidden="true"></i>Get help from the coaches</button>${tip}
+  else body=`<button class="help-switch" id="rcHelp" role="switch" aria-checked="${help}"><i aria-hidden="true"></i>Hint</button>${hint}
    <div class="gamegrid" style="max-height:330px;overflow:auto">${links.map(l=>`<button class="gamebtn" data-l="${l}">${NM[l]}${help?`<span class="t">${tag(l)}</span>`:''}</button>`).join('')}</div>
    <p class="note" style="margin:8px 0 0">${links.length} links on this page, in the order of the article</p>`;
-  root.innerHTML=head+(done||gaveUp?tip:'')+body;
+  root.innerHTML=head+body;
   $$('#race [data-r]').forEach(x=>x.onclick=()=>pick(+x.dataset.r));$('#rcNew').onclick=()=>pick(R);$('#rcRestart').onclick=restart;
   if($('#rcAgain'))$('#rcAgain').onclick=()=>pick(R);
   if($('#rcHelp'))$('#rcHelp').onclick=()=>{const y=$('#race .gamegrid').scrollTop;help=!help;draw();$('#race .gamegrid').scrollTop=y;$('#rcHelp').focus({preventScroll:true})};
-  if($('#rcGive'))$('#rcGive').onclick=()=>{gaveUp=true;msg='Here is how the bot played it.';draw()};
-  if($('#rcBack'))$('#rcBack').onclick=()=>{stack.pop();cur=stack[stack.length-1];path.push('<');msg=`Back on ${NM[cur]} (${dd(cur)} left).`;draw()};
-  $$('#race .gamebtn').forEach(x=>x.onclick=()=>{const l=+x.dataset.l,before=D[cur],after=D[l];
-   if(l===t){msg='Straight into the target!';done=true}
-   else if(after<0)msg=`Dead end: the target cannot be reached from ${NM[l]}. Go back.`;
-   else if(after<before)msg=`One step closer (${after} left).`+(HUB.has(l)?' A hub, nicely done.':'');
-   else if(after===before)msg=`No progress (still ${after} away).`;
-   else msg=`Moved away from the target (${after} left). Losers do this early a lot.`;
+  if($('#rcGive'))$('#rcGive').onclick=()=>{gaveUp=true;draw()};
+  if($('#rcBack'))$('#rcBack').onclick=()=>{stack.pop();cur=stack[stack.length-1];path.push('<');draw()};
+  $$('#race .gamebtn').forEach(x=>x.onclick=()=>{const l=+x.dataset.l;
+   done=l===t;
    cur=l;path.push(l);stack.push(l);draw()})}
  pick(1)})})();
 

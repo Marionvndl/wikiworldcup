@@ -145,12 +145,9 @@ nav .brand{font-size:14px}
 #plantBox .fl{line-height:2.25;margin:0 0 4px;font-size:16px}
 #plantBox .bar{display:inline-block;height:10px;border-radius:6px;background:#e3e2dd;margin-right:9px;vertical-align:middle;transition:opacity .35s}
 #plantBox .lk{display:inline-block;margin:0 9px 0 0;padding:0 2px;color:var(--blue);text-decoration:underline;cursor:pointer;border:0;background:none;font:inherit;border-radius:3px;transition:background .25s,padding .25s}
-#plantBox.skim .bar{opacity:.28}
-#plantBox.skim .lk{background:#e4efe8;color:var(--accent);font-weight:600;padding:2px 7px}
 #plantBox .lk.wrong{text-decoration:line-through;color:#8a8790;background:none;font-weight:400}
 #plantBox .lk.right{background:var(--accent);color:#fff;text-decoration:none;padding:3px 12px;font-weight:600;border-radius:3px}
 #plantBox .note{display:none;font-family:'Chalk',cursive;font-size:26px;color:var(--accent);margin:0 0 12px}
-#plantBox.skim .note{display:block}
 .fig .tgt{color:var(--accent)}
 #clicks.found{color:var(--accent)}
 nav.hid{visibility:hidden}body.pre{background:#267058}
@@ -596,7 +593,6 @@ button.opt.bad,.sim2 .round.lost{background:#582f29;color:#ffd4bb}
 .sim2 .round.lost .res{color:#ffb697}
 .sim2 .round,.sim2{border-color:var(--line)}
 #plantBox{background:#0b3029;border-color:var(--line)}
-#plantBox.skim .lk{background:#305143}
 #plantBox .bar{background:#799a8c}
 #plantBox .lk.wrong{color:#ffaf90}
 #dc-land .levels i,#rtb .levels i{outline:1px solid #effce041}
@@ -981,7 +977,16 @@ body main .tip b:first-child{color:var(--gold);display:block;margin-bottom:4px}
 .readLead{max-width:680px;align-items:start;margin:24px auto}
 .readLead p{margin:0;line-height:1.35}
 .readLead b{font-size:clamp(40px,5vw,66px)}
-.outcomes{grid-template-columns:1fr 1.8fr}
+#skim .outcomes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:clamp(20px,4vw,52px);max-width:960px;margin:36px auto 0}
+#skim .outcomes figure{margin:0;min-width:0}
+#skim .outcomes figcaption{text-align:center;font-size:18px;font-weight:600}
+#skim .lb-bar b{font-size:15px}
+#skim .lb-name{white-space:nowrap}
+#skim .outcomes .donut svg{max-width:210px}
+#skim .fbar{gap:8px 20px;flex-wrap:wrap;font-size:18px}
+#skim .tgt,#bonus .tgt{color:var(--gold)!important}
+#skim #plantBox .lk.right{color:var(--pine);background:var(--gold)}
+#bonus .evidence{margin-bottom:26px}
 #skim .legend{justify-content:center;flex-wrap:wrap}
 #skim .donut svg{max-width:260px}
 #skim .fig{max-width:800px;padding-top:8px;margin-top:12px}
@@ -1018,7 +1023,7 @@ body main #lexicon{border-top:none}
 @media(max-width:550px){#umbrella .element{margin-inline:1px}}
 
 .compare small{display:block;color:var(--muted);line-height:1.4;font-size:15px}
-@media(max-width:819px){.outcomes{display:block}.outcomes figure{max-width:490px;margin:36px auto}}
+@media(max-width:740px){#skim .outcomes{display:block}#skim .outcomes figure{max-width:540px;margin:28px auto}#skim .lb-bar b{font-size:13px}}
 
 .sameMap{width:100%;max-width:760px;margin:42px auto;--stub:1fr}
 .sameMap figcaption,.mapCue{text-align:center}
@@ -1061,6 +1066,36 @@ body main section .wide h3.chapter:not(#coaches h3.chapter:first-of-type)::befor
 #introLayer{position:fixed;inset:0;z-index:9999;background:var(--pine);pointer-events:none;transition:background-color .9s ease}#introLayer.open{background-color:transparent}#introLayer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* body text aligned on both sides (justified), like long-form paragraphs in a document */
-@media(min-width:601px){:is(section,#p1) p:not([class]):not(:is(.fig,figure,.statement,dialog,aside,.medals,.board,#dc-quiz,.dc-picks,.scene,details summary) p){text-align:justify;hyphens:auto;-webkit-hyphens:auto}} /* phones keep normal alignment: lines are too short and leave big gaps */
+@media(min-width:601px){:is(section,#p1) p:not([class]):not(:is(.fig,figure,.statement,dialog,aside,.medals,.board,#dc-quiz,.dc-picks,.scene,details summary,#conclusion) p){text-align:justify;hyphens:auto;-webkit-hyphens:auto}} /* phones keep normal alignment: lines are too short and leave big gaps */
 /* model features: only the key words are bold */
 .features strong .n{font-weight:400}
+
+/* Closing game plan */
+#conclusion{scroll-margin-top:52px;padding:clamp(48px,6vw,90px) 0 40px}
+#conclusion .finish-plan{display:grid;grid-template-columns:39% 1fr;gap:6%;align-items:center}
+#conclusion .finish-globe{display:block;width:100%;height:auto}
+#conclusion ol{margin:0;padding:0;list-style:none;counter-reset:move}
+#conclusion li{position:relative;padding:18px 0 18px 64px;counter-increment:move}
+#conclusion li+li{border-top:1px solid var(--line)}
+#conclusion li:before{content:counter(move,decimal-leading-zero);position:absolute;left:0;top:16px;color:var(--gold);font:italic 34px Georgia,serif}
+#conclusion li h3{font:500 clamp(24px,2.4vw,33px)/1.15 var(--text);letter-spacing:-.035em;margin:0 0 7px;text-align:left}
+#conclusion p{margin:0;color:var(--muted);font:400 clamp(17px,1.4vw,19px)/1.5 var(--text);text-align:left}
+#conclusion em,#conclusion b{color:var(--ink)}
+#conclusion h2 em{color:var(--gold)}
+#conclusion .finish-sign{text-align:center;font:clamp(36px,4vw,54px)/1.2 Chalk,cursive;color:var(--gold);margin:30px 0 42px}
+#conclusion details{margin:auto;max-width:730px;border-block:1px solid var(--line);padding:0;background:transparent}
+#conclusion summary{cursor:pointer;padding:18px 0;color:var(--ink);font:500 18px/1.4 var(--text)}
+#conclusion details p{margin:0 0 18px}
+@media(max-width:740px){
+ #conclusion .finish-plan{display:block}
+ #conclusion .finish-globe{width:min(64%,240px);margin:0 auto 12px}
+ #conclusion h2{margin-bottom:20px}
+ #conclusion li{padding-left:46px}
+ #conclusion li:before{font-size:26px;top:19px}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  #conclusion .finish-line{stroke-dasharray:1;animation:trace-final linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  @keyframes trace-final{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ }
+}
