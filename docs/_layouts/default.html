@@ -8,8 +8,10 @@
     <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body>
+    <div id="introLayer" aria-hidden="true"></div>
     {{ content }}
     <script src="{{ '/assets/js/story.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/levels.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ '/assets/js/intro.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>

@@ -711,7 +711,7 @@ function growColors(box, times, draw) {
   const box = document.getElementById('articleBars');
   if (!box) return;
 
-  const LEFT = 'Target link (when missed)', RIGHT = 'Where they clicked instead';
+  const LEFT = 'Position of the target link (when missed)', RIGHT = 'Where players clicked instead';
   // left / right = % of the games, height = of this part of the drawing (px), lines = number of text lines drawn
   const PARTS = [
     {name: 'List + introduction', left: 12, right: 55, color: '#548c88', height: 64, lines: 3},
