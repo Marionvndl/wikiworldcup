@@ -1187,3 +1187,12 @@ html.globecur:has(dialog[open]) dialog button,#rateDlg button{cursor:pointer!imp
 .tm-defs{max-width:calc(715px + 36px);margin:18px auto;background:var(--surface);padding:14px 18px;font-size:15px}
 .tm-defs summary{cursor:pointer;color:var(--accent);font-weight:600}
 .tm-defs ul{margin:12px 0 4px;padding-left:20px}.tm-defs li{margin:0 0 8px;line-height:1.5;color:var(--ink)}
+/* conclusion: recap paragraphs, then smaller tips that follow on from them */
+#conclusion .recap{max-width:715px;margin:0 auto 36px}
+#conclusion .recap p{color:var(--ink);font-size:clamp(18px,1.5vw,20px);line-height:1.6;margin:0 0 16px}
+#conclusion .recap b{color:var(--gold)}
+#conclusion li{padding:14px 0 14px 56px}
+#conclusion li:before{font-size:28px;top:12px}
+#conclusion li h3{font-size:clamp(20px,1.9vw,26px)}
+#conclusion li p{font-size:clamp(16px,1.25vw,17px)}
+@media(max-width:740px){#conclusion li{padding-left:42px}#conclusion li:before{font-size:22px;top:15px}}
