@@ -1196,3 +1196,5 @@ html.globecur:has(dialog[open]) dialog button,#rateDlg button{cursor:pointer!imp
 #conclusion li h3{font-size:clamp(20px,1.9vw,26px)}
 #conclusion li p{font-size:clamp(16px,1.25vw,17px)}
 @media(max-width:740px){#conclusion li{padding-left:42px}#conclusion li:before{font-size:22px;top:15px}}
+/* conclusion caveat: text aligned on both sides */
+#conclusion details p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
