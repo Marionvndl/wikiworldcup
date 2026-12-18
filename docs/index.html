@@ -170,60 +170,75 @@ title: The Swiss selection
 <h3 class="chapter">Read the whole article</h3>
   <p class="lede">You’re one click from winning. The target is on the page. Would you spot it?</p>
 <p>In <b>4,939 games</b> — about 12% of all attempts — players had a direct link to their target and clicked something else.</p>
-<h3>Where did the players click instead?</h3>
+<h3>Where did players click instead?</h3>
+<p>In these missed attempts, <b>55% of clicks</b> went to a list or the introduction. Only <b>12% of missed target links</b> were there. Most were much further down, beyond the second section.</p>
 <div class="fig"><div id="articleBars"></div></div>
-<h3>Can you recover from a miss?</h3><p>Among those games, 49% ended in a win one click later. Another 23% ended with the player giving up.</p>
+<h3>Can you recover from a miss?</h3><p>After missing the link, <b>players still reached the target in 77% of attempts</b>. Almost half of all missed attempts ended in a win just one click later.</p>
 <div class="outcomes"><figure><figcaption>After a missed link</figcaption><div id="missDonut" class="donut"></div></figure>
 <figure><figcaption>How the outcome changes by level</figcaption><div id="levelBars"></div></figure></div>
 <div class="legend small"><span><i style="background:#267058"></i>1 click later</span><span><i style="background:#418572"></i>2 clicks later</span><span><i style="background:#6bb09b"></i>3 clicks later</span><span><i style="background:#b4d8c8"></i>4+ clicks later</span><span><i style="background:#eea560"></i>gave up</span></div>
 
-<p>When players missed a link, <b>15% gave up in Level 1</b>. In Level 5 that share reached <b>56%</b>. A second chance is harder to find when few pages link to your target.</p>
-<div class="tip"><b class="sans">Coach’s tip.</b> Looking for the target? <b>Read the whole article</b>, all the way to the end! Speed doesn't count in the selection, only reaching the target does: a few extra seconds to scan the full page are always worth it.</div>
-<h3>Reading the whole page is easier than you think</h3>
-  <p>The pages where players missed the target are long: <b>about 18 sections</b>, almost <b>twice an average article</b> (9.9). No wonder the target link slips by, tucked away far below the top!</p>
-  <p>But here's the good news: scanning even a long page takes just a few seconds. You don't need to read the text, <b>only the blue links</b>, and there are only <b>about 3 links per section</b> (not counting the introduction, where links are packed tighter). Even on an 18-section page, that's <b>around 60 links</b> to glance at!</p>
-  <p>And harder levels don't make it any tougher: <b>pages stay about the same length at every difficulty level</b>. What changes is <b>how rare a link to the target becomes</b>, and that's exactly why catching it matters so much in the hardest games!</p>
+<p>After a miss, the share of attempts ending in a quit rose from <b>15% in Level 1</b> to <b>56% in Level 5</b>.</p>
+<h3>Scan the links</h3>
+<p>Pages with a missed link averaged 18 sections. Outside the introduction, that’s only about <b>three links per section</b> to check. Try it below.</p>
 <h3>Find the target link</h3>
-<p>The target is one click away, somewhere on the page.</p>
-  <div class="fig" id="findFig">
-    <p style="margin:0">You are on <b>Plant</b>. Your target, <b class="tgt">Sunlight</b>, is one click away. Click the right link!</p>
-    <div class="fbar"><label><input type="checkbox" id="skimMode"> skim mode: only look at the links</label><b id="clicks">clicks: 0</b></div>
-    <div id="plantBox"></div>
-    <div class="cap">Tip: most players click near the top… where the target usually isn't.</div>
-  </div>
+<div class="fig" id="findFig">
+  <div class="fbar"><span>You’re on <b>Plant</b>. Find the link to <b class="tgt">Sunlight</b>.</span><b id="clicks" aria-live="polite">clicks: 0</b></div>
+  <div id="plantBox"></div>
+</div>
 </div></section><section id="bonus"><div class="wrap">
-
-  <h2>Training</h2>
-<p>Time to practise with a race against the coach bot.</p>
+<h2>Training</h2>
 <h3>Race the coach bot</h3>
-<p>Pick a level and play a real Wikispeedia game: 20 different games per level, drawn from the games of that level, with the real links of every page in the order they appear in the article. When you reach the target (or give up), the <b>coach bot</b> shows its own route. It plays like a well-read player who follows our advice. It reads the whole page, so it never misses the target link. It knows what each linked article is about (it compares the full text of the articles, not just their titles) and follows the link closest to the target's topic, with a slight preference for big hub pages. It sees only the links of the page it is on, nothing further. Over all 26,019 games of the dataset it reaches the target 91% of the time (69% at level 5). The 20 games of each level are drawn at random among the games of that level that the coach bot solves in fewer than 10 clicks, so it always shows you a real, reasonably short route to the target.</p>
+<p>Pick a level and reach the <b class="tgt">target</b> in fewer clicks than the bot. Finish or give up to compare routes.</p>
+<details class="evidence"><summary>How does the bot play?</summary>
+<p>The bot checks every link on the current page. If the target is missing, it compares full article texts to pick a related page, with a slight preference for hubs.</p>
+<p>Across 26,019 games, the bot won 91% overall and 69% at Level 5. Each practice level offers 20 games sampled from those the bot solved in fewer than ten clicks.</p></details>
 <div class="fig" id="race" data-src="{{ '/assets/data/race.json' | relative_url }}"></div>
 </div></section>
 
-<section id="conclusion"><div class="wrap" style="text-align:center">
-
-  <h2>Ready for the selection?</h2>
-  <div style="display:flex;gap:48px;align-items:center;flex-wrap:wrap;text-align:left;margin:24px 0 0">
-    <div style="flex:0 0 auto;margin:0 auto"><svg width="190" height="127" viewBox="0 0 150 100" role="img" aria-label="Podium"><rect x="5" y="45" width="42" height="50" fill="#ecebe8" stroke="#1b1a1f"/><text x="26" y="78" text-anchor="middle" font-size="22" font-weight="600" fill="#1b1a1f">3</text><rect x="54" y="8" width="42" height="87" fill="#75e3ae" stroke="#75e3ae"/><text x="75" y="58" text-anchor="middle" font-size="26" font-weight="600" fill="#fff">1</text><rect x="103" y="28" width="42" height="67" fill="#ecebe8" stroke="#1b1a1f"/><text x="124" y="68" text-anchor="middle" font-size="22" font-weight="600" fill="#1b1a1f">2</text></svg></div>
-    <div style="flex:1 1 360px">
-      <p style="margin:0">Here is the whole game plan, in five lines:</p>
-      <ul class="plan4">
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#75e3ae"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look at the target: <b>well connected means close, less connected means far</b>.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#75e3ae"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Close target: <b>stay on its topic</b>. Far target: <b>go through a hub first</b>, then narrow down.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#75e3ae"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Go to the page of <b>your target's group</b> (<i>Africa</i>, <i>Periodic table</i>) and read it for a link to the target.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#75e3ae"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build your general knowledge, so that no target is a mystery.</span></li>
-        <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#75e3ae"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Skim the whole page</b> before you click: the target link is often further down.</span></li>
-      </ul>
-<p style="font-family:'Chalk',cursive;font-size:32px;line-height:1.2;color:var(--accent);margin:8px 0 0">Good luck at the trials!</p>
-</div>
-</div>
-<div class="card" style="text-align:left;margin-top:30px">
-    <div style="display:flex;gap:16px;align-items:flex-start">
-      <svg width="86" height="76" viewBox="0 0 86 76" style="flex:none"><rect y="0" width="86" height="76" fill="#f0e0b8" rx="38" opacity=".6"/><rect x="8" y="48" width="70" height="26" fill="#9c6b3a"/><circle cx="43" cy="24" r="9" fill="#f1c9a5"/><rect x="33" y="33" width="20" height="18" fill="#2a2230"/></svg>
-      <div><b class="sans">The jury’s caveats.</b> Everything here is an <b>association from historical games</b>, not proof of cause and effect. We never watched anyone play a five-level qualification. The held-out test set was reused across several analyses, and players and articles can appear on both sides of a split. The five levels are chosen for a readable progression, not because five is “optimal”. Strategies are measured in the first five moves, which partly record how close the player already got. A player is a network address, and Wikipedia language counts are from 2026.</div>
-    </div>
+<section id="conclusion" aria-labelledby="final-title">
+<div class="wide">
+  <h2 id="final-title">Ready for the <em>selection?</em></h2>
+  <div class="finish-plan">
+    <svg class="finish-globe" viewBox="0 0 400 390" aria-hidden="true" fill="none">
+      <defs>
+        <radialGradient id="finish-shade" cx=".28" cy=".25" r=".76"><stop stop-color="#27624d"/><stop offset="1" stop-color="#082921"/></radialGradient>
+        <path id="finish-star" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" fill="#ffdb85"/>
+      </defs>
+      <circle cx="200" cy="203" r="164" stroke="#9dc6a1" stroke-dasharray="2 7" opacity=".6"/>
+      <g transform="rotate(-18 200 203)" stroke="#96c6a3" stroke-opacity=".46">
+        <circle cx="200" cy="203" r="149" fill="url(#finish-shade)" stroke-opacity=".95"/>
+        <ellipse cx="200" cy="203" rx="123" ry="149"/>
+        <ellipse cx="200" cy="203" rx="67" ry="149"/>
+        <path d="M200 54V352M51 203Q200 254 349 203M70 130Q200 176 330 130M70 276Q200 314 330 276M111 84Q200 110 289 84M111 322Q200 340 289 322"/>
+      </g>
+      <path d="M55 241Q-15 300 102 310M347 162Q410 108 314 105" stroke="#ffdb85" stroke-dasharray="4 6"/>
+      <g stroke="#ffdb85" stroke-width="3">
+        <path class="finish-line" pathLength="1" d="M129 294C232 330 330 236 229 224S48 230 102 156Q142 103 263 133"/>
+        <g fill="#072f26"><circle cx="129" cy="294" r="7"/><circle cx="229" cy="224" r="7"/><circle cx="102" cy="156" r="7"/></g>
+        <circle cx="263" cy="133" r="7" fill="#ffdb85"/>
+        <path d="M263 133V41" stroke="#fbf6df"/>
+      </g>
+      <path d="M264 42Q285 32 304 42T345 42V94Q325 104 304 94T264 94Z" fill="#da5141"/>
+      <path d="M303 53V83M288 68H318" stroke="#fff9eb" stroke-width="9"/>
+      <use href="#finish-star" x="68" y="68"/><use href="#finish-star" x="340" y="311"/><use href="#finish-star" x="367" y="290" transform="translate(147 116) scale(.6)"/>
+    </svg>
+    <ol>
+      <li><h3>Start broad if you need to.</h3><p>Nothing looks related to your target? Try a hub like a country or a century. If you already see a close match, take it.</p></li>
+      <li><h3>Narrow it down.</h3><p>Think of a page that lists your target. Looking for <em>Carbon</em>? The <em>Periodic table</em> puts you one click away.</p></li>
+      <li><h3>Scan the whole page.</h3><p>Before you leave, look beyond the introduction. The link you need might be hiding in the last section.</p></li>
+    </ol>
   </div>
-</div></section>
+  <div class="finish-sign">Good luck at the trials!</div>
+  <details>
+    <summary>What are the limits of this analysis?</summary>
+    <p><b>Historical games.</b> These patterns show associations. They cannot prove that a strategy caused a win. The first five moves also reflect how close players already got.</p>
+    <p><b>Five rounds.</b> The committee chose five levels to make the progression easy to follow. Nobody played this tournament in the study, and the analysis did not establish an optimal number of levels.</p>
+    <p><b>Testing.</b> Several analyses used the same test set. Individual players and articles could appear in both training and test data.</p>
+    <p><b>Measurement.</b> Network addresses stand in for individual players. The Wikipedia language counts come from 2026.</p>
+  </details>
+</div>
+</section>
 
 </main><footer>
   <div class="ft">Wikispeedia World Cup</div>
