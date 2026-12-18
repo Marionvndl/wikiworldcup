@@ -1220,3 +1220,14 @@ body main section :is(.wide,.wrap) h3.figtitle{font:400 clamp(23px,2.3vw,34px)/1
 #difficulty .guided.sankey-guide{margin-left:calc(50% - 47vw);width:94vw;grid-template-columns:calc(47vw - 165.5px) minmax(0,1fr);gap:40px}
 #difficulty .sankey-guide article,#difficulty .sankey-guide article[data-key="2-5"],#difficulty .sankey-guide article[data-key="1-3"]{font-size:clamp(17px,1.35vw,20px);line-height:1.55;padding-left:2vw}
 }
+/* less space before the conclusion and before "Read the whole article" */
+#bonus{padding-bottom:16px}
+#bonus #race{margin-bottom:32px}
+#conclusion{padding-top:24px}
+#coaches{padding-bottom:24px}
+body main section#skim .wide h3.chapter{margin-top:24px}
+body main section#skim .wide h3.chapter:not(#coaches h3.chapter:first-of-type){margin-top:24px;padding-top:48px}
+/* "To recapitulate…": whole title in the white serif of the section titles (e.g. "Training") */
+#conclusion h2 em{color:#fffbed;font-style:normal}
+/* intro paragraphs and lexicon: aligned on both sides */
+.frames #intro p,.frames #intro+article p,#lexicon .lex p.def{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
