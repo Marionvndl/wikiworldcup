@@ -1132,5 +1132,7 @@ body main section .wide h3.chapter:not(#coaches h3.chapter:first-of-type)::befor
 #conclusion .answers p{margin:0;font-size:17px;line-height:1.6}
 #conclusion .answers b{color:var(--gold)}
 @media(max-width:819px){#conclusion .answers{grid-template-columns:1fr}}
-/* subtitles inside a part: same serif as the figure titles (e.g. "From six features to a chance of winning") */
-body main section :is(.wide,.wrap) h3.subtitle{font:400 clamp(23px,2.3vw,34px)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--ink)}
+/* Levels part, two title sizes in the same serif:
+   subtitles (h3.subtitle) = bigger and bold; graph titles = smaller and regular */
+body main section :is(.wide,.wrap) h3.subtitle{font:700 clamp(28px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--ink)}
+#difficulty :is(.fig .title,#dc-land .title,.sameMap figcaption):not(#dc-quiz *){font:400 clamp(20px,1.8vw,25px)/1.25 Georgia,serif;letter-spacing:-.02em;color:var(--ink)}
