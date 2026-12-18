@@ -160,18 +160,6 @@ document.querySelectorAll('.fig').forEach(f=>io.observe(f));})();
  kinds.forEach(g=>{const own=[...s.querySelectorAll('path.'+g.dataset.k)];on(g,()=>[g,...own,...own.map(endOf)]);own.forEach(p=>on(p,()=>[g,p,endOf(p)]))});
  ends.forEach(e=>on(e,()=>{const own=[...s.querySelectorAll('path')].filter(p=>endOf(p)===e);return[e,...own,...kinds.filter(g=>own.some(p=>p.classList.contains(g.dataset.k)))]}))})();
 
-/* ===== Step 2b: route finder; Step 2c: listed share ===== */
-(()=>{const K=NEW.cards;$('#fdChips').innerHTML=K.map((c,i)=>`<button class="chip${i?'':' on'}" data-m="${i}">${c.k}</button>`).join('');
- const step=r=>`<div class="pathbar">${r.split(' → ').map(a=>`<span>${a}</span>`).join(' → ')}</div>`;
- const one=(c,p)=>{const how=p.easy?`<p class="fd-how">${p.reach}% of starts are within 2 clicks</p>`:`<p class="fd-how">Hard to reach directly; go through:</p><div class="fd-route">${p.route.split(' → ').map((a,k)=>(k?'<span class="note">↓</span>':'')+`<span>${a}</span>`).join('')}</div>`;
-  return `<div class="fd-card"><div class="fd-top"><span class="fd-name">${p.page}</span>${p.opened<30?'<span class="fd-tag" title="fewer than 30 games opened this page: read it as a hint">few games</span>':''}</div>
-   <div class="fd-bar" aria-hidden="true"><i style="width:${p.lists}%"></i></div>
-   <p class="fd-lists">links to <b>${p.lists}%</b> of the targets in this group</p>
-   <div class="fd-gain"><b>${p.gap>0?'+':''}${Math.round(p.gap)}</b><span>percentage points<br>vs predicted</span></div><p class="fd-ci">95% CI ${Math.round(p.lo)} to ${Math.round(p.hi)} · n = ${p.opened}/${c.games.toLocaleString("en-US")}</p>${how}</div>`};
- function draw(i){const c=K[+i];
-  $('#fdCard').innerHTML=`<p class="fd-head">${c.pages.length>1?`<b>${c.pages.length} pages</b> suggested`:'<b>One page</b> suggested'} for ${c.k}</p><div class="fd-grid">${c.pages.map(p=>one(c,p)).join('')}</div>`}
- draw(0);chips('#finder',draw);
- barChart('#chListed',{labels:['Level 1','Level 2','Level 3','Level 4','Level 5'],series:[NEW.listed],colors:[C.blue],h:200})})();
 
 /* ---------- How the topics connect: topic network, links going out or coming in (results_p3.ipynb 1.7) ---------- */
 (()=>{const box=document.getElementById('tmap');if(!box)return;
@@ -773,3 +761,8 @@ dialog.onclick=e=>{if(e.target!==dialog)return
 const r=dialog.getBoundingClientRect()
 if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
 })()
+/* Coaching, umbrella pages: the bars grow with the scroll, like the umbrella above */
+;(()=>{const box=document.querySelector('.twocol .fig svg');if(!box)return;const bars=[...box.querySelectorAll('.gbar')],vals=[...box.querySelectorAll('.gval')];const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function grow(){const top=box.getBoundingClientRect().top;const p=reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.84-top)/(innerHeight*.29)));
+bars.forEach((b,i)=>{const q=Math.max(0,Math.min(1,p*1.6-i*.15));b.style.transform=`scaleY(${q})`;vals[i].style.opacity=q>.97?1:0})}
+grow();addEventListener('scroll',grow,{passive:true});addEventListener('resize',grow)})()
